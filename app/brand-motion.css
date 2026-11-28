@@ -1,0 +1,317 @@
+/* Independent entrance layer: runs on document load, not client-side navigation. */
+.fwm-entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  animation: fwm-entrance-hide 0s linear 1.7s forwards;
+}
+.fwm-entrance::before,
+.fwm-entrance::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.1%;
+  /*version 1-dark green*/
+  /* background: #102518; */
+  /*version 1-dark green*/
+  background: #ffffff;
+  z-index: -1;
+}
+
+.fwm-entrance::before {
+  left: 0;
+  animation: fwm-split-left 0.65s cubic-bezier(0.76, 0, 0.24, 1) 1.05s both;
+}
+
+.fwm-entrance::after {
+  right: 0;
+  animation: fwm-split-right 0.65s cubic-bezier(0.76, 0, 0.24, 1) 1.05s both;
+}
+
+@keyframes fwm-split-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-101%);
+  }
+}
+
+@keyframes fwm-split-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes fwm-entrance-hide {
+  to {
+    visibility: hidden;
+  }
+}
+.fwm-entrance-mark {
+  position: relative;
+  width: min(320px, 78vw);
+  aspect-ratio: 360/220;
+  display: grid;
+  place-items: center;
+  animation: fwm-entrance-mark-out 0.45s ease 1.05s both;
+}
+.fwm-entrance-mark img {
+  width: 65%;
+  height: auto;
+  object-fit: contain;
+  animation: fwm-logo-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.fwm-entrance-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* stroke: #a3e635;version 1  */
+  stroke: #329b20;
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+.fwm-entrance-outline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fwm-brand-draw 0.8s ease 0.08s forwards;
+}
+.fwm-entrance-line {
+  position: absolute;
+  bottom: 12%;
+  left: 24%;
+  right: 24%;
+  height: 2px;
+  /* background: #a3e635;version 1  */
+  /* background: #a3e635; */
+  background: #329b20;
+  transform-origin: left;
+  animation: fwm-brand-progress 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fwm-logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fwm-entrance-mark-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes fwm-brand-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes fwm-brand-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Homepage only. Start content after the 1.70s document entrance. */
+.fwm-art-hero {
+  --fwm-reveal-start: 1.68s;
+  background: radial-gradient(
+    ellipse at 82% 44%,
+    #24452a 0%,
+    #142d1c 39%,
+    #102518 76%
+  );
+}
+.fwm-art-hero .fwm-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 56px);
+  position: relative;
+  z-index: 1;
+  width: min(1440px, 90%);
+  margin-inline: auto;
+}
+#main > .fwm-art-hero:first-child .fwm-hero-layout {
+  padding-top: calc(var(--fwm-nav-height, 80px) + 42px);
+  padding-bottom: 110px;
+}
+.fwm-art-hero .fwm-hero-message {
+  min-width: 0;
+}
+.fwm-art-hero .fwm-hero-heading {
+  font-size: clamp(2.65rem, 4.65vw, 5.7rem);
+  line-height: 1.055;
+  letter-spacing: -0.065em;
+  max-width: none;
+  margin-top: 20px;
+}
+.fwm-heading-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+.fwm-heading-line {
+  display: block;
+  animation: fwm-heading-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fwm-heading-accent {
+  color: #a3e635;
+}
+.fwm-art-hero .fwm-hero-copy {
+  max-width: 490px;
+  margin: 22px 0 28px;
+  color: #dbe9d8;
+}
+.fwm-hero-kicker,
+.fwm-hero-copy,
+.fwm-hero-actions,
+.fwm-hero-footer {
+  animation: fwm-content-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fwm-hero-kicker {
+  animation-delay: var(--fwm-reveal-start);
+}
+.fwm-hero-copy {
+  animation-delay: calc(var(--fwm-reveal-start) + 0.55s);
+}
+.fwm-hero-actions {
+  animation-delay: calc(var(--fwm-reveal-start) + 0.72s);
+}
+.fwm-hero-footer {
+  animation-delay: calc(var(--fwm-reveal-start) + 0.88s);
+}
+.fwm-art-hero .fwm-hero-vector {
+  width: 100%;
+  max-width: 550px;
+  min-width: 0;
+  justify-self: end;
+  pointer-events: none;
+}
+.fwm-hero-vector svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fwm-art-grid {
+  animation: fwm-content-rise 0.9s ease calc(var(--fwm-reveal-start) + 0.14s)
+    both;
+}
+.fwm-art-core,
+.fwm-art-tile,
+.fwm-art-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fwm-art-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fwm-art-core {
+  animation-delay: calc(var(--fwm-reveal-start) + 0.28s);
+}
+.fwm-art-spark {
+  animation-delay: calc(var(--fwm-reveal-start) + 1.35s);
+}
+.fwm-art-connectors path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fwm-brand-draw 0.85s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--fwm-reveal-start) + 0.5s) forwards;
+}
+@keyframes fwm-heading-rise {
+  from {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fwm-content-rise {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fwm-art-pop {
+  from {
+    transform: translateY(12px) scale(0.86);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (min-width: 1000px) {
+  .fwm-art-hero .fwm-heading-accent {
+    font-size: 0.86em;
+  }
+}
+@media (max-width: 900px) {
+  .fwm-art-hero .fwm-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .fwm-art-hero .fwm-hero-vector {
+    max-width: 360px;
+    justify-self: center;
+  }
+  .fwm-art-hero .fwm-hero-heading {
+    font-size: clamp(2.5rem, 7vw, 4.8rem);
+  }
+  #main > .fwm-art-hero:first-child .fwm-hero-layout {
+    padding-top: calc(var(--fwm-nav-height, 68px) + 45px);
+    padding-bottom: 100px;
+  }
+}
+@media (max-width: 480px) {
+  .fwm-art-hero .fwm-hero-heading {
+    font-size: clamp(2.15rem, 8.7vw, 3rem);
+  }
+  .fwm-art-hero .fwm-hero-vector {
+    max-width: 280px;
+  }
+  .fwm-art-hero .fwm-hero-copy {
+    font-size: 1rem;
+  }
+  .fwm-art-hero .fwm-hero-actions {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .fwm-art-hero .fwm-hero-footer {
+    font-size: 0.55rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fwm-entrance {
+    display: none;
+  }
+  .fwm-art-hero * {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

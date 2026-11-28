@@ -3,8 +3,8 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { CTA } from "./ui";
+import { HeroVectorArt } from "./brand-motion";
 
-const team = "/images/home-hero.png";
 const aboutSources = [
   "/images/about-page.png",
   "/images/about-page1.png",
@@ -20,39 +20,26 @@ const logos = [
 ];
 export function CreativeHero() {
   return (
-    <section className="home-photo-hero">
-      <div
-        className="home-hero-image"
-        style={{ backgroundImage: `url(${team})` }}
-      />
-      <div className="home-hero-overlay" />
-      <div className="wrap home-hero-content">
-        <span className="eyebrow hero-enter">
-          <i /> STRATEGY. CREATIVITY. TECHNOLOGY.
-        </span>
-        <h1>
-          {["Everything your", "brand needs.", "One focused partner."].map(
-            (s, i) => (
-              <span className="hero-mask" key={s}>
-                <span style={{ animationDelay: `${i * 0.13}s` }}>
-                  {i === 2 ? <em>{s}</em> : s}
-                </span>
+    <section className="home-photo-hero fwm-art-hero">
+      <div className="wrap home-hero-content fwm-hero-layout">
+        <div className="fwm-hero-message">
+          <span className="eyebrow fwm-hero-kicker"><i /> STRATEGY. CREATIVITY. TECHNOLOGY.</span>
+          <h1 className="fwm-hero-heading">
+            {["Everything your", "brand needs.", "One focused partner."].map((line, i) => (
+              <span className="fwm-heading-mask" key={line}>
+                <span className={i === 2 ? "fwm-heading-line fwm-heading-accent" : "fwm-heading-line"} style={{animationDelay: `calc(var(--fwm-reveal-start) + ${i * .16}s)`}}>{line}</span>
               </span>
-            ),
-          )}
-        </h1>
-        <p className="hero-enter">
-          One connected team for branding, digital marketing, technology and
-          media. Built around your brand, from direction to execution.
-        </p>
-        <div className="actions hero-enter">
-          <CTA>Start a conversation</CTA>
-          <Link href="/work" className="textlink">
-            Explore our work ↗
-          </Link>
+            ))}
+          </h1>
+          <p className="fwm-hero-copy">One connected team for branding, digital marketing, technology and media. Built around your brand, from direction to execution.</p>
+          <div className="actions fwm-hero-actions">
+            <CTA>Start a conversation</CTA>
+            <Link href="/work" className="textlink">Explore our work ↗</Link>
+          </div>
         </div>
+        <HeroVectorArt />
       </div>
-      <div className="wrap home-hero-foot">
+      <div className="wrap home-hero-foot fwm-hero-footer">
         <span>A UNIT OF GREEN FMC ADVERTISING FIRM</span>
         <a href="#home-brands">SCROLL TO EXPLORE ↓</a>
       </div>
