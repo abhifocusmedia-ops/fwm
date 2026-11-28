@@ -1,0 +1,410 @@
+"use client";
+import { useState, useRef, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { ArrowUpRight, ArrowUp, Menu, X, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { projects, services } from "@/lib/data";
+export function Brand({ light = false }: { light?: boolean } = {}) {
+  return (
+    <Link href="/" className="brand" aria-label="Focus Web Media home">
+      <img
+        src={light ? "/images/fwm-logo-light.png" : "/images/fwm-logo.png"}
+        alt="Focus Web Media"
+        width="150"
+        height="47"
+      />
+    </Link>
+  );
+}
+const nav = [
+  ["Home", "/"],
+  ["About", "/about"],
+  ["Services", "/services"],
+  ["Our Work", "/work"],
+  ["Clients", "/clients"],
+];
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress);
+  return (
+    <header>
+      <motion.div className="progress" style={{ scaleX: progress }} />
+      <div className="nav wrap">
+        <Brand />
+        <button
+          className="menu"
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav className={open ? "navlinks opened" : "navlinks"}>
+          {nav.map(([name, url]) => (
+            <Link
+              key={url}
+              onClick={() => setOpen(false)}
+              aria-current={path === url ? "page" : undefined}
+              className={
+                (url === "/" ? path === url : path.startsWith(url))
+                  ? "active"
+                  : ""
+              }
+              href={url}
+            >
+              {name}
+            </Link>
+          ))}
+          <Link
+            className="button"
+            href="/contact"
+            onClick={() => setOpen(false)}
+          >
+            Let's talk <ArrowUpRight size={18} />
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
+export function Reveal({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+export function CTA({
+  href = "/contact",
+  children,
+}: {
+  href?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Link className="button" href={href}>
+      {children}
+      <ArrowUpRight size={20} />
+    </Link>
+  );
+}
+export function Hero() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  return (
+    <section
+      className="hero"
+      onPointerMove={(e) => {
+        if (reduce) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        ref.current?.style.setProperty(
+          "--rx",
+          `${(e.clientY - r.top - r.height / 2) / 35}deg`,
+        );
+        ref.current?.style.setProperty(
+          "--ry",
+          `${(e.clientX - r.left - r.width / 2) / 35}deg`,
+        );
+      }}
+      onPointerLeave={() => {
+        ref.current?.style.setProperty("--rx", "0deg");
+        ref.current?.style.setProperty("--ry", "0deg");
+      }}
+    >
+      <div className="wrap hero-inner">
+        <div className="hero-copy">
+          <Reveal>
+            <span className="eyebrow">
+              <i /> INDEPENDENT THINKING. CONNECTED EXECUTION.
+            </span>
+            <h1>
+              Ideas into
+              <br />
+              <em>impact.</em>
+            </h1>
+            <p>
+              Strategy, creativity and technology working together to move your
+              brand forward.
+            </p>
+            <div className="actions">
+              <CTA>Start a project</CTA>
+              <Link className="textlink" href="/work">
+                Explore our work ↗
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+        <div className="orb-stage" aria-hidden="true">
+          <div className="orb" ref={ref}>
+            {Array.from({ length: 12 }, (_, i) => (
+              <span
+                key={i}
+                style={{ transform: `rotateY(${i * 15}deg) rotateX(24deg)` }}
+              />
+            ))}
+            <div className="orb-core">
+              F<span>.</span>
+            </div>
+          </div>
+          <div className="orbit-label">01 / THE FOCUS EFFECT</div>
+        </div>
+        <div className="hero-bottom">
+          <span>STRATEGY / DESIGN / DIGITAL / MEDIA</span>
+          <span>SCROLL TO EXPLORE ↓</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+export function Ticker() {
+  const words = [
+    "Strategy",
+    "Branding",
+    "Digital",
+    "Technology",
+    "Production",
+    "Media",
+  ];
+  return (
+    <div className="ticker" aria-label={words.join(", ")}>
+      <div>
+        {[0, 1, 2, 3].map((n) => (
+          <span key={n} aria-hidden="true">
+            {words.map((w) => (
+              <b key={w}>
+                {w} <i>✳</i>{" "}
+              </b>
+            ))}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+export function ServiceGrid({ limit }: { limit?: number }) {
+  return (
+    <div className="service-grid">
+      {services.slice(0, limit ?? services.length).map((s, i) => (
+        <Reveal key={s.slug}>
+          <Link className="service-card" href={"/services/" + s.slug}>
+            <div className="card-top">
+              <span>/{String(i + 1).padStart(2, "0")}</span>
+              <ArrowUpRight />
+            </div>
+            <div className="service-symbol">
+              {["◉", "✳", "▧", "◇", "⌘", "↗"][i % 6]}
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </Link>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+export function Photo({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className={"photo " + className}>
+      {failed ? (
+        <div className="image-fallback">
+          {alt}
+          <small>Portfolio image unavailable</small>
+        </div>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </div>
+  );
+}
+export function WorkGrid({ limit }: { limit?: number }) {
+  const [filter, setFilter] = useState("All");
+  return (
+    <>
+      {!limit && (
+        <div className="filters" aria-label="Filter projects">
+          {["All", "Branding", "Digital", "Offline"].map((f) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="work-grid">
+        {projects
+          .filter((p) => filter === "All" || p.category === filter)
+          .slice(0, limit ?? projects.length)
+          .map((p) => (
+            <Reveal key={p.slug}>
+              <Link className="work-card" href={"/work/" + p.slug}>
+                <Photo src={p.image} alt={p.title + " portfolio artwork"} />
+                <div className="work-caption">
+                  <div>
+                    <small>{p.category}</small>
+                    <h3>{p.title}</h3>
+                  </div>
+                  <ArrowUpRight />
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+      </div>
+    </>
+  );
+}
+export function ContactForm() {
+  const [status, setStatus] = useState("");
+  return (
+    <form
+      className="contact-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const d = new FormData(e.currentTarget);
+        const body = `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nService: ${d.get("service")}\n\n${d.get("message")}`;
+        window.location.href =
+          "mailto:info@focuswebmedia.in?subject=" +
+          encodeURIComponent("New project enquiry") +
+          "&body=" +
+          encodeURIComponent(body);
+        setStatus(
+          "Your email draft is ready to open in your email app. Please send it there.",
+        );
+      }}
+    >
+      <label>
+        Your name
+        <input name="name" required placeholder="Name" autoComplete="name" />
+      </label>
+      <label>
+        Email address
+        <input
+          type="email"
+          name="email"
+          required
+          placeholder="you@company.com"
+          autoComplete="email"
+        />
+      </label>
+      <label>
+        What are you looking for?
+        <select name="service" required>
+          <option value="">Choose a service</option>
+          {services.map((s) => (
+            <option key={s.slug}>{s.title}</option>
+          ))}
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>
+        Tell us about your project
+        <textarea
+          name="message"
+          required
+          rows={5}
+          placeholder="A little about your goals..."
+        />
+      </label>
+      <button className="button" type="submit">
+        Prepare enquiry email <ArrowUpRight />
+      </button>
+      <p role="status">{status}</p>
+    </form>
+  );
+}
+export function Footer() {
+  return (
+    <footer>
+      <div className="wrap">
+        <div className="footer-top">
+          <div>
+            <span className="eyebrow">LET'S MAKE SOMETHING MATTER.</span>
+            <h2>
+              Ready to <em>focus?</em>
+            </h2>
+            <CTA>Start a conversation</CTA>
+          </div>
+          <div>
+            <Brand />
+            <p>A unit of Green FMC Advertising Firm</p>
+            <a href="mailto:info@focuswebmedia.in">info@focuswebmedia.in</a>
+            <br />
+            <a href="tel:+919705455526">+91 97054 55526</a>
+          </div>
+          <div className="footer-nav">
+            {nav.map(([n, u]) => (
+              <Link key={u} href={u}>
+                {n}
+              </Link>
+            ))}
+            <Link href="/contact">Contact</Link>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          © {new Date().getFullYear()} Focus Web Media{" "}
+          <span>Built around your brand.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+export function Floating() {
+  return (
+    <div className="floating">
+      <a
+        href="https://wa.me/919705455526"
+        aria-label="Open WhatsApp enquiry"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <MessageCircle />
+      </a>
+      <button
+        aria-label="Back to top"
+        onClick={() =>
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "instant"
+              : "smooth",
+          })
+        }
+      >
+        <ArrowUp />
+      </button>
+    </div>
+  );
+}

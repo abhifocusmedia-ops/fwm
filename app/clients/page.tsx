@@ -1,0 +1,1 @@
+import {PageIntro,ClientWall,Banner} from '@/components/sections';export const metadata={title:'Clients'};export default function Clients(){return <><PageIntro label="OUR CLIENTS" title="Better, together." description="A selection of brands and organizations from our existing portfolio."/><section className="section wrap"><ClientWall/></section><Banner/></>}
