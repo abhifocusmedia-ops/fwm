@@ -1,36 +1,42 @@
-import { PageIntro, Process, Banner } from "@/components/sections";
-import { Photo, Reveal } from "@/components/ui";
-export const metadata = { title: "About" };
+import type { Metadata } from "next";
+import { Process } from "@/components/sections";
+import { AboutCreative } from "@/components/about-creative";
+import "./about.css";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Meet Focus Web Media, an integrated creative and digital partner and a unit of Green FMC Advertising Firm.",
+};
 export default function About() {
   return (
     <>
-      <PageIntro
-        label="ABOUT FOCUS"
-        title="One team. Many perspectives."
-        description="A creative and digital partner built around the way modern brands work."
-      />
-      <section className="section wrap split">
-        <Photo
-          src="/images/home-hero.png"
-          alt="Focus Web Media office visual"
-        />
-        <Reveal>
-          <h2>
-            Connected by <em>purpose.</em>
-          </h2>
-          <p>
-            Focus Web Media is a unit of Green FMC Advertising Firm. Our
-            approach brings brand development, web technology, marketing and
-            production into one coordinated team.
-          </p>
-          <p>
-            We believe the strongest creative work starts with understanding the
-            business and connecting every decision to a clear objective.
-          </p>
-        </Reveal>
-      </section>
+      <AboutCreative />
       <Process />
-      <Banner />
+      <AboutClosing />
     </>
+  );
+}
+function AboutClosing() {
+  return (
+    <section className="fwm-about-closing">
+      <div className="wrap">
+        <div className="fwm-about-closing-copy">
+          <span className="fwm-about-kicker">
+            LET’S WORK TOGETHER
+          </span>
+          <h2>
+            Different perspectives.
+            <br />
+            One focused partner.
+          </h2>
+        </div>
+
+        <a className="button" href="/contact">
+          Start a conversation
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
   );
 }

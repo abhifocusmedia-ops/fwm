@@ -1560,3 +1560,26 @@ p {
     transform: none;
   }
 }
+
+/* Shared navigation: transparent at top, opaque on scroll, without layout shift. */
+header.fwm-site-header{background:transparent;backdrop-filter:none;border-bottom-color:transparent;transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease}
+header.fwm-site-header.is-solid{background:#fff;border-bottom-color:var(--line);box-shadow:0 4px 20px #1420190b}
+/* Keep the existing shared CTA motion for header, footer and About links. */
+@media(prefers-reduced-motion:reduce){header.fwm-site-header{transition:none}}
+
+/* True transparent header overlay: keep sticky positioning and reserve content space. */
+:root{--fwm-nav-height:80px}
+header.fwm-site-header{position:sticky;top:0;z-index:30;margin-bottom:calc(-1 * var(--fwm-nav-height));background:transparent;border-bottom:0;box-shadow:none;backdrop-filter:none;transition:background-color .35s ease,color .35s ease,box-shadow .35s ease}
+header.fwm-site-header.is-solid{background:#fff;box-shadow:0 4px 20px #14201912;color:var(--ink)}
+header.fwm-site-header.is-dark-hero{color:#fff}
+header.fwm-site-header.is-dark-hero .navlinks .active{color:var(--lime)}
+header.fwm-site-header.is-dark-hero .menu{color:#fff}
+header.fwm-site-header.is-dark-hero .navlinks .button{color:var(--ink)}
+header.fwm-site-header.is-solid .menu{color:var(--ink)}
+#main > .home-photo-hero:first-child{min-height:100svh}
+#main > .home-photo-hero:first-child .home-hero-content{padding-top:calc(90px + var(--fwm-nav-height))}
+#main > .page-intro:first-child{padding-top:calc(clamp(90px,11vw,160px) + var(--fwm-nav-height))}
+/* Keep non-hero routes clear of the navigation. */
+#main:not(:has(> .home-photo-hero:first-child, > .page-intro:first-child, > .fwm-about:first-child)){padding-top:var(--fwm-nav-height)}
+@media(max-width:720px){:root{--fwm-nav-height:68px}#main > .home-photo-hero:first-child .home-hero-content{padding-top:calc(75px + var(--fwm-nav-height))}}
+@media(prefers-reduced-motion:reduce){header.fwm-site-header{transition:none}}

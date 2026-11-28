@@ -1,1 +1,4 @@
-import {PageIntro,Banner} from '@/components/sections';import {WorkGrid} from '@/components/ui';export const metadata={title:'Our Work'};export default function Work(){return <><PageIntro label="SELECTED WORK" title="Creative work. Real brands." description="Explore a selection of our brand, digital and media projects."/><section className="section wrap"><WorkGrid/></section><Banner/></>}
+import { WorkShowcase } from '@/components/work-showcase';
+import './work.css';
+export const metadata = { title: 'Our Work', description: 'Explore selected brand, digital and offline projects by Focus Web Media.' };
+export default function WorkPage() { return <WorkShowcase />; }

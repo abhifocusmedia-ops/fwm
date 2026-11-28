@@ -1629,3 +1629,53 @@
 }
 
 .home-vector > svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Homepage polish: preserve approved layouts, assets and motion logic. */
+.home-art-section > .section {
+  padding-block: clamp(64px, 6.8vw, 100px);
+}
+.home-art-about .home-about-heading,
+.home-art-work .section-head,
+.home-art-approach .refined-approach-head {
+  margin-bottom: clamp(28px, 3.4vw, 46px);
+}
+.home-art-services .capability-heading {
+  margin-bottom: clamp(24px, 2.7vw, 36px);
+}
+.home-art-services .capability-layout {
+  gap: clamp(16px, 2.2vw, 30px);
+}
+.home-art-services .capability-menu { padding-top: 0; }
+.home-art-about .about-tag { margin-bottom: 14px; }
+/* Keep drawings legible in the margins, fading towards the reading area. */
+.home-art-section .home-vector {
+  opacity: .52;
+  mask-image: linear-gradient(225deg, #000 0%, #000 48%, transparent 95%);
+}
+.home-art-section .home-vector-bottom {
+  mask-image: linear-gradient(225deg, #000 0%, #000 48%, transparent 95%);
+}
+.home-art-work .home-vector { opacity: .78; color: #e1ffc4; }
+.home-art-approach .home-vector { opacity: .48; }
+@media (min-width: 1051px) {
+  .home-art-section .home-vector-top { right: -35px; top: -22px; }
+  .home-art-section .home-vector-bottom { left: -50px; bottom: -20px; }
+  .home-art-approach .home-vector-top { right: -115px; top: -60px; }
+  .home-art-approach .home-vector-bottom { left: -115px; bottom: -60px; }
+}
+@media (max-width: 740px) {
+  .home-art-section > .section { padding-block: 48px; }
+  .home-art-about .home-about-heading,
+  .home-art-work .section-head,
+  .home-art-approach .refined-approach-head { margin-bottom: 26px; }
+  .home-art-services .capability-layout { gap: 14px; }
+  .home-art-section .home-vector { opacity: .30; }
+  .home-art-work .home-vector { opacity: .50; }
+}
+
+/* Shared decorative artwork only: soften the strokes without changing drawing timing.
+   Also applies to About's separately rendered vector motifs. */
+.home-art-section .home-vector svg path,
+.fwm-about .fwm-about-vector path {
+  stroke-opacity: .60;
+}

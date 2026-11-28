@@ -1,1 +1,46 @@
-import {services} from '@/lib/data';import {notFound} from 'next/navigation';import {PageIntro,Process,Banner} from '@/components/sections';import {CTA} from '@/components/ui';type Props={params:Promise<{slug:string}>};export function generateStaticParams(){return services.map(({slug})=>({slug}))}export async function generateMetadata({params}:Props){const {slug}=await params;return {title:services.find(x=>x.slug===slug)?.title??'Service'}}export default async function Service({params}:Props){const {slug}=await params;const s=services.find(x=>x.slug===slug);if(!s)notFound();return <><PageIntro label="OUR SERVICES" title={s.title} description={s.description}/><section className="section wrap"><h2>What we can do for you.</h2><div className="service-grid">{s.items.map((x,i)=><article className="service-card" key={x}><span>0{i+1}</span><h3>{x}</h3></article>)}</div><CTA href="/services">Explore all services</CTA></section><Process/><Banner/></>}
+import { services, projects } from "@/lib/data";
+import { notFound } from "next/navigation";
+import { Process } from "@/components/sections";
+import { ServiceDetail } from "@/components/service-detail";
+import { serviceDetailContent } from "@/components/service-detail-content";
+import "./service-detail.css";
+
+type Props = { params: Promise<{ slug: string }> };
+export function generateStaticParams() {
+  return services.map(({ slug }) => ({ slug }));
+}
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const service = services.find((s) => s.slug === slug);
+  return {
+    title: service?.title ?? "Service",
+    description: service?.description,
+  };
+}
+export default async function ServicePage({ params }: Props) {
+  const { slug } = await params;
+  const service = services.find((s) => s.slug === slug);
+  const detail = serviceDetailContent[slug];
+  if (!service || !detail) notFound();
+  const related = services.filter(
+    (s) =>
+      s.slug !== slug && serviceDetailContent[s.slug]?.group === detail.group,
+  );
+  return (
+    <>
+      <ServiceDetail
+        service={service}
+        detail={detail}
+        projects={projects
+          .filter((p) => p.category === detail.category)
+          .slice(0, 3)}
+        related={(related.length
+          ? related
+          : services.filter((s) => s.slug !== slug)
+        ).slice(0, 3)}
+      >
+        <Process />
+      </ServiceDetail>
+    </>
+  );
+}

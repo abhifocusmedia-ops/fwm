@@ -1,1 +1,5 @@
-import {PageIntro} from '@/components/sections';import {ContactForm} from '@/components/ui';export const metadata={title:'Contact'};export default function Contact(){return <><PageIntro label="GET IN TOUCH" title="Let's make it happen." description="Bring your brief, your ambition or your biggest challenge."/><section className="section wrap split contact"><div><h2>Start a conversation.</h2><p>Tell us what you are working on.</p><p><a href="mailto:info@focuswebmedia.in">info@focuswebmedia.in</a></p><p><a href="tel:+919705455526">+91 97054 55526</a></p></div><ContactForm/></section></>}
+import type { Metadata } from 'next';
+import { ContactExperience } from '@/components/contact-experience';
+import './contact.css';
+export const metadata: Metadata = {title:'Contact',description:'Start a conversation with Focus Web Media about branding, technology, digital marketing and media.'};
+export default function ContactPage(){return <ContactExperience/>;}

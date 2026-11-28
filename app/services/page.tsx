@@ -1,1 +1,9 @@
-import {PageIntro,Process,Banner} from '@/components/sections';import {ServiceGrid} from '@/components/ui';export const metadata={title:'Services'};export default function Services(){return <><PageIntro label="OUR CAPABILITIES" title="Everything connects." description="From the first idea to the final execution, discover the disciplines that support your brand."/><section className="section light"><div className="wrap"><ServiceGrid/></div></section><Process/><Banner/></>}
+import type { Metadata } from 'next';
+import { Banner } from '@/components/sections';
+import { ServicesCreative } from '@/components/services-creative';
+import './services.css';
+
+export const metadata: Metadata = { title: 'Services', description: 'Explore the connected strategy, branding, technology, digital marketing and media capabilities of Focus Web Media.' };
+export default function Services() {
+  return <><ServicesCreative/><Banner/></>;
+}

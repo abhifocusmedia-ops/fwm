@@ -1,1 +1,5 @@
-import {PageIntro,ClientWall,Banner} from '@/components/sections';export const metadata={title:'Clients'};export default function Clients(){return <><PageIntro label="OUR CLIENTS" title="Better, together." description="A selection of brands and organizations from our existing portfolio."/><section className="section wrap"><ClientWall/></section><Banner/></>}
+import type { Metadata } from "next";
+import { ClientsShowcase } from "@/components/clients-showcase";
+import "./clients.css";
+export const metadata: Metadata = { title: "Clients", description: "Meet the brands and organizations Focus Web Media has worked with across strategy, creativity, technology and media." };
+export default function ClientsPage() { return <ClientsShowcase />; }

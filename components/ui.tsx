@@ -1,8 +1,9 @@
 "use client";
-import { useState, useRef, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { useState, useRef, useEffect, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useMotionValueEvent } from "framer-motion";
 import { ArrowUpRight, ArrowUp, Menu, X, MessageCircle } from "lucide-react";
 import Link from "next/link";
+import "../app/header-footer.css";
 import { usePathname } from "next/navigation";
 import { projects, services } from "@/lib/data";
 export function Brand({ light = false }: { light?: boolean } = {}) {
@@ -26,23 +27,49 @@ const nav = [
 ];
 export function Header() {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLButtonElement>(null);
   const path = usePathname();
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("pageshow", update);
+    return () => { window.removeEventListener("scroll", update); window.removeEventListener("pageshow", update); };
+  }, [path]);
+  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); menuRef.current?.focus(); }
+    };
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const resize = () => { if (desktop.matches) setOpen(false); };
+    window.addEventListener("keydown", close);
+    desktop.addEventListener("change", resize);
+    return () => { window.removeEventListener("keydown", close); desktop.removeEventListener("change", resize); };
+  }, [open]);
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12));
   const progress = useSpring(scrollYProgress);
+  const darkHero = path === "/" || /^\/(services|work|clients|contact)(\/|$)/.test(path ?? "") && path !== "/services";
+  const transparentDark = darkHero && !scrolled && !open;
   return (
-    <header>
+    <header className={`fwm-site-header${scrolled || open ? " is-solid" : ""}${transparentDark ? " is-dark-hero" : ""}`}>
       <motion.div className="progress" style={{ scaleX: progress }} />
       <div className="nav wrap">
-        <Brand />
+        <Brand light={transparentDark} />
         <button
           className="menu"
-          aria-label="Toggle navigation"
+          ref={menuRef}
+          aria-controls="fwm-primary-nav"
+          aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav className={open ? "navlinks opened" : "navlinks"}>
+        <nav id="fwm-primary-nav" aria-label="Main navigation" className={open ? "navlinks opened" : "navlinks"}>
           {nav.map(([name, url]) => (
             <Link
               key={url}
@@ -345,37 +372,30 @@ export function ContactForm() {
   );
 }
 export function Footer() {
+  const reduce = useReducedMotion();
   return (
-    <footer>
-      <div className="wrap">
-        <div className="footer-top">
-          <div>
-            <span className="eyebrow">LET'S MAKE SOMETHING MATTER.</span>
-            <h2>
-              Ready to <em>focus?</em>
-            </h2>
-            <CTA>Start a conversation</CTA>
-          </div>
-          <div>
-            <Brand />
-            <p>A unit of Green FMC Advertising Firm</p>
-            <a href="mailto:info@focuswebmedia.in">info@focuswebmedia.in</a>
-            <br />
-            <a href="tel:+919705455526">+91 97054 55526</a>
-          </div>
-          <div className="footer-nav">
-            {nav.map(([n, u]) => (
-              <Link key={u} href={u}>
-                {n}
-              </Link>
+    <footer className="fwm-premium-footer">
+      <div className="wrap fwm-footer-inner">
+        <div className="fwm-footer-lead">
+          <svg className="fwm-footer-art" viewBox="0 0 480 380" fill="none" aria-hidden="true">
+            {Array.from({ length: 9 }, (_, i) => (
+              <motion.path key={i} d={`M${-40+i*18} 380 C${20+i*14} 60 ${220+i*12} -70 ${510+i*8} ${100+i*24}`} stroke="currentColor" strokeWidth="1.2" initial={reduce ? false : {pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true,amount:0.15}} transition={{duration:2.6,delay:i*.14,ease:[.22,1,.36,1]}} />
             ))}
-            <Link href="/contact">Contact</Link>
+          </svg>
+          <div className="fwm-footer-lead-copy">
+            <span className="eyebrow">LET’S MAKE SOMETHING MATTER.</span>
+            <h2>Ready to <em>focus?</em></h2>
+            <p>Strategy, creativity and technology. One focused partner.</p>
           </div>
+          <div className="fwm-footer-action"><CTA>Start a conversation</CTA></div>
         </div>
-        <div className="footer-bottom">
-          © {new Date().getFullYear()} Focus Web Media{" "}
-          <span>Built around your brand.</span>
+        <div className="fwm-footer-columns">
+          <div className="fwm-footer-brand"><Brand light /><p>A unit of Green FMC Advertising Firm.</p></div>
+          <nav aria-label="Footer navigation" className="fwm-footer-links"><h3>Explore</h3>{nav.map(([name,url])=><Link key={url} href={url}>{name}</Link>)}<Link href="/contact">Contact</Link></nav>
+          <nav aria-label="Footer services" className="fwm-footer-links"><h3>Capabilities</h3>{["Strategy & Brand","Web & Technology","Digital Marketing","Media & Production","Offline Media"].map(name=><Link key={name} href="/services">{name}</Link>)}</nav>
+          <div className="fwm-footer-links fwm-footer-contact"><h3>Get in touch</h3><a href="mailto:info@focuswebmedia.in">info@focuswebmedia.in <ArrowUpRight size={15}/></a><a href="tel:+919705455526">+91 97054 55526 <ArrowUpRight size={15}/></a><a href="https://wa.me/919705455526" target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={15}/></a></div>
         </div>
+        <div className="footer-bottom fwm-footer-bottom"><span>© {new Date().getFullYear()} Focus Web Media</span><span>Built around your brand.</span></div>
       </div>
     </footer>
   );

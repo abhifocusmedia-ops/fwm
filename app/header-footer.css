@@ -1,0 +1,24 @@
+/* Scoped shared header/footer refinements. No page layout changes. */
+header.fwm-site-header .navlinks > a:not(.button){transition:color .3s ease}
+header.fwm-site-header .navlinks > a:not(.button):is(:hover,:focus-visible){color:#287d1d}
+header.fwm-site-header.is-dark-hero .navlinks > a:not(.button):is(:hover,:focus-visible){color:var(--lime)}
+header.fwm-site-header.is-dark-hero .navlinks > a:not(.button)::after{background:var(--lime)}
+header.fwm-site-header .navlinks .button, .fwm-premium-footer .button{padding:14px 22px;gap:14px}
+header.fwm-site-header .navlinks .button::before,.fwm-premium-footer .button::before{transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1);background:#245c2a}
+header.fwm-site-header .navlinks .button:is(:hover,:focus-visible)::before,.fwm-premium-footer .button:is(:hover,:focus-visible)::before{transform:scaleX(1)}
+header.fwm-site-header .navlinks .button:is(:hover,:focus-visible),header.fwm-site-header.is-dark-hero .navlinks .button:is(:hover,:focus-visible),.fwm-premium-footer .button:is(:hover,:focus-visible){color:white}
+@media(max-width:900px){
+ header.fwm-site-header .menu{display:grid;place-items:center;width:44px;height:44px;padding:8px;border-radius:50%;color:inherit}
+ header.fwm-site-header .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:white;color:#142019;padding:18px 5% 26px;flex-direction:column;align-items:stretch;gap:6px;max-height:calc(100dvh - var(--fwm-nav-height,80px));overflow:auto;box-shadow:0 16px 24px #14201915}
+ header.fwm-site-header .navlinks.opened{display:flex;animation:fwmNavEnter .35s cubic-bezier(.22,1,.36,1) both}
+ header.fwm-site-header .navlinks>a:not(.button){padding:13px 0;border-bottom:1px solid #e2e9df}
+ header.fwm-site-header .navlinks .button{align-self:flex-start;margin-top:12px}
+}
+@keyframes fwmNavEnter{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+footer.fwm-premium-footer{background:#102518;color:#fff;padding:0 0 26px;overflow:hidden}
+.fwm-footer-lead{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:clamp(48px,7vw,100px) 0;border-bottom:1px solid #ffffff26}
+.fwm-footer-lead-copy{min-width:0}.fwm-footer-lead .eyebrow{color:#a3e635;margin-bottom:16px}.fwm-footer-lead h2{font-size:clamp(48px,8vw,112px);letter-spacing:-.065em;line-height:1.02;color:#fff}.fwm-footer-lead p{margin:18px 0 0;color:#c9dbc4}.fwm-footer-action{flex-shrink:0}.fwm-footer-art{position:absolute;z-index:-1;right:-8%;top:0;height:100%;width:52%;color:#a3e635;opacity:.25;pointer-events:none}
+.fwm-footer-columns{display:grid;grid-template-columns:1.15fr .75fr 1fr 1.3fr;gap:clamp(20px,3vw,48px);padding:46px 0 24px}.fwm-footer-columns>*{min-width:0}.fwm-footer-brand .brand{display:inline-block}.fwm-footer-brand .brand img{max-width:100%;height:auto}.fwm-footer-brand p{font-size:14px;color:#c5d4c0;margin:16px 0}.fwm-footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.fwm-footer-links h3{font-size:15px;letter-spacing:0;color:#fff;margin:0 0 8px}.fwm-footer-links a{font-size:14px;color:#c5d4c0;overflow-wrap:anywhere;transition:color .3s;display:inline-flex;align-items:center;gap:6px}.fwm-footer-links a svg{flex-shrink:0;transition:transform .3s}.fwm-footer-links a:is(:hover,:focus-visible){color:#a3e635}.fwm-footer-links a:is(:hover,:focus-visible) svg{transform:translate(3px,-3px)}.fwm-footer-bottom{margin-top:20px;padding-top:22px;color:#c5d4c0}
+@media(max-width:950px){.fwm-footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:35px}}
+@media(max-width:600px){.fwm-footer-lead{align-items:flex-start;flex-direction:column;gap:22px}.fwm-footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.fwm-footer-brand,.fwm-footer-contact{grid-column:1/-1}.fwm-footer-art{width:85%;opacity:.16}.fwm-footer-links a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){header.fwm-site-header .navlinks.opened{animation:none}header.fwm-site-header .navlinks a,header.fwm-site-header .navlinks a::before,.fwm-premium-footer .button,.fwm-premium-footer .button::before,.fwm-footer-links a,.fwm-footer-links a svg{transition:none}}
