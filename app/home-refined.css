@@ -642,7 +642,7 @@
     width: 44%;
     max-width: 490px;
     transform: translateX(0);
-    transition: transform 1.45s cubic-bezier(0.45, 0, 0.2, 1);
+    transition: transform 0.85s cubic-bezier(0.45, 0, 0.2, 1);
     margin: 0;
   }
   .approach-interaction.is-open .combined-approach {
@@ -1471,10 +1471,9 @@
 .live-inspired-work .masonry-work-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.75fr) minmax(
-      0,
-      1fr
-    ) minmax(0, 1fr);
+  grid-template-rows:
+    minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.75fr) minmax(0, 1fr)
+    minmax(0, 1fr);
   grid-template-areas: "a c c" "b c c" "d e f" "g g h" "g g i";
   aspect-ratio: 308 / 491;
   gap: clamp(4px, 0.65vw, 12px);
@@ -1541,7 +1540,6 @@
   transition-delay: 0.42s, 0s, 0s;
 }
 @media (max-width: 850px) {
-  
   .live-inspired-work .masonry-work-item .work-hover-copy {
     left: 10px;
     bottom: 10px;
@@ -1584,24 +1582,40 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  
   .live-inspired-work .masonry-work-item .refined-project-arrow {
     transition: none !important;
   }
 }
 
 /* Approved masonry and hover sequence are unchanged. Green surface + new vectors. */
-.home-art-work { background: var(--green); }
-.home-art-work > .refined-work { color: #fff; }
+.home-art-work {
+  background: var(--green);
+}
+.home-art-work > .refined-work {
+  color: #fff;
+}
 .home-art-work .section-head .eyebrow,
 .home-art-work .section-head h2,
 .home-art-work .section-head h2 em,
-.home-art-work .section-head p { color: #fff; }
-.home-art-work .section-head .eyebrow { border-color: #ffffff80; }
-.home-art-work .section-head .button { background: #fff; color: #18371c; }
-.home-art-work .section-head .button::before { background: #18371c; }
-.home-art-work .section-head .button:hover { color: #fff; }
-.home-art-work .section-head .button:focus-visible { outline-color: white; }
+.home-art-work .section-head p {
+  color: #fff;
+}
+.home-art-work .section-head .eyebrow {
+  border-color: #ffffff80;
+}
+.home-art-work .section-head .button {
+  background: #fff;
+  color: #18371c;
+}
+.home-art-work .section-head .button::before {
+  background: #18371c;
+}
+.home-art-work .section-head .button:hover {
+  color: #fff;
+}
+.home-art-work .section-head .button:focus-visible {
+  outline-color: white;
+}
 .home-vector {
   position: absolute;
   width: min(68%, 900px);
@@ -1609,26 +1623,65 @@
   z-index: 0;
   pointer-events: none;
   color: #579b32;
-  opacity: .48;
+  opacity: 0.48;
   overflow: visible;
 }
-.home-vector-top { top: -55px; right: -65px; }
-.home-vector-bottom { bottom: -40px; left: -85px; rotate: 180deg; }
-.home-art-work .home-vector { color: #e1ffc4; opacity: .66; }
-.home-art-approach .home-vector { width: min(49%, 680px); opacity: .42; }
-.home-art-approach .home-vector-top { right: -150px; top: -95px; }
-.home-art-approach .home-vector-bottom { left: -150px; bottom: -95px; }
+.home-vector-top {
+  top: -55px;
+  right: -65px;
+}
+.home-vector-bottom {
+  bottom: -40px;
+  left: -85px;
+  rotate: 180deg;
+}
+.home-art-work .home-vector {
+  color: #e1ffc4;
+  opacity: 0.66;
+}
+.home-art-approach .home-vector {
+  width: min(49%, 680px);
+  opacity: 0.42;
+}
+.home-art-approach .home-vector-top {
+  right: -150px;
+  top: -95px;
+}
+.home-art-approach .home-vector-bottom {
+  left: -150px;
+  bottom: -95px;
+}
 @media (max-width: 740px) {
-  .home-vector { width: 90%; opacity: .34; }
-  .home-vector-top { top: -20px; right: -65px; }
-  .home-vector-bottom { bottom: -25px; left: -65px; }
-  .home-art-approach .home-vector { width: 85%; opacity: .28; }
+  .home-vector {
+    width: 90%;
+    opacity: 0.34;
+  }
+  .home-vector-top {
+    top: -20px;
+    right: -65px;
+  }
+  .home-vector-bottom {
+    bottom: -25px;
+    left: -65px;
+  }
+  .home-art-approach .home-vector {
+    width: 85%;
+    opacity: 0.28;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-vector path { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+  .home-vector path {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
 }
 
-.home-vector > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.home-vector > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
 
 /* Homepage polish: preserve approved layouts, assets and motion logic. */
 .home-art-section > .section {
@@ -1645,37 +1698,68 @@
 .home-art-services .capability-layout {
   gap: clamp(16px, 2.2vw, 30px);
 }
-.home-art-services .capability-menu { padding-top: 0; }
-.home-art-about .about-tag { margin-bottom: 14px; }
+.home-art-services .capability-menu {
+  padding-top: 0;
+}
+.home-art-about .about-tag {
+  margin-bottom: 14px;
+}
 /* Keep drawings legible in the margins, fading towards the reading area. */
 .home-art-section .home-vector {
-  opacity: .52;
+  opacity: 0.52;
   mask-image: linear-gradient(225deg, #000 0%, #000 48%, transparent 95%);
 }
 .home-art-section .home-vector-bottom {
   mask-image: linear-gradient(225deg, #000 0%, #000 48%, transparent 95%);
 }
-.home-art-work .home-vector { opacity: .78; color: #e1ffc4; }
-.home-art-approach .home-vector { opacity: .48; }
+.home-art-work .home-vector {
+  opacity: 0.78;
+  color: #e1ffc4;
+}
+.home-art-approach .home-vector {
+  opacity: 0.48;
+}
 @media (min-width: 1051px) {
-  .home-art-section .home-vector-top { right: -35px; top: -22px; }
-  .home-art-section .home-vector-bottom { left: -50px; bottom: -20px; }
-  .home-art-approach .home-vector-top { right: -115px; top: -60px; }
-  .home-art-approach .home-vector-bottom { left: -115px; bottom: -60px; }
+  .home-art-section .home-vector-top {
+    right: -35px;
+    top: -22px;
+  }
+  .home-art-section .home-vector-bottom {
+    left: -50px;
+    bottom: -20px;
+  }
+  .home-art-approach .home-vector-top {
+    right: -115px;
+    top: -60px;
+  }
+  .home-art-approach .home-vector-bottom {
+    left: -115px;
+    bottom: -60px;
+  }
 }
 @media (max-width: 740px) {
-  .home-art-section > .section { padding-block: 48px; }
+  .home-art-section > .section {
+    padding-block: 48px;
+  }
   .home-art-about .home-about-heading,
   .home-art-work .section-head,
-  .home-art-approach .refined-approach-head { margin-bottom: 26px; }
-  .home-art-services .capability-layout { gap: 14px; }
-  .home-art-section .home-vector { opacity: .30; }
-  .home-art-work .home-vector { opacity: .50; }
+  .home-art-approach .refined-approach-head {
+    margin-bottom: 26px;
+  }
+  .home-art-services .capability-layout {
+    gap: 14px;
+  }
+  .home-art-section .home-vector {
+    opacity: 0.3;
+  }
+  .home-art-work .home-vector {
+    opacity: 0.5;
+  }
 }
 
 /* Shared decorative artwork only: soften the strokes without changing drawing timing.
    Also applies to About's separately rendered vector motifs. */
 .home-art-section .home-vector svg path,
 .fwm-about .fwm-about-vector path {
-  stroke-opacity: .60;
+  stroke-opacity: 0.6;
 }

@@ -425,7 +425,7 @@ export function HomeApproach() {
   const openedAt = useRef(0);
   useEffect(() => {
     if (!inView || formed) return;
-    const timer = window.setTimeout(() => setFormed(true), reduce ? 0 : 3100);
+    const timer = window.setTimeout(() => setFormed(true), reduce ? 0 : 1700);
     return () => window.clearTimeout(timer);
   }, [inView, formed, reduce]);
   useEffect(() => {
@@ -439,7 +439,7 @@ export function HomeApproach() {
           }
           return (previous + 1) % approach.length;
         }),
-      active === null ? 150 : 4300,
+      active === null ? 100 : 3500,
     );
     return () => window.clearTimeout(timer);
   }, [formed, inView, paused, interacting, reduce, active, manual]);
@@ -477,7 +477,7 @@ export function HomeApproach() {
             viewport={{ once: true, amount: 0.25 }}
             variants={{
               hidden: {},
-              visible: { transition: { staggerChildren: reduce ? 0 : 0.65 } },
+              visible: { transition: { staggerChildren: reduce ? 0 : 0.28 } },
             }}
           >
             <svg
@@ -529,7 +529,7 @@ export function HomeApproach() {
                         y: 0,
                         scale: 1,
                         transition: {
-                          duration: reduce ? 0 : 0.85,
+                          duration: reduce ? 0 : 0.50,
                           ease: [0.22, 1, 0.36, 1],
                         },
                       },
@@ -633,19 +633,19 @@ export function HomeApproach() {
             </AnimatePresence>
           </div>
         </div>
-        <p className="approach-hint">
+        {/* <p className="approach-hint">
           {active === null
             ? "Explore each stage — hover or tap a segment."
             : "Hover or tap any stage to explore at your own pace."}
-        </p>
-        <button
+        </p> */}
+        {/* <button
           type="button"
           className="approach-play"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
         >
           {paused ? "Resume automatic playback" : "Pause automatic playback"}
-        </button>
+        </button> */}
       </div>
     </section>
   );
