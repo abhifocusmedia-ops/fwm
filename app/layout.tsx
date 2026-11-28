@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header, Footer, Floating } from "@/components/ui";
 import "./globals.css";
+import "./home-refined.css";
 export const metadata: Metadata = {
   title: {
     default: "Focus Web Media | Creative & Digital Agency",

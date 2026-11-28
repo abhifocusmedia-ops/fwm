@@ -1465,22 +1465,6 @@
   z-index: 1;
   background: transparent;
 }
-.home-scroll-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  color: #83b957;
-  opacity: 0.23;
-  pointer-events: none;
-}
-.home-art-work .home-scroll-art {
-  opacity: 0.17;
-}
-.home-art-about .home-scroll-art {
-  opacity: 0.19;
-}
 
 /* Original FWM mosaic: 2 stacked squares + large square, 3 landscape tiles,
    then the mirrored square arrangement. Keep the custom hover sequence. */
@@ -1557,9 +1541,7 @@
   transition-delay: 0.42s, 0s, 0s;
 }
 @media (max-width: 850px) {
-  .home-scroll-art {
-    opacity: 0.15;
-  }
+  
   .live-inspired-work .masonry-work-item .work-hover-copy {
     left: 10px;
     bottom: 10px;
@@ -1600,17 +1582,50 @@
     opacity: 1;
   }
 }
-@media (max-width: 480px) {
-  .home-scroll-art {
-    opacity: 0.12;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .home-scroll-art path {
-    stroke-dasharray: none !important;
-    stroke-dashoffset: 0 !important;
-  }
+  
   .live-inspired-work .masonry-work-item .refined-project-arrow {
     transition: none !important;
   }
 }
+
+/* Approved masonry and hover sequence are unchanged. Green surface + new vectors. */
+.home-art-work { background: var(--green); }
+.home-art-work > .refined-work { color: #fff; }
+.home-art-work .section-head .eyebrow,
+.home-art-work .section-head h2,
+.home-art-work .section-head h2 em,
+.home-art-work .section-head p { color: #fff; }
+.home-art-work .section-head .eyebrow { border-color: #ffffff80; }
+.home-art-work .section-head .button { background: #fff; color: #18371c; }
+.home-art-work .section-head .button::before { background: #18371c; }
+.home-art-work .section-head .button:hover { color: #fff; }
+.home-art-work .section-head .button:focus-visible { outline-color: white; }
+.home-vector {
+  position: absolute;
+  width: min(68%, 900px);
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  color: #579b32;
+  opacity: .48;
+  overflow: visible;
+}
+.home-vector-top { top: -55px; right: -65px; }
+.home-vector-bottom { bottom: -40px; left: -85px; rotate: 180deg; }
+.home-art-work .home-vector { color: #e1ffc4; opacity: .66; }
+.home-art-approach .home-vector { width: min(49%, 680px); opacity: .42; }
+.home-art-approach .home-vector-top { right: -150px; top: -95px; }
+.home-art-approach .home-vector-bottom { left: -150px; bottom: -95px; }
+@media (max-width: 740px) {
+  .home-vector { width: 90%; opacity: .34; }
+  .home-vector-top { top: -20px; right: -65px; }
+  .home-vector-bottom { bottom: -25px; left: -65px; }
+  .home-art-approach .home-vector { width: 85%; opacity: .28; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-vector path { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+}
+
+.home-vector > svg { display: block; width: 100%; height: auto; overflow: visible; }

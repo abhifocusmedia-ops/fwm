@@ -1,6 +1,7 @@
+import {HomeApproach,HomeArtSection} from "./home-refined";
 import {CTA,Reveal} from './ui';
 import {clients} from '@/lib/data';
 export function PageIntro({label,title,description}:{label:string,title:string,description:string}){return <section className="page-intro"><div className="wrap"><Reveal><span className="eyebrow"><i/> {label}</span><h1>{title}</h1><p>{description}</p></Reveal></div></section>}
-export function Process(){return <section className="section dark"><div className="wrap"><Reveal><span className="eyebrow">OUR APPROACH</span><h2>Clarity before <em>creativity.</em></h2></Reveal><div className="process-grid">{[['Discover','Understand the business, the audience and the challenge.'],['Define','Establish a direction and agree on the objectives.'],['Create','Bring the plan to life across the relevant channels.'],['Refine','Review the work, learn and improve.']].map(([t,d],i)=><Reveal key={t}><div className="process-card"><span>0{i+1}</span><h3>{t}</h3><p>{d}</p></div></Reveal>)}</div></div></section>}
+export function Process(){return <HomeArtSection variant="approach"><HomeApproach/></HomeArtSection>}
 export function ClientWall({limit}:{limit?:number}){return <div className="client-grid">{clients.slice(0,limit??clients.length).map(c=><div key={c}>{c}</div>)}</div>}
 export function Banner(){return <section className="banner"><div className="wrap"><h2>Big ideas.<br/>One focused team.</h2><CTA>Tell us your idea</CTA></div></section>}

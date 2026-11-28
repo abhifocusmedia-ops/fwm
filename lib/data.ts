@@ -1,4 +1,4 @@
-export const origin = "https://focuswebmedia.in";
+
 export const services = [
   [
     "strategy",

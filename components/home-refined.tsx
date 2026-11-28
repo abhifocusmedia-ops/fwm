@@ -7,6 +7,7 @@ import {
   useInView,
   useScroll,
   useTransform,
+  useSpring,
 } from "framer-motion";
 import {
   ArrowUpRight,
@@ -649,25 +650,84 @@ export function HomeApproach() {
   );
 }
 
-// Section-local scroll progress draws a connected family of decorative curves.
+// Decorative vector motifs: independent of layout and interactive content.
 const homeArtPaths = {
-  about: [
-    "M-120 590 C230 720 400 530 610 250 S1100 -110 1540 130",
-    "M-90 650 C270 790 460 610 700 310 S1170 -50 1530 210",
-  ],
-  services: [
-    "M-110 760 C220 420 720 920 1070 320 S1440 -40 1570 70",
-    "M-90 820 C260 490 770 980 1140 390 S1470 20 1600 130",
-  ],
-  work: [
-    "M-120 120 C270 -120 410 570 750 500 S1190 80 1540 420",
-    "M-100 180 C280 -60 440 630 790 570 S1230 150 1560 490",
-  ],
-  approach: [
-    "M-120 640 C180 810 310 260 650 310 S1130 740 1530 100",
-    "M-100 700 C230 850 350 320 700 370 S1170 800 1560 160",
-  ],
+  about: Array.from(
+    { length: 7 },
+    (_, i) =>
+      `M-40 ${270 + i * 24} C120 ${40 + i * 18} 310 ${-60 + i * 28} 455 ${120 + i * 24} S650 ${280 + i * 12} 820 ${30 + i * 22}`,
+  ),
+  services: Array.from(
+    { length: 7 },
+    (_, i) =>
+      `M${35 + i * 30} -30 C${-90 + i * 30} 160 ${115 + i * 30} 285 ${320 + i * 30} 225 S${610 + i * 26} 145 ${780 + i * 20} 390`,
+  ),
+  work: Array.from(
+    { length: 6 },
+    (_, i) =>
+      `M-50 ${330 + i * 25} L${220 + i * 32} ${30 + i * 16} Q${250 + i * 32} ${-4 + i * 16} ${280 + i * 32} ${30 + i * 16} L${690 + i * 24} 480`,
+  ),
+  approach: Array.from({ length: 7 }, (_, i) => {
+    const r = 75 + i * 32;
+    return `M400 ${230 - r} L${400 + r} 230 L400 ${230 + r} L${400 - r} 230 Z`;
+  }),
 };
+
+function SectionVector({
+  variant,
+  placement,
+}: {
+  variant: keyof typeof homeArtPaths;
+  placement: "top" | "bottom";
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  // Start just inside the viewport and allow the artwork to draw across a longer scroll range.
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 92%", "start 15%"],
+  });
+  const firstTarget = useTransform(scrollYProgress, [0.08, 0.85], [0, 1]);
+  const secondTarget = useTransform(scrollYProgress, [0.25, 1], [0, 1]);
+  // A slow, non-overshooting spring makes the drawing visible even on quick scrolls.
+  const first = useSpring(firstTarget, {
+    stiffness: 18,
+    damping: 12,
+    mass: 1.2,
+    restDelta: 0.001,
+  });
+  const second = useSpring(secondTarget, {
+    stiffness: 15,
+    damping: 12,
+    mass: 1.2,
+    restDelta: 0.001,
+  });
+  return (
+    <div
+      ref={ref}
+      className={`home-vector home-vector-${placement}`}
+      aria-hidden="true"
+    >
+      <motion.svg viewBox="0 0 800 460" focusable="false">
+        {homeArtPaths[variant].map((d, i) => (
+          <motion.path
+            key={i}
+            d={d}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={i % 3 === 0 ? 2.4 : 1.45}
+            vectorEffect="non-scaling-stroke"
+            strokeLinecap="round"
+            style={
+              reduce ? undefined : { pathLength: i % 2 === 0 ? first : second }
+            }
+          />
+        ))}
+      </motion.svg>
+    </div>
+  );
+}
+
 export function HomeArtSection({
   variant,
   children,
@@ -675,37 +735,10 @@ export function HomeArtSection({
   variant: keyof typeof homeArtPaths;
   children: React.ReactNode;
 }) {
-  const target = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target,
-    offset: ["start 95%", "end 45%"],
-  });
-  const first = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
-  const second = useTransform(scrollYProgress, [0.1, 0.95], [0, 1]);
   return (
-    <div ref={target} className={`home-art-section home-art-${variant}`}>
-      <svg
-        className="home-scroll-art"
-        viewBox="0 0 1440 800"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        {homeArtPaths[variant].map((d, i) => (
-          <motion.path
-            key={d}
-            d={d}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={i === 0 ? 1.5 : 1}
-            vectorEffect="non-scaling-stroke"
-            style={
-              reduce ? undefined : { pathLength: i === 0 ? first : second }
-            }
-          />
-        ))}
-      </svg>
+    <div className={`home-art-section home-art-${variant}`}>
+      <SectionVector variant={variant} placement="top" />
+      <SectionVector variant={variant} placement="bottom" />
       {children}
     </div>
   );
