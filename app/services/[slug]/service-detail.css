@@ -375,3 +375,259 @@
     transition: none;
   }
 }
+/* ========================================
+   SERVICE INNER PAGES — Editorial Theme
+======================================== */
+
+.fwm-detail {
+  background: #ffffff;
+  color: #171717;
+}
+
+/* Hero section */
+
+.fwm-detail-hero {
+  background: #171717;
+  color: #ffffff;
+}
+
+.fwm-detail-hero h1 {
+  color: #ffffff;
+}
+
+.fwm-detail-hero h1 span {
+  color: #91d477;
+}
+
+.fwm-detail-hero p {
+  color: #c7c7c7;
+}
+
+.fwm-detail-hero-art svg stop {
+  stop-color: #91d477;
+}
+
+.fwm-detail-hero-art svg circle {
+  stroke: #91d477;
+}
+
+.fwm-detail-hero-art svg path[fill="#a3e635"] {
+  fill: #91d477;
+}
+
+/* Eyebrows */
+
+.fwm-detail .eyebrow,
+.fwm-detail .fwm-detail-kicker {
+  color: #26751a;
+  font-weight: 700;
+}
+
+.fwm-detail .eyebrow i {
+  background: currentColor;
+  width: 32px;
+  height: 1px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.fwm-detail-hero .fwm-detail-kicker,
+.fwm-detail-work .fwm-detail-kicker,
+.fwm-detail-closing .fwm-detail-kicker {
+  color: #91d477;
+}
+
+/* Navigation links */
+
+.fwm-detail-back {
+  color: inherit;
+}
+
+.fwm-detail-back:hover {
+  color: #91d477;
+}
+
+/* What we do for you section */
+
+.fwm-detail .home-art-services {
+  background: #f5f5f5;
+  color: #171717;
+}
+
+.fwm-detail .home-vector {
+  color: #171717;
+  opacity: 0.08;
+}
+
+.fwm-detail-section h2 {
+  color: #171717;
+}
+
+.fwm-detail-heading p {
+  color: #606060;
+}
+
+/* Service cards */
+
+.fwm-detail-card {
+  background: #ffffff;
+  border-color: #dedede;
+  color: #171717;
+}
+
+.fwm-detail-card::before {
+  background: #171717;
+}
+
+.fwm-detail-card-top {
+  color: #26751a;
+}
+
+.fwm-detail-card p {
+  color: #606060;
+  transition: color 0.4s;
+}
+
+.fwm-detail-card:hover {
+  color: #ffffff;
+  border-color: #171717;
+}
+
+.fwm-detail-card:hover h3 {
+  color: #ffffff;
+}
+
+.fwm-detail-card:hover p {
+  color: #c7c7c7;
+}
+
+.fwm-detail-card:hover .fwm-detail-card-top {
+  color: #91d477;
+}
+
+/* Portfolio section */
+
+.fwm-detail-work {
+  background: #171717;
+  color: #ffffff;
+}
+
+.fwm-detail-work h2 {
+  color: #ffffff;
+}
+
+.fwm-detail-project {
+  background: #242424;
+  color: #ffffff;
+}
+
+.fwm-detail-project span {
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.88)
+  );
+  color: #ffffff;
+}
+
+.fwm-detail-project span svg {
+  color: #91d477;
+}
+
+.fwm-detail-project:focus-visible {
+  outline-color: #91d477;
+}
+
+/* Related services */
+
+.fwm-detail-related a {
+  background: #ffffff;
+  border-color: #dedede;
+  color: #171717;
+}
+
+.fwm-detail-related a::before {
+  background: #171717;
+}
+
+.fwm-detail-related a small {
+  color: #606060;
+  transition: color 0.4s;
+}
+
+.fwm-detail-related a svg {
+  color: #26751a;
+}
+
+.fwm-detail-related a:is(
+  :hover, :focus-visible
+) {
+  background: #ffffff;
+  border-color: #171717;
+  color: #ffffff;
+}
+
+.fwm-detail-related a:is(
+  :hover, :focus-visible
+) small {
+  color: #c7c7c7;
+}
+
+.fwm-detail-related a:is(
+  :hover, :focus-visible
+) svg {
+  color: #91d477;
+}
+
+/* Closing CTA section */
+
+.fwm-detail-closing {
+  background: #171717;
+  color: #ffffff;
+}
+
+.fwm-detail-closing h2 {
+  color: #ffffff;
+}
+
+/* Buttons */
+
+.fwm-detail .button {
+  background: #ffffff;
+  color: #171717;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.fwm-detail .button::before,
+.fwm-detail .button::after {
+  background: #26751a;
+}
+
+.fwm-detail .button:is(
+  :hover, :focus-visible
+) {
+  background: #26751a;
+  border-color: #26751a;
+  color: #ffffff;
+}
+/* Shared homepage approach section */
+
+.fwm-detail .eh-approach-v3 {
+  background: #ffffff;
+  color: #171717;
+}
+
+.fwm-detail .eh-approach-v3 .eh-kicker {
+  color: #26751a;
+  font-weight: 700;
+}
+
+.fwm-detail .eh-approach-v3 h2,
+.fwm-detail .eh-approach-v3 h3 {
+  color: #171717;
+}
+
+.fwm-detail .eh-approach-v3 p:not(.eh-kicker) {
+  color: #606060;
+}

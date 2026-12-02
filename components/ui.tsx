@@ -709,10 +709,9 @@ export function Header() {
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12));
   const progress = useSpring(scrollYProgress);
   const darkHero =
-    path === "/" ||
-    path === "/about" ||
-    (/^\/(services|work|clients|contact)(\/|$)/.test(path ?? "") &&
-      path !== "/services");
+  path === "/" ||
+  path === "/about" ||
+  /^\/(services|work|clients|contact)(\/|$)/.test(path ?? "");
   const transparentDark = darkHero && !scrolled && !open;
   return (
     <header

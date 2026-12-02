@@ -32,3 +32,169 @@
 @media(max-width:760px){.fwm-contact-hero{padding:calc(var(--fwm-nav-height,68px) + 42px) 0 40px}.fwm-contact-hero-grid,.fwm-contact-grid{grid-template-columns:1fr}.fwm-contact-visual{min-height:125px}.fwm-contact-grid{gap:30px}}
 @media(max-width:460px){.fwm-contact-fields{grid-template-columns:1fr}.fwm-contact-links a{padding:15px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.fwm-contact-page *,.fwm-contact-page *::before{transition:none!important;animation:none!important}}
+
+/* ========================================
+   CONTACT — Consistent Editorial Theme
+======================================== */
+
+.fwm-contact-page {
+  background: #ffffff;
+  color: #171717;
+}
+
+/* Hero section */
+
+.fwm-contact-hero {
+  background: #171717;
+  color: #ffffff;
+}
+
+.fwm-contact-hero h1 {
+  color: #ffffff;
+}
+
+.fwm-contact-hero h1 em {
+  color: #91d477;
+}
+
+.fwm-contact-hero p {
+  color: #c7c7c7;
+}
+
+.fwm-contact-visual {
+  color: #ffffff;
+}
+
+.fwm-contact-hero .fwm-contact-art {
+  color: #91d477;
+}
+
+/* Eyebrows */
+
+.fwm-contact-kicker {
+  color: #26751a;
+  font-weight: 700;
+}
+
+.fwm-contact-hero .fwm-contact-kicker {
+  color: #91d477;
+}
+
+/* Contact body */
+
+.fwm-contact-body {
+  background: #f5f5f5;
+}
+
+.fwm-contact-body > .fwm-contact-art {
+  color: #171717;
+  opacity: 0.12;
+}
+
+/* Contact information */
+
+.fwm-contact-info h2,
+.fwm-contact-form-panel h2 {
+  color: #171717;
+}
+
+.fwm-contact-info h2 em {
+  color: #26751a;
+}
+
+.fwm-contact-info p,
+.fwm-contact-form-panel > p {
+  color: #606060;
+}
+
+/* Contact cards */
+
+.fwm-contact-links a {
+  background: #ffffff;
+  color: #171717;
+  border-color: #dedede;
+}
+
+.fwm-contact-links a::before {
+  background: #171717;
+}
+
+.fwm-contact-links a svg {
+  color: #26751a;
+}
+
+.fwm-contact-links a:is(:hover, :focus-visible) {
+  color: #ffffff;
+  border-color: #171717;
+}
+
+.fwm-contact-links a:is(:hover, :focus-visible) svg {
+  color: #91d477;
+}
+
+/* Enquiry form panel */
+
+.fwm-contact-form-panel {
+  background: #ffffff;
+  border-color: #dedede;
+  box-shadow: 0 12px 40px #00000008;
+}
+
+.fwm-contact-form-panel label {
+  color: #171717;
+  font-weight: 600;
+}
+
+/* Form fields */
+
+.fwm-contact-form-panel input,
+.fwm-contact-form-panel select,
+.fwm-contact-form-panel textarea {
+  background: #f8f8f8;
+  border-color: #dedede;
+  color: #171717;
+}
+
+.fwm-contact-form-panel :is(
+  input, select, textarea
+):focus {
+  outline: 2px solid #26751a;
+  outline-offset: 2px;
+  border-color: #26751a;
+}
+
+.fwm-contact-form-panel input::placeholder,
+.fwm-contact-form-panel textarea::placeholder {
+  color: #808080;
+}
+
+/* Submit button */
+
+.fwm-contact-form-panel .button {
+  background: #171717;
+  color: #ffffff;
+  border: 1px solid #171717;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.fwm-contact-form-panel .button::before,
+.fwm-contact-form-panel .button::after {
+  background: #26751a;
+}
+
+.fwm-contact-form-panel .button:is(
+  :hover, :focus-visible
+) {
+  background: #26751a;
+  border-color: #26751a;
+  color: #ffffff;
+}
+
+/* Form supporting text */
+
+.fwm-contact-note,
+.fwm-contact-status,
+.fwm-contact-parent {
+  color: #606060;
+}
