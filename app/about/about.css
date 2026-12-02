@@ -66,7 +66,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 10px;
-  background: #e0eadb;
+  background: #e8e8e8;
   aspect-ratio: 5/4;
 }
 .fwm-about-photo img {
@@ -131,17 +131,6 @@
 .fwm-about-button:hover span {
   transform: translate(3px, -3px);
 }
-.fwm-about-vector {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: #8dbf65;
-  opacity: 0.4;
-  z-index: -1;
-  pointer-events: none;
-  mask-image: linear-gradient(100deg, transparent 10%, #000 65%);
-}
 .fwm-about-story .fwm-about-split {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
 }
@@ -155,7 +144,7 @@
   padding-bottom: 6px;
 }
 .fwm-about-values {
-  background: #f0f5ec;
+  background: #f5f4f0;
 }
 .fwm-about-values-grid {
   display: grid;
@@ -235,7 +224,7 @@
 }
 .fwm-about-closing {
   padding: clamp(60px, 7vw, 100px) 0;
-  background: #18371c;
+  background: #171717;
   color: white;
   text-align: center;
 }
@@ -280,9 +269,6 @@
   .fwm-about-cap {
     min-height: 160px;
   }
-  .fwm-about-vector {
-    opacity: 0.28;
-  }
   .fwm-about h1 {
     font-size: clamp(43px, 11vw, 60px);
   }
@@ -321,11 +307,6 @@
   text-align: center;
   gap: 12px;
 }
-.fwm-about-values .fwm-about-vector,
-.fwm-about-capabilities .fwm-about-vector {
-  opacity: 0.65;
-  mask-image: linear-gradient(110deg, transparent 4%, #000 45%, #000 100%);
-}
 .fwm-about-value,
 .fwm-about-cap {
   position: relative;
@@ -342,7 +323,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(145deg, #329b20, #18371c);
+  background: #171717;
   transform: translateY(101%);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -356,7 +337,7 @@
 .fwm-about-cap:focus-visible {
   color: #fff;
   border-color: #329b20;
-  box-shadow: 0 12px 28px #18371c18;
+  box-shadow: 0 12px 28px #00000018;
   background: #fff;
 }
 .fwm-about-value p,
@@ -369,14 +350,14 @@
 .fwm-about-value:hover p,
 .fwm-about-cap:hover p,
 .fwm-about-cap:focus-visible p {
-  color: #f1f7eb;
+  color: #e5e5e5;
 }
 .fwm-about-value:hover .fwm-about-kicker,
 .fwm-about-cap:hover .fwm-about-cap-index,
 .fwm-about-cap:focus-visible .fwm-about-cap-index,
 .fwm-about-cap:hover > svg,
 .fwm-about-cap:focus-visible > svg {
-  color: #d5ffab;
+  color: #a4df8c;
 }
 .fwm-about-flip-icon {
   display: inline-grid;
@@ -384,7 +365,7 @@
   width: 64px;
   height: 64px;
   border-radius: 16px;
-  background: #e7f1de;
+  background: #eeeeee;
   color: #287d1d;
   perspective: 600px;
   margin-bottom: 20px;
@@ -480,9 +461,6 @@
   .fwm-about-cap {
     min-height: 185px;
   }
-  .fwm-about-vector {
-    opacity: 0.45;
-  }
 }
 
 /* Keep photos visible even if scroll observers do not fire. */
@@ -533,4 +511,48 @@
   .fwm-about-closing .button {
     justify-self: end;
   }
+}
+/* About-only editorial palette. Shared homepage, navigation and footer are unchanged. */
+.fwm-about { color: #171717; background: #fff; }
+.fwm-about .fwm-about-intro,
+.fwm-about .fwm-about-capabilities { background: #171717; color: #fff; }
+.fwm-about .fwm-about-intro h1,
+.fwm-about .fwm-about-capabilities h2 { color: #fff; }
+.fwm-about .fwm-about-intro p,
+.fwm-about .fwm-about-capabilities p { color: #c7c7c7; }
+.fwm-about em { color: inherit; }
+.fwm-about .fwm-about-intro em,
+.fwm-about .fwm-about-capabilities em { color: #c7c7c7; }
+.fwm-about-story { background: #fff; }
+.fwm-about .fwm-about-kicker,
+.fwm-about-approach .eyebrow { color: #26751a; }
+.fwm-about .fwm-about-intro .fwm-about-kicker,
+.fwm-about .fwm-about-capabilities .fwm-about-kicker,
+.fwm-about-closing .fwm-about-kicker { color: #91d477; }
+.fwm-about-kicker::before { width: 32px; height: 1px; border-radius: 0; vertical-align: middle; }
+.fwm-about .fwm-about-value { border-color: #dedede; border-top: 3px solid #26751a; }
+.fwm-about .fwm-about-cap { background: #242424; color: #fff; border-color: #414141; }
+.fwm-about .fwm-about-cap::before { background: #353535; }
+.fwm-about .fwm-about-cap:is(:hover,:focus-visible) { background: #242424; border-color: #329b20; color: white; }
+.fwm-about .fwm-about-cap p { color: #c7c7c7; }
+.fwm-about .fwm-about-cap .fwm-about-flip-icon { background: #383838; color: #a4df8c; }
+.fwm-about .fwm-about-cap-index,
+.fwm-about .fwm-about-cap > svg { color: #91d477; opacity: 1; }
+.fwm-about .fwm-about-value:hover .fwm-about-kicker { color: #a4df8c; }
+.fwm-about .button,
+.fwm-about-closing .button { position: relative; isolation: isolate; overflow: hidden; background: #171717; color: #fff; border: 1px solid #171717; border-radius: 8px; padding: 14px 18px; gap: 12px; box-shadow: none; }
+.fwm-about .fwm-about-intro .button,
+.fwm-about-closing .button { background: #fff; color: #171717; border-color: #fff; }
+.fwm-about .button::before,
+.fwm-about-closing .button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #26751a; transform: translateY(105%); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.fwm-about .button:is(:hover,:focus-visible),
+.fwm-about-closing .button:is(:hover,:focus-visible) { color: #fff; border-color: #26751a; }
+.fwm-about .button:is(:hover,:focus-visible)::before,
+.fwm-about-closing .button:is(:hover,:focus-visible)::before { transform: translateY(0); }
+.fwm-about-approach .refined-approach { background: #fff; }
+.fwm-about-approach .refined-approach-head { text-align: center; }
+.fwm-about-approach .refined-approach-head > p { width: 100%; max-width: 720px; margin: 16px auto 25px; text-align: center; color: #606060; }
+.fwm-about-approach .approach-detail-panel { color: #171717; border-color: #dedede; }
+@media (prefers-reduced-motion: reduce) {
+ .fwm-about .button::before, .fwm-about-closing .button::before { transition: none; }
 }

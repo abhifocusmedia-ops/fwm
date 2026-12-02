@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Process } from "@/components/sections";
+// import { HomeApproach } from "@/components/home-refined";
 import { AboutCreative } from "@/components/about-creative";
 import "./about.css";
 
@@ -12,31 +12,33 @@ export default function About() {
   return (
     <>
       <AboutCreative />
-      <Process />
-      <AboutClosing />
+      <div className="fwm-about-approach">
+        {/* <HomeApproach /> */}
+      </div>
+      {/* <AboutClosing /> */}
     </>
   );
 }
-function AboutClosing() {
-  return (
-    <section className="fwm-about-closing">
-      <div className="wrap">
-        <div className="fwm-about-closing-copy">
-          <span className="fwm-about-kicker">
-            LET’S WORK TOGETHER
-          </span>
-          <h2>
-            Different perspectives.
-            <br />
-            One focused partner.
-          </h2>
-        </div>
+// function AboutClosing() {
+//   return (
+//     <section className="fwm-about-closing">
+//       <div className="wrap">
+//         <div className="fwm-about-closing-copy">
+//           <span className="fwm-about-kicker">
+//             LET’S WORK TOGETHER
+//           </span>
+//           <h2>
+//             Different perspectives.
+//             <br />
+//             One focused partner.
+//           </h2>
+//         </div>
 
-        <a className="button" href="/contact">
-          Start a conversation
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
-  );
-}
+//         <a className="button" href="/contact">
+//           Start a conversation
+//           <span aria-hidden="true">↗</span>
+//         </a>
+//       </div>
+//     </section>
+//   );
+// }
