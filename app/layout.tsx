@@ -4,6 +4,7 @@ import { BrandEntrance } from "@/components/brand-motion";
 import "./globals.css";
 import "./home-refined.css";
 import "./brand-motion.css";
+import "./editorial-system.css";
 export const metadata: Metadata = {
   title: {
     default: "Focus Web Media | Creative & Digital Agency",
