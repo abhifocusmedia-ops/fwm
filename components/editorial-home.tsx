@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import {
   motion,
+  animate,
   useInView,
   useReducedMotion,
-  useScroll,
   useTransform,
-  useSpring,
+  useMotionValue,
   type MotionValue,
   type MotionStyle,
 } from "framer-motion";
@@ -1036,36 +1036,38 @@ function ProcessStep({
   const start = index / 5;
   const end = (index + 1) / 5;
 
-  const nodeOpacity = useTransform(progress, [start, start + 0.044], [0, 1]);
-
-  const nodeScale = useTransform(progress, [start, start + 0.044], [0.35, 1]);
-
-  const nodeRotate = useTransform(progress, [start, start + 0.044], [-90, 0]);
-
-  const lineProgress = useTransform(progress, [start + 0.05, end], [0, 1]);
-
-  const copyOpacity = useTransform(
+  const nodeOpacity = useTransform(
     progress,
-    [start + 0.025, start + 0.1],
-    [0, 1],
+    [start, start + 0.06],
+    [0.4, 1]
   );
 
-  const copyY = useTransform(progress, [start + 0.025, start + 0.1], [14, 0]);
+  const nodeScale = useTransform(
+    progress,
+    [start, start + 0.06],
+    [0.85, 1]
+  );
+
+  const lineProgress = useTransform(
+    progress,
+    [start + 0.06, end],
+    [0, 1]
+  );
 
   return (
     <li className="eh-scroll-step">
       {index < 4 && (
         <div className="eh-scroll-track">
           <motion.div
-  className="eh-scroll-line"
-  style={
-    {
-      "--line-progress": reduce
-        ? 1
-        : lineProgress,
-    } as MotionStyle
-  }
-/>
+            className="eh-scroll-line"
+            style={
+              {
+                "--line-progress": reduce
+                  ? 1
+                  : lineProgress,
+              } as MotionStyle
+            }
+          />
         </div>
       )}
 
@@ -1074,45 +1076,64 @@ function ProcessStep({
         style={{
           opacity: reduce ? 1 : nodeOpacity,
           scale: reduce ? 1 : nodeScale,
-          rotate: reduce ? 0 : nodeRotate,
         }}
       >
         <span>0{index + 1}</span>
       </motion.div>
 
-      <motion.div
-        className="eh-scroll-copy"
-        style={{
-          opacity: reduce ? 1 : copyOpacity,
-          y: reduce ? 0 : copyY,
-        }}
-      >
+      <div className="eh-scroll-copy">
         <h3>{title}</h3>
         <p>{description}</p>
-      </motion.div>
+      </div>
     </li>
   );
 }
+
 
 function ProcessTimeline() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 90%", "end 40%"],
+  const isInView = useInView(ref, {
+    amount: 0.15,
   });
 
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    mass: 0.25,
-    restDelta: 0.001,
-  });
+  const progress = useMotionValue(0);
+
+  useEffect(() => {
+    if (reduce) {
+      progress.set(1);
+      return;
+    }
+
+    if (!isInView) {
+      progress.set(0);
+      return;
+    }
+
+    progress.set(0);
+
+    const animation = animate(
+      progress,
+      [0, 1, 1],
+      {
+        duration: 6,
+        times: [0, 0.8, 1],
+        ease: "linear",
+        repeat: Infinity,
+        repeatType: "loop",
+      }
+    );
+
+    return () => animation.stop();
+  }, [isInView, reduce, progress]);
 
   return (
     <div ref={ref} className="eh-scroll-timeline">
-      <ol className="eh-scroll-stages" aria-label="Our five-stage approach">
+      <ol
+        className="eh-scroll-stages"
+        aria-label="Our five-stage process"
+      >
         {process.map(([title, description], i) => (
           <ProcessStep
             key={title}
@@ -1127,7 +1148,9 @@ function ProcessTimeline() {
     </div>
   );
 }
+
 export function EditorialHome() {
+  const reduceMotion = useReducedMotion();
   const [heroReady, setHeroReady] = useState(false);
   const [heroDelay, setHeroDelay] = useState(1.72);
 
@@ -1412,7 +1435,7 @@ export function EditorialHome() {
         </div>
       </section>
 
-      <section
+      {/* <section
         className="eh-section eh-approach-v3"
         aria-labelledby="eh-process"
       >
@@ -1436,7 +1459,37 @@ export function EditorialHome() {
 
           <ProcessTimeline />
         </div>
-      </section>
+      </section> */}
+      <HomeApproachSection />
     </div>
+  );
+}
+export function HomeApproachSection() {
+  return (
+    <section
+      className="eh-section eh-approach-v3"
+      aria-labelledby="eh-process"
+    >
+      <div className="wrap">
+        <div className="eh-section-head">
+          <div>
+            <p className="eh-kicker">Our Approach</p>
+
+            <Heading id="eh-process">
+              From first thought
+              <br />
+              to final impact.
+            </Heading>
+          </div>
+
+          <p>
+            A clear five-stage process, so you always
+            know what is happening and what comes next.
+          </p>
+        </div>
+
+        <ProcessTimeline />
+      </div>
+    </section>
   );
 }

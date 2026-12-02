@@ -391,3 +391,156 @@
 .fwm-client-logo {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
+
+/* ========================================
+   CLIENTS — Consistent Editorial Theme
+======================================== */
+
+.fwm-clients-page {
+  background: #ffffff;
+  color: #171717;
+}
+
+/* Hero section */
+
+.fwm-clients-hero {
+  background: #171717;
+  color: #ffffff;
+}
+
+.fwm-clients-hero h1 {
+  color: #ffffff;
+}
+
+.fwm-clients-hero h1 em {
+  color: #91d477;
+}
+
+.fwm-clients-hero p {
+  color: #c7c7c7;
+}
+
+.fwm-clients-visual span {
+  color: #ffffff;
+}
+
+.fwm-clients-hero-art {
+  color: #91d477;
+  opacity: 0.45;
+}
+
+/* Eyebrows */
+
+.fwm-clients-kicker {
+  color: #26751a;
+  font-weight: 700;
+}
+
+.fwm-clients-hero .fwm-clients-kicker,
+.fwm-clients-closing .fwm-clients-kicker {
+  color: #91d477;
+}
+
+/* Client logo section */
+
+.fwm-clients-wall {
+  background: #f5f5f5;
+}
+
+.fwm-clients-wall-art {
+  color: #171717;
+  opacity: 0.08;
+}
+
+.fwm-clients-heading h2 {
+  color: #171717;
+}
+
+.fwm-clients-heading h2 em {
+  color: #26751a;
+}
+
+.fwm-clients-heading p {
+  color: #606060;
+}
+
+/* Client logo cards */
+
+.fwm-client-card {
+  color: #171717;
+}
+
+.fwm-client-surface {
+  background: #ffffff;
+  border-color: #dedede;
+}
+
+.fwm-client-surface::before {
+  background: #eeeeee;
+}
+
+.fwm-client-textmark {
+  color: #171717;
+}
+
+.fwm-client-name {
+  color: #171717;
+}
+
+.fwm-client-hover-name {
+  color: #26751a;
+}
+
+/* Card hover and active states */
+
+.fwm-client-card:is(
+  :focus-visible,
+  [aria-pressed="true"]
+) .fwm-client-surface {
+  border-color: #26751a;
+}
+
+@media (hover: hover) {
+  .fwm-client-card:hover .fwm-client-surface {
+    border-color: #26751a;
+  }
+}
+
+/* Closing CTA section */
+
+.fwm-clients-closing {
+  background: #171717;
+  color: #ffffff;
+}
+
+.fwm-clients-closing h2 {
+  color: #ffffff;
+}
+
+.fwm-clients-closing p {
+  color: #c7c7c7;
+}
+
+/* Buttons */
+
+.fwm-clients-page .button {
+  background: #ffffff;
+  color: #171717;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.fwm-clients-page .button::before,
+.fwm-clients-page .button::after {
+  background: #26751a;
+}
+
+.fwm-clients-page .button:is(
+  :hover,
+  :focus-visible
+) {
+  background: #26751a;
+  border-color: #26751a;
+  color: #ffffff;
+}
