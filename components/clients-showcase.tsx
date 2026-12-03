@@ -33,35 +33,6 @@ const clients = [
   { name: "Vikaas", src: null },
   { name: "Luxurio", src: null },
 ];
-function ClientArt({ hero = false }: { hero?: boolean }) {
-  const reduce = useReducedMotion();
-  return (
-    <svg
-      className={hero ? "fwm-clients-hero-art" : "fwm-clients-wall-art"}
-      viewBox="0 0 600 400"
-      fill="none"
-      aria-hidden="true"
-    >
-      {Array.from({ length: 9 }, (_, i) => (
-        <motion.path
-          key={i}
-          d={`M ${-60 + i * 20} 390 C ${40 + i * 25} 20 ${250 + i * 17} -30 ${440 + i * 18} 190 S ${560 + i * 12} 390 ${680 + i * 12} 20`}
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeOpacity=".38"
-          initial={reduce ? false : { pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.18 }}
-          transition={{
-            duration: reduce ? 0 : 2.6,
-            delay: reduce ? 0 : 0.2 + i * 0.15,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-    </svg>
-  );
-}
 export function ClientsShowcase() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState<string | null>(null);
@@ -85,7 +56,7 @@ export function ClientsShowcase() {
             <CTA href="#client-wall">Meet our clients</CTA>
           </motion.div>
           <div className="fwm-clients-visual">
-            <ClientArt hero />
+
             <span aria-hidden="true">
               Connected
               <br />
@@ -95,7 +66,7 @@ export function ClientsShowcase() {
         </div>
       </section>
       <section id="client-wall" className="fwm-clients-wall">
-        <ClientArt />
+
         <div className="wrap">
           <div className="fwm-clients-heading">
             <div>
@@ -183,16 +154,7 @@ export function ClientsShowcase() {
           </ul>
         </div>
       </section>
-      {/* <section className="fwm-clients-closing">
-        <div className="wrap">
-          <div>
-            <span className="fwm-clients-kicker">LET’S WORK TOGETHER</span>
-            <h2>We’d like to add your brand to this page.</h2>
-            <p>Bring the brief, or bring the problem. Either works.</p>
-          </div>
-          <CTA>Start a conversation</CTA>
-        </div>
-      </section> */}
+      
     </div>
   );
 }

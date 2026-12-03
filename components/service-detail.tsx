@@ -222,15 +222,7 @@ export function ServiceDetail({
           ))}
         </div>
       </section>
-      {/* <section className="fwm-detail-closing">
-        <div className="wrap">
-          <div>
-            <span className="fwm-detail-kicker">LET'S WORK TOGETHER</span>
-            <h2>Ready to take the next step?</h2>
-          </div>
-          <CTA>Start a conversation</CTA>
-        </div>
-      </section> */}
+      
     </div>
   );
 }

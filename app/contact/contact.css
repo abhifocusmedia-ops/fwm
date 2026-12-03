@@ -198,3 +198,7 @@
 .fwm-contact-parent {
   color: #606060;
 }
+/* Remove decorative background artwork */
+.fwm-contact-art {
+  display: none;
+}

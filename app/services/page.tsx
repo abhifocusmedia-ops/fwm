@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-// import { Banner } from "@/components/sections";
 import { ServicesCreative } from "@/components/services-creative";
 import "./services.css";
 
@@ -12,7 +11,8 @@ export default function Services() {
   return (
     <>
       <ServicesCreative />
-      {/* <Banner /> */}
+      
     </>
   );
 }
+

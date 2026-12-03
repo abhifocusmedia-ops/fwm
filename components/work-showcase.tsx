@@ -151,15 +151,7 @@ export function WorkShowcase() {
           </div>
         </section>
       </HomeArtSection>
-      <section className="fwm-work-closing">
-        <div className="wrap">
-          <div>
-            <span className="fwm-work-kicker">LET’S WORK TOGETHER</span>
-            <h2>Have a project in mind?</h2>
-          </div>
-          <CTA>Start a conversation</CTA>
-        </div>
-      </section>
+      
     </div>
   );
 }
