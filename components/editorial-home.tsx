@@ -15,7 +15,6 @@ import {
 import type { ReactNode } from "react";
 import { BrandCarousel } from "./home-creative";
 import { projects } from "@/lib/data";
-import { projectWebsite } from "@/lib/project-websites";
 declare global {
   interface Window {
     __fwmHomeMounted?: boolean;
@@ -248,12 +247,7 @@ function Action({
 function ProjectCard({ slug, index }: { slug: string; index: number }) {
   const [title, industry, service] = workInfo[slug];
   return (
-    <a
-      className="eh-project"
-      href={projectWebsite(slug) ?? "/work"}
-      target={projectWebsite(slug) ? "_blank" : undefined}
-      rel={projectWebsite(slug) ? "noopener noreferrer" : undefined}
-    >
+    <Link className="eh-project" href={`/work/${slug}`}>
       <div className="eh-project-image">
         <ImageReveal slug={slug} />
       </div>
@@ -267,7 +261,7 @@ function ProjectCard({ slug, index }: { slug: string; index: number }) {
         </div>
         <ArrowUpRight size={23} aria-hidden="true" />
       </div>
-    </a>
+    </Link>
   );
 }
 const process = [
@@ -649,7 +643,7 @@ export function EditorialHome() {
           </div>
         </div>
       </section>
-      <section className="eh-section eh-work-v2" aria-labelledby="eh-work">
+      {/* <section className="eh-section eh-work-v2" aria-labelledby="eh-work">
         <div className="wrap">
           <div>
             <div className="eh-section-head">
@@ -682,7 +676,9 @@ export function EditorialHome() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <HomeWorkSection />
 
       
       <HomeApproachSection />
@@ -714,6 +710,63 @@ export function HomeApproachSection() {
         </div>
 
         <ProcessTimeline />
+      </div>
+    </section>
+  );
+}
+export function HomeWorkSection({
+  showExploreLink = true,
+}: {
+  showExploreLink?: boolean;
+}) {
+  return (
+    <section
+      className="eh-section eh-work-v2"
+      aria-labelledby="eh-work"
+    >
+      <div className="wrap">
+        <div className="eh-section-head">
+          <div>
+            <p className="eh-kicker">Selected work</p>
+
+            <Heading id="eh-work">
+              Ideas made visible.
+            </Heading>
+
+            <p className="eh-work-intro">
+              A selection of work across brand, digital,
+              technology and media.
+            </p>
+          </div>
+
+          {showExploreLink && (
+            <Action href="/work">
+              Explore all work
+            </Action>
+          )}
+        </div>
+
+        <div className="eh-work-grid">
+          {[
+            "gosalites",
+            "vikaas",
+            "luxurio",
+            "antera",
+            "naredco",
+            "sri-bhramara",
+            "khit",
+            "kits",
+            "sujana",
+          ].map((s, i) => (
+            <Reveal
+              key={s}
+              className="eh-work-reveal"
+              delay={(i % 3) * 0.09}
+            >
+              <ProjectCard slug={s} index={i} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
