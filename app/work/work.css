@@ -343,3 +343,8 @@
     transition: none;
   }
 }
+/* Remove decorative background artwork */
+.fwm-work-art,
+.fwm-work-page .home-art-work .home-vector {
+  display: none;
+}

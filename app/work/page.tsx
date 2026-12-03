@@ -1,4 +1,10 @@
-import { WorkShowcase } from '@/components/work-showcase';
-import './work.css';
-export const metadata = { title: 'Our Work', description: 'Explore selected brand, digital and offline projects by Focus Web Media.' };
-export default function WorkPage() { return <WorkShowcase />; }
+import { WorkShowcase } from "@/components/work-showcase";
+import "./work.css";
+export const metadata = {
+  title: "Our Work",
+  description:
+    "Explore selected brand, digital and offline projects by Focus Web Media.",
+};
+export default function WorkPage() {
+  return <WorkShowcase />;
+}

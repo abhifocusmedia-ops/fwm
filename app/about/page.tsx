@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-// import { HomeApproach } from "@/components/home-refined";
 import { AboutCreative } from "@/components/about-creative";
 import "./about.css";
 
@@ -13,12 +12,13 @@ export default function About() {
     <>
       <AboutCreative />
       <div className="fwm-about-approach">
-        {/* <HomeApproach /> */}
+        
       </div>
-      {/* <AboutClosing /> */}
+      
     </>
   );
 }
+
 // function AboutClosing() {
 //   return (
 //     <section className="fwm-about-closing">

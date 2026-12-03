@@ -544,3 +544,8 @@
   border-color: #26751a;
   color: #ffffff;
 }
+/* Remove decorative background artwork */
+.fwm-clients-hero-art,
+.fwm-clients-wall-art {
+  display: none;
+}

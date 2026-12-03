@@ -102,9 +102,6 @@
   grid-column: 1;
   grid-row: 1;
 }
-.fwm-service-feature-icon {
-  display: none;
-}
 .fwm-service-feature-copy h2 {
   font-size: clamp(30px, 4vw, 57px);
   line-height: 1.05;
@@ -366,10 +363,7 @@
 }
 
 .fwm-services-hero-caption {
-  background: linear-gradient(
-    transparent,
-    rgba(0, 0, 0, 0.88)
-  );
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
 }
 
 .fwm-services-hero-caption span {
@@ -461,4 +455,8 @@
 .fwm-service-links a:hover svg,
 .fwm-service-links a:focus-visible svg {
   color: #91d477;
+}
+/* Remove Services decorative background artwork */
+.fwm-services-page .home-art-services .home-vector {
+  display: none;
 }
