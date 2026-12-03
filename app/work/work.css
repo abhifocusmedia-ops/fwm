@@ -348,3 +348,165 @@
 .fwm-work-page .home-art-work .home-vector {
   display: none;
 }
+/* ==================================
+   Work page — centred editorial hero
+================================== */
+
+.fwm-work-page {
+  background: #171717;
+  color: #ffffff;
+}
+
+.fwm-work-page .fwm-work-text-hero {
+  background: #171717;
+  color: #ffffff;
+  min-height: clamp(440px, 65vh, 650px);
+
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  padding: clamp(100px, 12vw, 160px) 0
+           clamp(72px, 9vw, 120px);
+}
+
+.fwm-work-text-hero .wrap {
+  width: var(--fwm-container, min(1440px, 90%));
+  margin-inline: auto;
+}
+
+.fwm-work-text-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: #91d477;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.fwm-work-text-kicker::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+
+.fwm-work-text-hero h1 {
+  font-family: var(--fwm-font, Arial, sans-serif);
+  font-size: clamp(44px, 7vw, 100px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+
+  color: #ffffff;
+  margin: 18px 0;
+}
+
+.fwm-work-text-hero h1 em {
+  color: #91d477;
+  font-style: normal;
+}
+
+.fwm-work-title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.fwm-work-title-mask > span {
+  display: block;
+}
+
+.fwm-work-text-hero p {
+  max-width: 660px;
+  margin: 0 auto;
+
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.6;
+  color: #bcbcbc;
+}
+
+/* Reduce spacing between hero and projects */
+
+.fwm-work-page .eh-work-v2 {
+  padding-top: clamp(32px, 4vw, 64px);
+}
+
+/* Consistent green eyebrow */
+
+.fwm-work-page .eh-work-v2 .eh-kicker {
+  color: #91d477;
+}
+/* ==================================
+   Work page — Light portfolio theme
+   Homepage remains unchanged
+================================== */
+
+.fwm-work-page .fwm-editorial-home .eh-work-v2 {
+  background: #ffffff;
+  color: #171717;
+}
+
+/* Remove decorative background lines */
+
+.fwm-work-page .eh-work-v2::before {
+  display: none;
+}
+
+/* Section heading and description */
+
+.fwm-work-page .eh-work-v2 .eh-section-head h2 {
+  color: #171717;
+}
+
+.fwm-work-page .eh-work-v2 .eh-kicker {
+  color: #26751a;
+}
+
+.fwm-work-page .eh-work-v2 .eh-work-intro {
+  color: #666666;
+}
+
+/* Project cards */
+
+.fwm-work-page .eh-work-v2 .eh-project {
+  background: #f5f5f5;
+  border-color: #e0e0e0;
+}
+
+.fwm-work-page .eh-work-v2 .eh-project-image {
+  background: #eeeeee;
+}
+
+/* Project card typography */
+
+.fwm-work-page .eh-work-v2 .eh-project-caption h3 {
+  color: #171717;
+}
+
+.fwm-work-page .eh-work-v2 .eh-project-caption small,
+.fwm-work-page .eh-work-v2 .eh-project-caption p {
+  color: #666666;
+}
+
+/* Project arrow */
+
+.fwm-work-page .eh-work-v2 .eh-project-caption svg {
+  color: #171717;
+  border-color: #d0d0d0;
+}
+
+/* Hover interaction */
+
+.fwm-work-page .eh-work-v2 .eh-project:hover {
+  border-color: #26751a;
+}
+
+.fwm-work-page .eh-work-v2 .eh-project:hover svg {
+  background: #26751a;
+  border-color: #26751a;
+  color: #ffffff;
+}

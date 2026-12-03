@@ -1,6 +1,5 @@
 import { services, projects } from "@/lib/data";
 import { notFound } from "next/navigation";
-import { HomeApproachSection } from "@/components/editorial-home";
 import { ServiceDetail } from "@/components/service-detail";
 import { serviceDetailContent } from "@/components/service-detail-content";
 import "./service-detail.css";
@@ -38,11 +37,8 @@ export default async function ServicePage({ params }: Props) {
           ? related
           : services.filter((s) => s.slug !== slug)
         ).slice(0, 3)}
-      >
-        <div className="fwm-editorial-home">
-  <HomeApproachSection />
-</div>
-      </ServiceDetail>
+        children={null}
+      />
     </>
   );
 }
