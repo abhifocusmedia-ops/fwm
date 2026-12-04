@@ -1,136 +1,318 @@
-// Existing portfolio assets, grouped by project.
-export const projectGallery: Record<string, string[]> = {
+export type ProjectArtwork = { src: string; width: number; height: number };
+
+// Curated in display order: first item is the banner. Maximum nine images including banner.
+export const projectGallery: Record<string, ProjectArtwork[]> = {
   "gosalites": [
-    "/images/works/gosalites/App%20Design.jpg",
-    "/images/works/gosalites/Broucher%20mockup.jpg",
-    "/images/works/gosalites/G%20post.jpg",
-    "/images/works/gosalites/Gosalites%20post.jpg",
-    "/images/works/gosalites/Mockup-01.jpg",
-    "/images/works/gosalites/Social%20media%20post%20(2).jpg",
-    "/images/works/gosalites/Social%20media%20post.jpg",
-    "/images/works/gosalites/Social%20media%20poster.jpg",
-    "/images/works/gosalites/Square%20Brochure%20mockup1.jpg",
-    "/images/works/gosalites/Square%20Brochure%20mockup2.jpg",
-    "/images/works/gosalites/Sri%20Gosalites%20_%20Sakshi%20E%20Paper%20on%2005.06.2024%20NEET%20Result%202024%20Ad.jpg",
-    "/images/works/gosalites/Sri%20gosalites%20News%20Paper%20Ad%20Mockup%203.jpg",
-    "/images/works/gosalites/gosalites-1.webp",
-    "/images/works/gosalites/gosalites-2.webp",
-    "/images/works/gosalites/gosalites-3.webp",
-    "/images/works/gosalites/gosalites-4.webp",
-    "/images/works/gosalites/laptop.webp"
+    {
+      "src": "/images/project-artwork/gosalites/01.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/gosalites/02.webp",
+      "width": 2400,
+      "height": 1492
+    },
+    {
+      "src": "/images/project-artwork/gosalites/03.webp",
+      "width": 2400,
+      "height": 1614
+    },
+    {
+      "src": "/images/project-artwork/gosalites/04.webp",
+      "width": 2400,
+      "height": 1893
+    },
+    {
+      "src": "/images/project-artwork/gosalites/05.webp",
+      "width": 2400,
+      "height": 1800
+    },
+    {
+      "src": "/images/project-artwork/gosalites/06.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "src": "/images/project-artwork/gosalites/07.webp",
+      "width": 1806,
+      "height": 1803
+    },
+    {
+      "src": "/images/project-artwork/gosalites/08.webp",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "src": "/images/project-artwork/gosalites/09.webp",
+      "width": 2048,
+      "height": 2048
+    }
   ],
   "vikaas": [
-    "/images/works/vikaas/Ambulance-Back-side.jpg",
-    "/images/works/vikaas/Ambulance-Driver-Side-Branding-01.jpg",
-    "/images/works/vikaas/Ambulance-Front-View%20FORCE.jpg",
-    "/images/works/vikaas/CT%20%26%20MRI%20Cover.jpg",
-    "/images/works/vikaas/CT_MRI_Scan%20Report%20Bag%20Back%20Side.jpg",
-    "/images/works/vikaas/CT_MRI_Scan%20Report%20Bag%20Front%20Side_01.jpg",
-    "/images/works/vikaas/Hoarding-01.jpg",
-    "/images/works/vikaas/Mockup-33x25-Cm-Ad-10.jpg",
-    "/images/works/vikaas/NEPHROLOGY%20_3%20Copy.jpg",
-    "/images/works/vikaas/NEPHROLOGY_%201%20copy.jpg",
-    "/images/works/vikaas/Neuro%20copy.jpg",
-    "/images/works/vikaas/Newspaper_HalfPage_Mockup%20Telugu%2001.jpg",
-    "/images/works/vikaas/Newspaper_HalfPage_Mockup%20Telugu.jpg",
-    "/images/works/vikaas/Vikaas%20Hospital_Sationery_02%20Final-06.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20Signages%20NEW-01.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20Signages%20NEW-02.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20Signages%20NEW-03.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20Signages%20NEW-04.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20sign%20boards-1.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20sign%20boards-11.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20sign%20boards-12.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20sign%20boards-13.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20sign%20boards-14.jpg",
-    "/images/works/vikaas/Vikaas%20hospitals%20sign%20boards-3.jpg",
-    "/images/works/vikaas/vikaas.webp"
+    {
+      "src": "/images/project-artwork/vikaas/01.webp",
+      "width": 2000,
+      "height": 1698
+    },
+    {
+      "src": "/images/project-artwork/vikaas/02.webp",
+      "width": 2400,
+      "height": 1854
+    },
+    {
+      "src": "/images/project-artwork/vikaas/03.webp",
+      "width": 2400,
+      "height": 1477
+    },
+    {
+      "src": "/images/project-artwork/vikaas/04.webp",
+      "width": 2400,
+      "height": 1697
+    },
+    {
+      "src": "/images/project-artwork/vikaas/05.webp",
+      "width": 2400,
+      "height": 1532
+    },
+    {
+      "src": "/images/project-artwork/vikaas/06.webp",
+      "width": 2400,
+      "height": 1728
+    },
+    {
+      "src": "/images/project-artwork/vikaas/07.webp",
+      "width": 2400,
+      "height": 1512
+    },
+    {
+      "src": "/images/project-artwork/vikaas/08.webp",
+      "width": 2400,
+      "height": 1800
+    }
   ],
   "luxurio": [
-    "/images/works/luxurio/Instagram%20Mockups%201%20copy.jpg",
-    "/images/works/luxurio/LuxurioLogoGif-DOcPZ04w.gif",
-    "/images/works/luxurio/Mockup%20copy%2001.jpg",
-    "/images/works/luxurio/Mockup%20copy.jpg",
-    "/images/works/luxurio/Roadside%20Billboard%20Mockup.jpg",
-    "/images/works/luxurio/flyer1.jpg",
-    "/images/works/luxurio/flyer2.jpg",
-    "/images/works/luxurio/lOTOUS%20MAIN%20HEADING.png",
-    "/images/works/luxurio/laptop.jpg",
-    "/images/works/luxurio/letter.jpg",
-    "/images/works/luxurio/luxurio.webp",
-    "/images/works/luxurio/social-post1.jpg",
-    "/images/works/luxurio/social-post2.jpg",
-    "/images/works/luxurio/social-post3.jpg",
-    "/images/works/luxurio/social-post4.jpg",
-    "/images/works/luxurio/social-post5.jpg"
+    {
+      "src": "/images/project-artwork/luxurio/01.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/luxurio/02.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/luxurio/03.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/luxurio/04.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/luxurio/05.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/luxurio/06.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/luxurio/07.webp",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "src": "/images/project-artwork/luxurio/08.webp",
+      "width": 2048,
+      "height": 2048
+    }
   ],
   "antera": [
-    "/images/works/antera/Antera%20-%20new%20%5BRecovered%5D-01.jpg",
-    "/images/works/antera/Antera%20Coming%20soon%20Flyers-01.jpg",
-    "/images/works/antera/Antera%20Coming%20soon%20Flyers-02.jpg",
-    "/images/works/antera/Antera%20Coming%20soon%20Flyers-03.jpg",
-    "/images/works/antera/Antera%20Coming%20soon%20Flyers-04.jpg",
-    "/images/works/antera/Antera%20Coming%20soon%20Flyers-05.jpg",
-    "/images/works/antera/Antera%20Coming%20soon%20Flyers-06.jpg",
-    "/images/works/antera/Antera%20Coming%20soon%20Flyers-07.jpg",
-    "/images/works/antera/Antera.jpeg",
-    "/images/works/antera/Visiting%20card%202.jpg",
-    "/images/works/antera/WhatsApp%20Image%202026-01-30%20at%2013.50.54%20(4).jpeg",
-    "/images/works/antera/WhatsApp%20Image%202026-01-30%20at%2013.50.54%20(5).jpeg",
-    "/images/works/antera/WhatsApp%20Image%202026-01-30%20at%2013.50.55%20(2).jpeg",
-    "/images/works/antera/WhatsApp%20Image%202026-01-30%20at%2013.50.55%20(3).jpeg",
-    "/images/works/antera/antera.jpg"
+    {
+      "src": "/images/project-artwork/antera/01.webp",
+      "width": 600,
+      "height": 609
+    },
+    {
+      "src": "/images/project-artwork/antera/02.webp",
+      "width": 2364,
+      "height": 2000
+    },
+    {
+      "src": "/images/project-artwork/antera/03.webp",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/antera/04.webp",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/antera/05.webp",
+      "width": 1600,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/antera/06.webp",
+      "width": 1920,
+      "height": 2400
+    },
+    {
+      "src": "/images/project-artwork/antera/07.webp",
+      "width": 1920,
+      "height": 2400
+    },
+    {
+      "src": "/images/project-artwork/antera/08.webp",
+      "width": 680,
+      "height": 641
+    }
   ],
   "naredco": [
-    "/images/works/naredco/naredco.jpeg"
+    {
+      "src": "/images/project-artwork/naredco/01.webp",
+      "width": 299,
+      "height": 234
+    }
   ],
   "sri-bhramara": [
-    "/images/works/sribhramara/social%20media%20post.jpg",
-    "/images/works/sribhramara/social%20media%20post2.jpg",
-    "/images/works/sribhramara/social%20media%20post3.jpg",
-    "/images/works/sribhramara/social%20media%20post4.jpg",
-    "/images/works/sribhramara/social%20media%20post5.jpg",
-    "/images/works/sribhramara/social%20media%20post6.jpg",
-    "/images/works/sribhramara/social%20media%20post7.jpg",
-    "/images/works/sribhramara/sribhramara.png"
+    {
+      "src": "/images/project-artwork/sribhramara/01.webp",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "src": "/images/project-artwork/sribhramara/02.webp",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "src": "/images/project-artwork/sribhramara/03.webp",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "src": "/images/project-artwork/sribhramara/04.webp",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "src": "/images/project-artwork/sribhramara/05.webp",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "src": "/images/project-artwork/sribhramara/06.webp",
+      "width": 2400,
+      "height": 2400
+    },
+    {
+      "src": "/images/project-artwork/sribhramara/07.webp",
+      "width": 2400,
+      "height": 2400
+    }
   ],
   "khit": [
-    "/images/works/khit/KHIT.jpeg"
+    {
+      "src": "/images/project-artwork/khit/01.webp",
+      "width": 299,
+      "height": 234
+    }
   ],
   "kits": [
-    "/images/works/kits/4.jpg",
-    "/images/works/kits/5.jpg",
-    "/images/works/kits/6.jpg",
-    "/images/works/kits/7.jpg",
-    "/images/works/kits/8.jpg",
-    "/images/works/kits/Hoarding-01.jpg",
-    "/images/works/kits/KITS%202019_Campaign_Hoarding_01.jpg",
-    "/images/works/kits/KITS-wall-calendar-mockup.jpg",
-    "/images/works/kits/KITS_Brochure_Cover%203.jpg",
-    "/images/works/kits/KITS_Brochure_Cover.jpg",
-    "/images/works/kits/News%20paper%20Half.jpg",
-    "/images/works/kits/News%20paper%20Half2.jpg",
-    "/images/works/kits/brouchere1.jpg",
-    "/images/works/kits/brouchere2.jpg",
-    "/images/works/kits/brouchere3.jpg",
-    "/images/works/kits/brouchere4.jpg",
-    "/images/works/kits/flyers1.jpg",
-    "/images/works/kits/flyers2.jpg",
-    "/images/works/kits/flyers3.jpg",
-    "/images/works/kits/kits.jpeg",
-    "/images/works/kits/newspaper%201.jpg",
-    "/images/works/kits/newspaper%202.jpg",
-    "/images/works/kits/newspaper.jpg"
+    {
+      "src": "/images/project-artwork/kits/01.webp",
+      "width": 2000,
+      "height": 1698
+    },
+    {
+      "src": "/images/project-artwork/kits/02.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/kits/03.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/kits/04.webp",
+      "width": 2400,
+      "height": 1936
+    },
+    {
+      "src": "/images/project-artwork/kits/05.webp",
+      "width": 2400,
+      "height": 1680
+    },
+    {
+      "src": "/images/project-artwork/kits/06.webp",
+      "width": 2400,
+      "height": 1577
+    },
+    {
+      "src": "/images/project-artwork/kits/07.webp",
+      "width": 2400,
+      "height": 1600
+    },
+    {
+      "src": "/images/project-artwork/kits/08.webp",
+      "width": 2400,
+      "height": 1800
+    },
+    {
+      "src": "/images/project-artwork/kits/09.webp",
+      "width": 299,
+      "height": 234
+    }
   ],
   "sujana": [
-    "/images/works/sujana/Sujana%20Foundation%20_Creatives%20(1).jpg",
-    "/images/works/sujana/Sujana%20Foundation%20_Creatives%20(2).jpg",
-    "/images/works/sujana/Sujana%20Foundation%20_Creatives%20(3).jpg",
-    "/images/works/sujana/Sujana%20Foundation%20_Creatives%20(4).jpg",
-    "/images/works/sujana/Sujana%20Foundation%20_Creatives%20(5).jpg",
-    "/images/works/sujana/Sujana%20Foundation%20_Creatives%20(6).jpg",
-    "/images/works/sujana/Sujana%20Foundation%20_Creatives%20(7).jpg",
-    "/images/works/sujana/Sujana%20Foundation%20_Creatives.jpg",
-    "/images/works/sujana/sujana.jpeg"
+    {
+      "src": "/images/project-artwork/sujana/01.webp",
+      "width": 299,
+      "height": 234
+    },
+    {
+      "src": "/images/project-artwork/sujana/02.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/images/project-artwork/sujana/03.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/images/project-artwork/sujana/04.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/images/project-artwork/sujana/05.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/images/project-artwork/sujana/06.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/images/project-artwork/sujana/07.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/images/project-artwork/sujana/08.webp",
+      "width": 1080,
+      "height": 1350
+    }
   ]
 };
