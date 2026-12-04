@@ -893,7 +893,6 @@
   }
 }
 
- 
 .fwm-about-reference .fwm-about-studio-placeholder {
   overflow: hidden;
 }
@@ -980,10 +979,8 @@
   font-weight: 700;
 }
 
-.fwm-about-reference .fwm-about-intro
-.fwm-about-reference-label,
-.fwm-about-reference .fwm-about-philosophy
-.fwm-about-reference-label {
+.fwm-about-reference .fwm-about-intro .fwm-about-reference-label,
+.fwm-about-reference .fwm-about-philosophy .fwm-about-reference-label {
   color: #91d477;
 }
 .fwm-about-reference .fwm-about-typing-letter {

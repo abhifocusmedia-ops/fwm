@@ -72,9 +72,9 @@ export function Header() {
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12));
   const progress = useSpring(scrollYProgress);
   const darkHero =
-  path === "/" ||
-  path === "/about" ||
-  /^\/(services|work|clients|contact)(\/|$)/.test(path ?? "");
+    path === "/" ||
+    path === "/about" ||
+    /^\/(services|work|clients|contact)(\/|$)/.test(path ?? "");
   const transparentDark = darkHero && !scrolled && !open;
   return (
     <header
@@ -249,11 +249,16 @@ export function Footer() {
 
             <nav className="fwm-footer-links" aria-label="Footer services">
               <h3>Capabilities</h3>
-              <Link href="/services">Strategy & Brand</Link>
-              <Link href="/services">Web & Technology</Link>
-              <Link href="/services">Digital Marketing</Link>
-              <Link href="/services">Media & Production</Link>
-              <Link href="/services">Offline Media</Link>
+
+              <Link href="/services/strategy">Strategy & Brand</Link>
+
+              <Link href="/services/web-development">Web & Technology</Link>
+
+              <Link href="/services/digital-marketing">Digital Marketing</Link>
+
+              <Link href="/services/media-production">Media & Production</Link>
+
+              <Link href="/services/offline-media">Offline Media</Link>
             </nav>
 
             <div className="fwm-footer-links">
@@ -274,10 +279,38 @@ export function Footer() {
 
             <div className="fwm-footer-links">
               <h3>Follow</h3>
-              <span>Instagram</span>
-              <span>LinkedIn</span>
-              <span>Facebook</span>
-              <span>X</span>
+
+              <a
+                href="https://www.instagram.com/focuswebmedia/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+
+              <a
+                href="https://www.linkedin.com/company/focus-web-media/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+
+              <a
+                href="https://www.facebook.com/focuswebmedia.in"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Facebook
+              </a>
+
+              <a
+                href="https://x.com/focus_web_media"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                X
+              </a>
             </div>
 
             <div className="fwm-footer-identity">

@@ -1345,3 +1345,24 @@
     will-change: auto;
   }
 }
+/* Why We Exist — Sequential rolling entrance */
+
+.fwm-editorial-home .eh-three {
+  perspective: 1600px;
+  overflow: visible;
+}
+
+.fwm-editorial-home .eh-why-roll {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px),
+       (prefers-reduced-motion: reduce) {
+  .fwm-editorial-home .eh-why-roll {
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}

@@ -287,23 +287,11 @@ function ProcessStep({
   const start = index / 5;
   const end = (index + 1) / 5;
 
-  const nodeOpacity = useTransform(
-    progress,
-    [start, start + 0.06],
-    [0.4, 1]
-  );
+  const nodeOpacity = useTransform(progress, [start, start + 0.06], [0.4, 1]);
 
-  const nodeScale = useTransform(
-    progress,
-    [start, start + 0.06],
-    [0.85, 1]
-  );
+  const nodeScale = useTransform(progress, [start, start + 0.06], [0.85, 1]);
 
-  const lineProgress = useTransform(
-    progress,
-    [start + 0.06, end],
-    [0, 1]
-  );
+  const lineProgress = useTransform(progress, [start + 0.06, end], [0, 1]);
 
   return (
     <li className="eh-scroll-step">
@@ -313,9 +301,7 @@ function ProcessStep({
             className="eh-scroll-line"
             style={
               {
-                "--line-progress": reduce
-                  ? 1
-                  : lineProgress,
+                "--line-progress": reduce ? 1 : lineProgress,
               } as MotionStyle
             }
           />
@@ -340,7 +326,6 @@ function ProcessStep({
   );
 }
 
-
 function ProcessTimeline() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -364,27 +349,20 @@ function ProcessTimeline() {
 
     progress.set(0);
 
-    const animation = animate(
-      progress,
-      [0, 1, 1],
-      {
-        duration: 6,
-        times: [0, 0.8, 1],
-        ease: "linear",
-        repeat: Infinity,
-        repeatType: "loop",
-      }
-    );
+    const animation = animate(progress, [0, 1, 1], {
+      duration: 6,
+      times: [0, 0.8, 1],
+      ease: "linear",
+      repeat: Infinity,
+      repeatType: "loop",
+    });
 
     return () => animation.stop();
   }, [isInView, reduce, progress]);
 
   return (
     <div ref={ref} className="eh-scroll-timeline">
-      <ol
-        className="eh-scroll-stages"
-        aria-label="Our five-stage process"
-      >
+      <ol className="eh-scroll-stages" aria-label="Our five-stage process">
         {process.map(([title, description], i) => (
           <ProcessStep
             key={title}
@@ -443,7 +421,6 @@ export function EditorialHome() {
         <div className="wrap">
           <div className="eh-hero-intro">
             <div className="eh-hero-copyblock">
-              
               <h1 id="eh-title">
                 {["Brands that look,", "sound and work", "as one."].map(
                   (line, i) => (
@@ -562,7 +539,25 @@ export function EditorialHome() {
               them aligned. We are all five, in one team.
             </p>
 
-            <div className="eh-three">
+            <motion.div
+              className="eh-three"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{
+                once: true,
+                amount: 0.5,
+                margin: "0px 0px -80px 0px",
+              }}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: {
+                    delayChildren: 0.2,
+                    staggerChildren: 0.25,
+                  },
+                },
+              }}
+            >
               {[
                 [
                   "We build brands.",
@@ -585,13 +580,32 @@ export function EditorialHome() {
                   "Print, outdoor advertising and physical brand experiences.",
                 ],
               ].map(([t, d], i) => (
-                <Reveal key={t} delay={i * 0.08}>
+                <motion.div
+                  key={t}
+                  className="eh-why-roll"
+                  variants={{
+                    hidden: {
+                      opacity: 0,
+                      x: -150,
+                      rotateY: -90,
+                    },
+                    visible: {
+                      opacity: 1,
+                      x: 0,
+                      rotateY: 0,
+                      transition: {
+                        duration: 1.0,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                    },
+                  }}
+                >
                   <small>0{i + 1}</small>
                   <h3>{t}</h3>
                   <p>{d}</p>
-                </Reveal>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
             <Action href="/about">Discover Focus</Action>
           </div>
         </div>
@@ -680,17 +694,13 @@ export function EditorialHome() {
 
       <HomeWorkSection />
 
-      
       <HomeApproachSection />
     </div>
   );
 }
 export function HomeApproachSection() {
   return (
-    <section
-      className="eh-section eh-approach-v3"
-      aria-labelledby="eh-process"
-    >
+    <section className="eh-section eh-approach-v3" aria-labelledby="eh-process">
       <div className="wrap">
         <div className="eh-section-head">
           <div>
@@ -704,8 +714,8 @@ export function HomeApproachSection() {
           </div>
 
           <p>
-            A clear five-stage process, so you always
-            know what is happening and what comes next.
+            A clear five-stage process, so you always know what is happening and
+            what comes next.
           </p>
         </div>
 
@@ -720,30 +730,20 @@ export function HomeWorkSection({
   showExploreLink?: boolean;
 }) {
   return (
-    <section
-      className="eh-section eh-work-v2"
-      aria-labelledby="eh-work"
-    >
+    <section className="eh-section eh-work-v2" aria-labelledby="eh-work">
       <div className="wrap">
         <div className="eh-section-head">
           <div>
             <p className="eh-kicker">Selected work</p>
 
-            <Heading id="eh-work">
-              Ideas made visible.
-            </Heading>
+            <Heading id="eh-work">Ideas made visible.</Heading>
 
             <p className="eh-work-intro">
-              A selection of work across brand, digital,
-              technology and media.
+              A selection of work across brand, digital, technology and media.
             </p>
           </div>
 
-          {showExploreLink && (
-            <Action href="/work">
-              Explore all work
-            </Action>
-          )}
+          {showExploreLink && <Action href="/work">Explore all work</Action>}
         </div>
 
         <div className="eh-work-grid">
@@ -758,11 +758,7 @@ export function HomeWorkSection({
             "kits",
             "sujana",
           ].map((s, i) => (
-            <Reveal
-              key={s}
-              className="eh-work-reveal"
-              delay={(i % 3) * 0.09}
-            >
+            <Reveal key={s} className="eh-work-reveal" delay={(i % 3) * 0.09}>
               <ProjectCard slug={s} index={i} />
             </Reveal>
           ))}
