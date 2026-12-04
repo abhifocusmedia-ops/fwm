@@ -1,5 +1,4 @@
 "use client";
-import { projectWebsite } from "@/lib/project-websites";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -181,10 +180,15 @@ export function ServiceDetail({
                     ease,
                   }}
                 >
-                  <Link
+                  {/* <Link
                     href={projectWebsite(p.slug) ?? "/work"}
                     target="_blank"
                     rel="noopener noreferrer"
+                    key={p.slug}
+                    className="fwm-detail-project"
+                  > */}
+                  <Link
+                    href={`/work/${p.slug}`}
                     key={p.slug}
                     className="fwm-detail-project"
                   >
@@ -222,7 +226,6 @@ export function ServiceDetail({
           ))}
         </div>
       </section>
-      
     </div>
   );
 }
