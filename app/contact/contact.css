@@ -198,6 +198,11 @@
 .fwm-contact-parent {
   color: #606060;
 }
+.fwm-contact-status:not(:empty) {
+  margin-top: 4px;
+  color: #329b20;
+  font-weight: 600;
+}
 /* Remove decorative background artwork */
 .fwm-contact-art {
   display: none;

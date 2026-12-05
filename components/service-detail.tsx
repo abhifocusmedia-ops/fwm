@@ -180,13 +180,6 @@ export function ServiceDetail({
                     ease,
                   }}
                 >
-                  {/* <Link
-                    href={projectWebsite(p.slug) ?? "/work"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    key={p.slug}
-                    className="fwm-detail-project"
-                  > */}
                   <Link
                     href={`/work/${p.slug}`}
                     key={p.slug}
