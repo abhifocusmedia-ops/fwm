@@ -8,6 +8,7 @@ body:has(.fwm-work-v3) .fwm-site-header {
   opacity: 1 !important;
   transform: none !important;
   background: #171717 !important;
+  color: #fff !important;
 }
 /* Do not remove main's layout padding or change its overflow/height. */
 
@@ -540,5 +541,64 @@ body:has(.fwm-work-v3) .fwm-site-header {
   .fwm-work-v3 .wv3-art-button,
   .fwm-work-v3 .wv3-art-button img {
     transform: none !important;
+  }
+}
+
+/* Keep page reveals attached to the user's scroll instead of letting a
+   time-based animation move the section while it is sitting still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fwm-work-v3[data-wv3-motion="ready"] [data-wv3-reveal] {
+      opacity: 1;
+      transform: none;
+      animation: wv3-scroll-reveal linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 72%;
+    }
+
+    .fwm-work-v3[data-wv3-motion="ready"] [data-wv3-reveal="art"] .wv3-art-button {
+      animation: wv3-scroll-image-reveal linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 68%;
+    }
+
+    .fwm-work-v3[data-wv3-motion="ready"] [data-wv3-reveal="art"] figcaption {
+      animation: wv3-scroll-caption-reveal linear both;
+      animation-timeline: view(block);
+      animation-range: entry 12% entry 76%;
+    }
+  }
+}
+
+@keyframes wv3-scroll-reveal {
+  from {
+    opacity: 0.18;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wv3-scroll-image-reveal {
+  from {
+    clip-path: inset(0 22% 0 0);
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wv3-scroll-caption-reveal {
+  from {
+    opacity: 0.2;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

@@ -199,19 +199,56 @@ export function AboutCreative() {
         aria-labelledby="fwm-about-philosophy-title"
       >
         <div className="wrap">
-          <Enter className="fwm-about-reference-heading">
-            <span className="fwm-about-reference-label">Our philosophy</span>
-            <h2 id="fwm-about-philosophy-title">
-              Everything your
-              <br />
-              brand needs.
-              <br />
-              <em>One focused partner.</em>
-            </h2>
-          </Enter>
-          <div className="fwm-about-philosophy-grid">
+          <div className="fwm-about-philosophy-layout">
+            <div className="fwm-about-philosophy-copy">
+              <span className="fwm-about-reference-label">Our philosophy</span>
+              <h2 id="fwm-about-philosophy-title">
+                {[
+                  ["Everything", "your"],
+                  ["brand", "needs."],
+                ].map((line, lineIndex) => (
+                  <span className="fwm-about-philosophy-line" key={lineIndex}>
+                    {line.map((word, wordIndex) => (
+                      <motion.span
+                        key={word}
+                        className="fwm-about-philosophy-word"
+                        initial={reduced ? false : { opacity: 0, y: 28 }}
+                        whileInView={reduced ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.35 }}
+                        transition={{
+                          duration: reduced ? 0 : 0.65,
+                          delay: reduced ? 0 : (lineIndex * 2 + wordIndex) * 0.09,
+                          ease,
+                        }}
+                      >
+                        {word}
+                      </motion.span>
+                    ))}
+                  </span>
+                ))}
+                <span className="fwm-about-philosophy-line fwm-about-philosophy-line-accent">
+                  {["One", "focused", "partner."].map((word, wordIndex) => (
+                    <motion.span
+                      key={word}
+                      className="fwm-about-philosophy-word"
+                      initial={reduced ? false : { opacity: 0, y: 28 }}
+                      whileInView={reduced ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.35 }}
+                      transition={{
+                        duration: reduced ? 0 : 0.65,
+                        delay: reduced ? 0 : (4 + wordIndex) * 0.09,
+                        ease,
+                      }}
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
+                </span>
+              </h2>
+            </div>
+            <div className="fwm-about-philosophy-list">
             {philosophy.map(([title, text], i) => (
-              <motion.div
+              <motion.article
                 key={title}
                 className="fwm-about-philosophy-card"
                 initial={false}
@@ -219,26 +256,30 @@ export function AboutCreative() {
                   reduced
                     ? { opacity: 1, y: 0 }
                     : {
-                        opacity: [0.4, 1],
-                        y: [35, 0],
-                        scale: [0.97, 1],
+                        opacity: [0, 1],
+                        y: [-38, 0],
+                        rotateX: [68, 0],
+                        scale: [0.94, 1],
                       }
                 }
                 viewport={{
                   once: true,
-                  amount: 0.1,
+                  amount: 0.3,
                 }}
                 transition={{
-                  duration: reduced ? 0 : 0.85,
-                  delay: reduced ? 0 : i * 0.15,
+                  duration: reduced ? 0 : 1.8,
+                  delay: reduced ? 0 : i * 0.34,
                   ease,
                 }}
               >
                 <small>0{i + 1}</small>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </motion.div>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </motion.article>
             ))}
+            </div>
           </div>
         </div>
       </section>
