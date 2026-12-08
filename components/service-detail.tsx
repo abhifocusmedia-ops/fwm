@@ -9,7 +9,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { CTA } from "./ui";
-import { HomeArtSection } from "./home-refined";
+// import { HomeArtSection } from "./home-refined";
 import type { ReactNode } from "react";
 type Service = {
   slug: string;
@@ -61,7 +61,7 @@ export function ServiceDetail({
             <p>{service.description}</p>
             <CTA>Discuss your project</CTA>
           </motion.div>
-          <div className="fwm-detail-hero-art" aria-hidden="true">
+          {/* <div className="fwm-detail-hero-art" aria-hidden="true">
             <svg viewBox="0 0 440 270" fill="none" focusable="false">
               <defs>
                 <linearGradient
@@ -109,10 +109,10 @@ export function ServiceDetail({
               />
               <path d="M220 120 L235 135 L220 150 L205 135 Z" fill="#a3e635" />
             </svg>
-          </div>
+          </div> */}
         </div>
       </section>
-      <HomeArtSection variant="services">
+      {/* <HomeArtSection variant="services"> */}
         <section className="fwm-detail-section wrap">
           <span className="eyebrow">
             <i /> WHAT WE DO FOR YOU
@@ -151,7 +151,7 @@ export function ServiceDetail({
             })}
           </div>
         </section>
-      </HomeArtSection>
+      {/* </HomeArtSection> */}
       {projects.length > 0 && (
         <section className="fwm-detail-work">
           <div className="wrap">
