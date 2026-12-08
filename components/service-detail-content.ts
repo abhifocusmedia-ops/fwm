@@ -103,7 +103,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Set a consistent direction for messaging across channels.",
     ],
     category: "Branding",
-    image: "/images/service-details/strategy.webp",
+    image: "/images/works/vikaas/Vikaas Hospital_Sationery_02 Final-06.jpg",
   },
   branding: {
     group: "Strategy & Brand",
@@ -183,7 +183,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Create a cohesive system for everyday creative communication.",
     ],
     category: "Branding",
-    image: "/images/service-details/branding.webp",
+    image: "/images/works/antera/Visiting card 2.jpg",
   },
   "web-development": {
     group: "Web & Technology",
@@ -263,7 +263,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Support ongoing updates and website upkeep.",
     ],
     category: "Digital",
-    image: "/images/service-details/web-development.webp",
+    image: "/images/works/gosalites/laptop.webp",
   },
   ecommerce: {
     group: "Web & Technology",
@@ -343,7 +343,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Identify opportunities to reduce friction in conversion.",
     ],
     category: "Digital",
-    image: "/images/service-details/ecommerce.webp",
+    image: "/images/works/luxurio/laptop.jpg",
   },
   technology: {
     group: "Web & Technology",
@@ -423,7 +423,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Design clear interfaces for everyday tasks.",
     ],
     category: "Digital",
-    image: "/images/service-details/technology.webp",
+    image: "/images/works/gosalites/App Design.jpg",
   },
   "digital-marketing": {
     group: "Digital Marketing",
@@ -503,7 +503,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Review performance to inform the next steps.",
     ],
     category: "Digital",
-    image: "/images/service-details/digital-marketing.webp",
+    image: "/images/works/luxurio/Instagram Mockups 1 copy.jpg",
   },
   seo: {
     group: "Digital Marketing",
@@ -583,7 +583,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Refine page structure, metadata and on-page content.",
     ],
     category: "Digital",
-    image: "/images/service-details/seo.webp",
+    image: "/images/works/gosalites/laptop.webp",
   },
   "social-media": {
     group: "Digital Marketing",
@@ -663,7 +663,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Support relevant audience interactions and community activity.",
     ],
     category: "Digital",
-    image: "/images/service-details/social-media.webp",
+    image: "/images/works/sribhramara/social media post.jpg",
   },
   "performance-marketing": {
     group: "Digital Marketing",
@@ -743,7 +743,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Use campaign performance to guide adjustments.",
     ],
     category: "Digital",
-    image: "/images/service-details/performance-marketing.webp",
+    image: "/images/works/antera/Antera Coming soon Flyers-07.jpg",
   },
   "media-production": {
     group: "Media & Production",
@@ -823,7 +823,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Plan creator-led content aligned with the brand direction.",
     ],
     category: "Branding",
-    image: "/images/service-details/media-production.webp",
+    image: "/images/works/vikaas/Mockup-33x25-Cm-Ad-10.jpg",
   },
   "offline-media": {
     group: "Offline Media",
@@ -903,6 +903,6 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       "Develop print and packaging artwork aligned with the identity.",
     ],
     category: "Offline",
-    image: "/images/service-details/offline-media.webp",
+    image: "/images/works/kits/Hoarding-01.jpg",
   },
 };

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import {
   motion,
   useReducedMotion,
+  useInView,
   useScroll,
   useTransform,
   type MotionValue,
@@ -44,7 +45,72 @@ const trustedTeams = [
 ] as const;
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const MotionLink = motion.create(Link);
 
+function reveal(reduced: boolean | null, delay = 0, y = 20) {
+  return {
+    initial: reduced ? (false as const) : { opacity: 0, y },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: {
+      duration: reduced ? 0 : 0.7,
+      delay: reduced ? 0 : delay,
+      ease,
+    },
+  };
+}
+
+// Keep the full heading in the layout from the beginning to avoid reflow.
+function TypingHeading({ text }: { text: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const inView = useInView(ref, {
+    once: true,
+    amount: 0.1,
+  });
+
+  const reduced = useReducedMotion();
+  const [visibleCount, setVisibleCount] = useState(0);
+
+  useEffect(() => {
+    if (reduced) {
+      setVisibleCount(text.length);
+      return;
+    }
+
+    if (!inView) return;
+
+    const duration = 3000;
+    const start = performance.now();
+    let frame: number;
+
+    const animate = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+
+      setVisibleCount(Math.floor(progress * text.length));
+
+      if (progress < 1) {
+        frame = requestAnimationFrame(animate);
+      } else {
+        setVisibleCount(text.length);
+      }
+    };
+
+    frame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(frame);
+  }, [inView, reduced, text]);
+
+  const count = reduced ? text.length : visibleCount;
+
+  return (
+    <h2 ref={ref} className="fwm-detail-statement" aria-label={text}>
+      <span aria-hidden="true">
+        {text.slice(0, count)}
+        <span style={{ opacity: 0 }}>{text.slice(count)}</span>
+      </span>
+    </h2>
+  );
+}
 function StatementWord({
   word,
   index,
@@ -149,7 +215,12 @@ export function ServiceDetail({
       {/* Page Header (Dark Hero) */}
       <section className="fwm-detail-hero" aria-labelledby="service-title">
         <div className="wrap fwm-detail-hero-stack">
-          <div className="fwm-detail-hero-top">
+          <motion.div
+            className="fwm-detail-hero-top"
+            initial={reduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0 : 0.5, ease }}
+          >
             <Link href="/services" className="fwm-detail-back">
               <ArrowLeft size={15} aria-hidden="true" />
               All services
@@ -157,14 +228,18 @@ export function ServiceDetail({
             <span className="fwm-detail-kicker is-light">
               Services / {detail.group}
             </span>
-          </div>
+          </motion.div>
 
           <div className="fwm-detail-title-row">
             <motion.h1
               id="service-title"
               initial={reduced ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease }}
+              transition={{
+                duration: reduced ? 0 : 0.7,
+                delay: reduced ? 0 : 0.1,
+                ease,
+              }}
             >
               {service.title}
               <span>.</span>
@@ -174,7 +249,11 @@ export function ServiceDetail({
               className="fwm-detail-hero-lead"
               initial={reduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: reduced ? 0 : 0.12, ease }}
+              transition={{
+                duration: reduced ? 0 : 0.7,
+                delay: reduced ? 0 : 0.23,
+                ease,
+              }}
             >
               {service.description}
             </motion.p>
@@ -190,28 +269,53 @@ export function ServiceDetail({
         <div className="wrap fwm-detail-stack">
           <motion.figure
             className="fwm-detail-cover"
-            initial={reduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={reduced ? false : "hidden"}
+            whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.75, ease }}
+            variants={{
+              hidden: {},
+              visible: {},
+            }}
           >
-            <img
+            <motion.img
               src={detail.image}
               alt={`${service.title} — Focus Web Media`}
               decoding="async"
+              loading="eager"
+              variants={{
+                hidden: {
+                  clipPath: "inset(0% 0% 15% 0%)",
+                  opacity: 0.8,
+                  scale: 1.05,
+                },
+                visible: {
+                  clipPath: "inset(0% 0% 0% 0%)",
+                  opacity: 1,
+                  scale: 1,
+                  transition: {
+                    duration: reduced ? 0 : 1,
+                    ease,
+                  },
+                },
+              }}
             />
           </motion.figure>
-
           <div className="fwm-detail-split">
             <div className="fwm-detail-sticky">
-              <span id="overview-kicker" className="fwm-detail-kicker">
+              <motion.span
+                id="overview-kicker"
+                className="fwm-detail-kicker"
+                {...reveal(reduced, 0, 12)}
+              >
                 (01) Overview
-              </span>
+              </motion.span>
             </div>
 
             <div className="fwm-detail-split-content">
-              <StatementHeading text={detail.overviewStatement} />
-              <p className="fwm-detail-body">{detail.overviewBody}</p>
+              <TypingHeading text={detail.overviewStatement} />
+              <motion.p className="fwm-detail-body" {...reveal(reduced, 0.15)}>
+                {detail.overviewBody}
+              </motion.p>
             </div>
           </div>
         </div>
@@ -225,9 +329,13 @@ export function ServiceDetail({
         <div className="wrap fwm-detail-stack">
           <div className="fwm-detail-split">
             <div className="fwm-detail-sticky">
-              <span id="deliverables-kicker" className="fwm-detail-kicker">
+              <motion.span
+                id="deliverables-kicker"
+                className="fwm-detail-kicker"
+                {...reveal(reduced, 0, 12)}
+              >
                 (02) Deliverables
-              </span>
+              </motion.span>
             </div>
 
             <div className="fwm-detail-split-content">
@@ -240,14 +348,12 @@ export function ServiceDetail({
               <motion.article
                 key={item.title}
                 className="fwm-detail-deliverable-card"
-                initial={reduced ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{
-                  duration: reduced ? 0 : 0.6,
-                  delay: reduced ? 0 : (i % 3) * 0.08,
-                  ease,
-                }}
+                {...reveal(reduced, (i % 3) * 0.12, 32)}
+                whileHover={
+                  reduced
+                    ? undefined
+                    : { y: -4, transition: { duration: 0.25, ease } }
+                }
               >
                 <span className="fwm-detail-card-index">
                   {String(i + 1).padStart(2, "0")}
@@ -309,33 +415,33 @@ export function ServiceDetail({
           <div className="wrap fwm-detail-stack">
             <div className="fwm-detail-split">
               <div className="fwm-detail-sticky">
-                <span id="selected-work-kicker" className="fwm-detail-kicker">
+                <motion.span
+                  id="selected-work-kicker"
+                  className="fwm-detail-kicker"
+                  {...reveal(reduced, 0, 12)}
+                >
                   (04) Selected work
-                </span>
+                </motion.span>
               </div>
 
-              <div className="fwm-detail-work-head">
+              <motion.div
+                className="fwm-detail-work-head"
+                {...reveal(reduced, 0.06)}
+              >
                 <h2 className="fwm-detail-work-title">
                   Work with <span>a purpose.</span>
                 </h2>
                 <Link href="/work" className="fwm-detail-all-link">
                   All work <ArrowUpRight size={17} aria-hidden="true" />
                 </Link>
-              </div>
+              </motion.div>
             </div>
 
             <div className="fwm-detail-work-grid">
               {projects.map((project, i) => (
                 <motion.div
                   key={project.slug}
-                  initial={reduced ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: reduced ? 0 : 0.65,
-                    delay: reduced ? 0 : i * 0.1,
-                    ease,
-                  }}
+                  {...reveal(reduced, i * 0.14, 28)}
                 >
                   <Link
                     href={`/work/${project.slug}`}
@@ -365,24 +471,28 @@ export function ServiceDetail({
               <div className="fwm-detail-related-band">
                 <div className="fwm-detail-split">
                   <div className="fwm-detail-sticky">
-                    <span className="fwm-detail-kicker">
+                    <motion.span
+                      className="fwm-detail-kicker"
+                      {...reveal(reduced, 0, 12)}
+                    >
                       Connected capabilities
-                    </span>
+                    </motion.span>
                   </div>
 
                   <div className="fwm-detail-related-list">
-                    {related.map((item) => (
-                      <Link
+                    {related.map((item, i) => (
+                      <MotionLink
                         key={item.slug}
                         href={`/services/${item.slug}`}
                         className="fwm-detail-related-row"
+                        {...reveal(reduced, i * 0.09, 16)}
                       >
                         <div>
                           <strong>{item.title}</strong>
                           <small>{item.description}</small>
                         </div>
                         <ArrowUpRight size={19} aria-hidden="true" />
-                      </Link>
+                      </MotionLink>
                     ))}
                   </div>
                 </div>
