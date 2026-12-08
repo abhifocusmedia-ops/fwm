@@ -18,7 +18,7 @@
   --sd-green-light: #91d477;
   background: var(--sd-white);
   color: var(--sd-ink);
-  font-family: var(--fwm-font, Arial, Helvetica, sans-serif);
+  font-family: inherit;
   overflow-x: clip;
 }
 
@@ -37,8 +37,8 @@
 .fwm-detail-kicker {
   display: inline-flex;
   align-items: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 1rem;
+  /* font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; */
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -53,15 +53,21 @@
 .fwm-detail-hero {
   background: var(--sd-dark);
   color: #ffffff;
-  padding-top: calc(var(--fwm-nav-height, 80px) + clamp(36px, 5vw, 72px));
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--fwm-nav-height, 80px) + 60px);
   padding-bottom: 0;
 }
 
 .fwm-detail-hero-stack {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  justify-content: space-between;
   gap: clamp(36px, 5vw, 72px);
-  padding-bottom: clamp(36px, 5vw, 64px);
+  padding-bottom: 80px;
+  margin-block: 0;
 }
 
 .fwm-detail-hero-top {
@@ -221,19 +227,20 @@
 
 /* Section 01: Full-width Rounded Cover Image */
 .fwm-detail-cover {
-  margin: 0;
+  width: min(100%, 880px);
+  margin: 0 auto;
   border-radius: 20px;
   overflow: hidden;
   background: var(--sd-paper);
   aspect-ratio: 16 / 9;
-  max-height: 680px;
+  max-height: 500px;
 }
 
 .fwm-detail-cover img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* Section 02: Deliverables Grid (3x2) */
@@ -681,4 +688,137 @@
   .fwm-detail-logos[aria-hidden="true"] {
     display: none;
   }
+}
+@media (max-width: 760px) {
+  .fwm-detail-hero {
+    min-height: 360px;
+    padding-top: calc(var(--fwm-nav-height, 68px) + 40px);
+  }
+
+  .fwm-detail-hero-stack {
+    padding-bottom: 48px;
+  }
+}
+/* =========================================
+   SERVICE DETAIL — PREMIUM MOTION
+   Append to the existing service-detail.css
+========================================= */
+
+/* Fill the existing artwork frame without changing its size. */
+.fwm-detail .fwm-detail-cover img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Overview: character-by-character reveal without layout shifts. */
+.fwm-detail-typewriter-word {
+  display: inline-block;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.fwm-detail-typewriter-char {
+  opacity: 0;
+}
+
+.fwm-detail-typewriter.is-typing .fwm-detail-typewriter-char {
+  animation: fwmDetailTypeCharacter 1ms steps(1, end) both;
+}
+
+@keyframes fwmDetailTypeCharacter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Deliverables: light green overlay rising from the bottom. */
+.fwm-detail .fwm-detail-deliverable-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.fwm-detail .fwm-detail-deliverable-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #eaf4e5;
+  transform: translateY(101%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fwm-detail .fwm-detail-deliverable-card:hover {
+    border-color: #b4d4a8;
+    box-shadow: 0 12px 30px rgba(38, 117, 26, 0.08);
+    transform: none; /* Framer Motion controls the lift. */
+  }
+
+  .fwm-detail .fwm-detail-deliverable-card:hover::before {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fwm-detail .fwm-detail-typewriter-char {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .fwm-detail .fwm-detail-cover {
+    clip-path: none !important;
+  }
+
+  .fwm-detail .fwm-detail-cover img {
+    transform: none !important;
+  }
+}
+
+/* Service artwork visibility fix */
+
+.fwm-detail .fwm-detail-cover {
+  position: relative;
+  overflow: hidden;
+  clip-path: none !important;
+}
+
+.fwm-detail .fwm-detail-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fwm-detail .fwm-detail-cover img {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   OVERVIEW HEADING — TEXT WRAPPING FIX
+========================================= */
+
+.fwm-detail .fwm-detail-statement.fwm-detail-typewriter {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.fwm-detail .fwm-detail-typewriter > span,
+.fwm-detail .fwm-detail-typewriter-word,
+.fwm-detail .fwm-detail-typewriter-char {
+  display: inline;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: inherit;
 }
