@@ -69,6 +69,11 @@ const workInfo: Record<string, [string, string, string]> = {
     "Education",
     "Branding & identity · Website",
   ],
+  kanaka: [
+  "Kanaka Mahalakshmi Silks",
+  "Retail & Fashion",
+  "Logo design · Brand identity · Print collateral",
+],
   vikaas: [
     "Vikaas Hospitals",
     "Healthcare",
@@ -749,6 +754,7 @@ export function HomeWorkSection({
         <div className="eh-work-grid">
           {[
             "gosalites",
+             "kanaka",
             "vikaas",
             "luxurio",
             "antera",

@@ -8,6 +8,7 @@ import { projectWebsite } from "@/lib/project-websites";
 import { projectGallery } from "@/lib/project-gallery";
 import { ProjectArtworkShowcase } from "@/components/project-artwork-showcase";
 import GosalitesDetail from "@/components/work/GosalitesDetail";
+import KanakaDetail from "@/components/work/KanakaDetail";
 import "./project-detail.css";
 
 const projectLogos: Record<string, string> = {
@@ -18,6 +19,7 @@ const projectLogos: Record<string, string> = {
   kits: "/images/project-logos/kits.png",
   sujana: "/images/project-logos/sujana.png",
   luxurio: "/images/project-logos/luxurio.png",
+  kanaka: "/images/project-logos/kanaka.png",
 };
 
 const projectDescriptions: Record<string, string> = {
@@ -36,6 +38,8 @@ const projectDescriptions: Record<string, string> = {
   kits: "Institutional marketing artwork across outdoor advertising, brochures, calendars, newspaper advertisements and flyers.",
   sujana:
     "Awareness and outreach creatives for the foundation’s community initiatives.",
+  kanaka:
+    "A distinctive brand identity for Kanaka Mahalakshmi Silks, encompassing logo design, visiting cards, packaging and branded collateral.",
 };
 
 type Props = {
@@ -54,16 +58,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: project.title + " | Our Work",
-    description: `Explore selected ${project.title} portfolio artwork by Focus Web Media.`,
+    description:
+      projectDescriptions[slug] ??
+      `Explore selected ${project.title} portfolio artwork by Focus Web Media.`,
   };
 }
 
 export default async function Project({ params }: Props) {
   const { slug } = await params;
 
-  // New animated Gosalites work-details page
+  // Custom animated Gosalites work-details page
   if (slug === "gosalites") {
     return <GosalitesDetail />;
+  }
+
+  // Custom animated Kanaka work-details page
+  if (slug === "kanaka") {
+    return <KanakaDetail />;
   }
 
   // Existing layout for remaining projects

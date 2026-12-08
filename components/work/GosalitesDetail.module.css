@@ -114,3 +114,28 @@
   .moreGrid { grid-template-columns: 1fr; }
   .skip, .replay { bottom: 8px; padding: 8px 12px; font-size: 11px; }
 }
+
+/* Keep navbar visible throughout the animation */
+:global(body):has(.page) :global(header.fwm-site-header) {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  z-index: 10000 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* Dark navbar at the top */
+:global(body):has(.page) :global(header.fwm-site-header.is-dark-hero) {
+  background: #171717 !important;
+  color: #ffffff !important;
+}
+
+/* White navbar while scrolling */
+:global(body):has(.page) :global(header.fwm-site-header.is-solid) {
+  background: #ffffff !important;
+  color: #171717 !important;
+  box-shadow: 0 4px 20px #00000012;
+}
