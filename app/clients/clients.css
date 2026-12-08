@@ -189,8 +189,8 @@
   object-fit: contain;
   object-position: center;
   mix-blend-mode: multiply;
-  filter: grayscale(1);
-  opacity: 0.85;
+  filter: none;
+  opacity: 1;
   transition:
     filter 0.45s,
     opacity 0.45s;

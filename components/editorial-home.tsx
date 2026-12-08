@@ -379,7 +379,6 @@ function ProcessTimeline() {
 }
 
 export function EditorialHome() {
-  const reduceMotion = useReducedMotion();
   const [heroReady, setHeroReady] = useState(false);
   const [heroDelay, setHeroDelay] = useState(1.72);
 
@@ -657,41 +656,6 @@ export function EditorialHome() {
           </div>
         </div>
       </section>
-      {/* <section className="eh-section eh-work-v2" aria-labelledby="eh-work">
-        <div className="wrap">
-          <div>
-            <div className="eh-section-head">
-              <div>
-                <p className="eh-kicker">Selected work</p>
-                <Heading id="eh-work">Ideas made visible.</Heading>
-                <p className="eh-work-intro">
-                  A selection of work across brand, digital, technology and
-                  media.
-                </p>
-              </div>
-              <Action href="/work">Explore all work</Action>
-            </div>
-          </div>
-          <div className="eh-work-grid">
-            {[
-              "gosalites",
-              "vikaas",
-              "luxurio",
-              "antera",
-              "naredco",
-              "sri-bhramara",
-              "khit",
-              "kits",
-              "sujana",
-            ].map((s, i) => (
-              <Reveal key={s} className="eh-work-reveal" delay={(i % 3) * 0.09}>
-                <ProjectCard slug={s} index={i} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section> */}
-
       <HomeWorkSection />
 
       <HomeApproachSection />

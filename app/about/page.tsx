@@ -19,26 +19,3 @@ export default function About() {
   );
 }
 
-// function AboutClosing() {
-//   return (
-//     <section className="fwm-about-closing">
-//       <div className="wrap">
-//         <div className="fwm-about-closing-copy">
-//           <span className="fwm-about-kicker">
-//             LET’S WORK TOGETHER
-//           </span>
-//           <h2>
-//             Different perspectives.
-//             <br />
-//             One focused partner.
-//           </h2>
-//         </div>
-
-//         <a className="button" href="/contact">
-//           Start a conversation
-//           <span aria-hidden="true">↗</span>
-//         </a>
-//       </div>
-//     </section>
-//   );
-// }

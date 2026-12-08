@@ -18,6 +18,14 @@ header.fwm-site-header .navlinks .button,
   padding: 14px 22px;
   gap: 14px;
 }
+header.fwm-site-header .navlinks .button {
+  background: var(--green);
+  color: #fff;
+}
+header.fwm-site-header.is-dark-hero .navlinks .button {
+  background: var(--green);
+  color: #fff;
+}
 header.fwm-site-header .navlinks .button::before,
 .fwm-premium-footer .button::before {
   transform: scaleX(0);
