@@ -74,6 +74,7 @@ export const services = [
 }));
 export const projects = [
   ["gosalites", "Gosalites", "Branding", "gosalites/laptop.webp"],
+   ["kanaka", "Kanaka Mahalakshmi Silks", "Branding", "kanaka/cover.webp"],
   ["vikaas", "Vikaas", "Branding", "vikaas/CT & MRI Cover.jpg"],
   ["luxurio", "Luxurio", "Digital", "luxurio/LuxurioLogoGif-DOcPZ04w.gif"],
   ["antera", "AnTeRa", "Branding", "antera/Antera Coming soon Flyers-07.jpg"],
@@ -92,6 +93,12 @@ export const projects = [
     "Offline",
     "sujana/Sujana Foundation _Creatives (7).jpg",
   ],
+  [
+  "kanaka",
+  "Kanaka Mahalakshmi Silks",
+  "Branding",
+  "kanaka/cover.webp",
+],
 ].map(([slug, title, category, image]) => ({
   slug,
   title,
