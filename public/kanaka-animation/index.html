@@ -46,7 +46,7 @@ button:hover{background:var(--gold);color:#3b0f2e}
 <body>
 <div class="track" id="track"><section class="scene" id="s1">
 <h1>Logo Design Journey</h1>
-<div class="stage" id="stage" style="background:#681c41;transition:background 1s,box-shadow 1.2s">
+<div class="stage" id="stage" style="background:#e7e7e4;transition:background 1s,box-shadow 1.2s">
   <div class="paper" id="paper" style="opacity:0;transition:opacity 1s"></div>
   <svg class="guides" id="guides" viewBox="0 0 708 640">
     <line x1="30" y1="298" x2="680" y2="298"/><line x1="30" y1="412" x2="680" y2="412"/>
@@ -64,23 +64,21 @@ button:hover{background:var(--gold);color:#3b0f2e}
   <div class="shine" id="shine"></div>
   <canvas id="fx"></canvas>
 </div>
-<div class="steps" id="steps"><span class="step">01 · Concept</span><span class="step">02 · Grid &amp; proportion</span><span class="step">03 · Pencil sketch</span><span class="step">04 · Colour &amp; finish</span></div>
+
 <div class="hint" id="hint">Scroll to carry the logo ↓</div>
 </section>
 <section class="scene s2" id="s2" style="background:linear-gradient(#0007,#0007),url(artwork-10.webp) center/cover no-repeat"><h2 id="h2">Visiting Cards</h2><p id="sub">Gold &amp; plum identity on the front · contact details with the lotus motif on the back</p>
-<div class="mock" id="mock"><div class="card" id="cf" style="left:24.167%;top:14.977%;width:27.986%"><div class="fly"><div class="bob"><img src="artwork-11.webp" alt=""><img class="clogo" id="clogo" src="artwork-12.webp" style="left:45.70%;top:45.22%;width:51.44%;transform:translate(-50%,-50%) rotate(-15.01deg)" alt=""><div class="glow" id="glow" style="left:45.70%;top:45.22%;width:46.30%"></div></div></div></div><div class="card" id="cb" style="left:51.042%;top:37.598%;width:27.639%"><div class="fly"><div class="bob"><img src="artwork-13.webp" alt=""><canvas id="gold" width="158" height="199" style="position:absolute;left:60.302%;top:24.335%;width:39.698%"></canvas></div></div></div></div></section>
+<div class="mock" id="mock"><div class="card" id="cf" style="left:20%;top:12%;width:40%"><div class="fly"><div class="bob"><img src="artwork-11.webp" alt=""><img class="clogo" id="clogo" src="artwork-12.webp" style="left:45.70%;top:45.22%;width:51.44%;transform:translate(-50%,-50%) rotate(-15.01deg)" alt=""><div class="glow" id="glow" style="left:45.70%;top:45.22%;width:46.30%"></div></div></div></div><div class="card"id="cb" style="left:51%;top:36%;width:40%"><div class="fly"><div class="bob"><img src="artwork-13.webp" alt=""><canvas id="gold" width="158" height="199" style="position:absolute;left:60.302%;top:24.335%;width:39.698%"></canvas></div></div></div></div></section>
 <section class="scene s3" id="s3" style="background:linear-gradient(180deg,#e4d28a,#cdb766)"><h2 id="h3">Brand Collateral</h2><div class="grid"><div class="pn" id="p1" style="background-image:url(artwork-14.webp);aspect-ratio:705/647"><img class="it" id="i_box" src="artwork-15.webp" style="left:0.000%;top:16.229%;width:45.674%;transform-origin:50% 50%" alt=""><img class="it" id="i_bag" src="artwork-16.webp" style="left:47.092%;top:17.311%;width:48.511%;transform-origin:50% 0%" alt=""><img class="it" id="i_pad" src="artwork-17.webp" style="left:18.723%;top:40.031%;width:52.624%;transform-origin:50% 50%" alt=""><img class="it" id="i_round" src="artwork-18.webp" style="left:68.936%;top:56.569%;width:27.801%;transform-origin:50% 50%" alt=""><img class="it" id="i_letter" src="artwork-19.webp" style="left:45.248%;top:44.513%;width:25.106%;transform-origin:50% 50%" alt=""><img class="it" id="i_lotus" src="artwork-20.webp" style="left:51.348%;top:64.606%;width:10.922%;transform-origin:50% 50%" alt=""><img class="it" id="i_ring" src="artwork-21.webp" style="left:28.936%;top:58.114%;width:4.823%;transform-origin:50% 50%" alt=""><img class="it" id="i_plum" src="artwork-22.webp" style="left:37.730%;top:69.397%;width:12.482%;transform-origin:50% 50%" alt=""><img class="it" id="i_yellow" src="artwork-23.webp" style="left:32.482%;top:65.842%;width:12.482%;transform-origin:50% 50%" alt=""><img class="it" id="i_pen" src="artwork-24.webp" style="left:24.397%;top:71.097%;width:11.206%;transform-origin:50% 50%" alt=""><img class="it" id="i_fold" src="artwork-25.webp" style="left:13.475%;top:73.879%;width:17.872%;transform-origin:50% 50%" alt=""><img class="it" id="i_badge" src="artwork-26.webp" style="left:1.702%;top:56.414%;width:17.305%;transform-origin:9% 14%" alt=""></div><div class="pn" id="p2" style="background-image:url(artwork-27.webp);aspect-ratio:710/647"><img class="it" id="tagit" src="artwork-28.webp" style="left:16.479%;top:2.782%;width:83.521%;transform-origin:100.00% 3.01%" alt=""></div></div></section></div>
 <img id="goldImg" src="artwork-29.png" style="display:none" alt=""><img id="timeImg" src="artwork-30.png" style="display:none" alt=""><div id="ov" style="position:fixed;display:none;z-index:8;pointer-events:none;left:0;top:0"><img id="ovimg" style="width:100%;display:block" alt=""></div><button id="replay">↻ Replay</button>
 
 <script>
 const $=id=>document.getElementById(id);
 const stage=$('stage'),sketch=$('sketch'),fin=$('final'),ring=$('ring'),scan=$('scan'),shine=$('shine'),cv=$('fx'),ctx=cv.getContext('2d'),guides=$('guides');
-const els=[...document.querySelectorAll('.step')];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let run=0;
 function tween(d,fn,tk=()=>run){return new Promise(res=>{const s=performance.now(),id=tk();(function f(n){if(id!==tk())return res();let t=Math.min((n-s)/d,1);fn(ease(t),t);t<1?requestAnimationFrame(f):res()})(s)})}
-function setStep(i){els.forEach((e,k)=>{e.className='step'+(k<i?' past':k===i?' on':'')})}
 const shapes=[...guides.querySelectorAll('line,circle,path')];
 shapes.forEach(s=>{const l=s.getTotalLength?s.getTotalLength():1000;s.dataset.l=l;s.style.strokeDasharray=l;s.style.strokeDashoffset=l});
 function setMask(p){const m=`linear-gradient(#000 ${p}%,transparent ${p+8}%)`;sketch.style.maskImage=sketch.style.webkitMaskImage=m}
@@ -98,11 +96,11 @@ const C={};['pa','pp','pb','pe','pi','pc'].forEach(k=>C[k]=$(k));
 function resetConcept(){Object.values(C).forEach(e=>{e.style.opacity=0;e.style.transform='';e.style.clipPath='';e.style.filter=''});C.pa.style.clipPath=C.pb.style.clipPath='circle(0% at 50% 50%)'}
 function reset(){
   run++;parts=[];stage.classList.remove('done');resetConcept();$('hint').style.opacity=0;dragOn=false;pS=0;swapped=false;fb.style.opacity=0;ov.style.display='none';
-  stage.style.background=PLUM;paper.style.opacity=0;
+  stage.style.background=PAPER;paper.style.opacity=1;
   shapes.forEach(s=>{s.style.strokeDashoffset=s.dataset.l;s.style.opacity=''});
-  guides.style.opacity=1;setMask(-8);scan.style.opacity=0;
+  guides.style.opacity=0;setMask(-8);scan.style.opacity=0;
   fin.style.clipPath='circle(0px at 50% 45%)';ring.style.opacity=0;ring.style.width=ring.style.height='0px';
-  shine.style.transform='translateX(-120%)';stage.style.transform='';setStep(-1);
+  shine.style.transform='translateX(-120%)';stage.style.transform='';
 }
 const track=$('track'),s1=$('s1'),cf=$('cf'),cb=$('cb'),h2=$('h2'),sub=$('sub'),ov=$('ov'),fb=$('fb'),clogo=$('clogo'),glow=$('glow'),gold=$('gold');let s2on=false,GD=null,TD=null;
 Promise.all([$('goldImg').decode(),$('timeImg').decode()]).then(()=>{const rd=i=>{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,c.width,c.height)};GD=rd($('goldImg'));TD=rd($('timeImg'));drawGold(0)}).catch(()=>{});
@@ -176,39 +174,24 @@ addEventListener('mousemove',e=>{if(!s2on)return;const x=e.clientX/innerWidth-.5
 const circ=(el,p)=>{el.style.opacity=Math.min(1,p*3);el.style.clipPath=`circle(${p*50}% at 50% 50%)`;el.style.transform=`scale(${.7+.3*p})`};
 async function play(){
   reset();const id=run,W=stage.clientWidth,H=stage.clientHeight;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){stage.style.background=PAPER;paper.style.opacity=1;setMask(110);guides.style.opacity=0;fin.style.clipPath='circle(100% at 50% 45%)';setStep(4);stage.classList.add('done');return}
-  // 0 concept: lotus + Lakshmi = icon
-  setStep(0);await wait(500);
-  await tween(1000,p=>circ(C.pa,p));
-  await tween(500,p=>{C.pp.style.opacity=p;C.pp.style.transform=`rotate(${(1-p)*180}deg) scale(${.3+.7*p})`});
-  await tween(1000,p=>circ(C.pb,p));
-  await tween(500,p=>{C.pe.style.opacity=p;C.pe.style.transform=`scaleX(${p})`});
-  await tween(1600,p=>{const i=C.pi.style;i.opacity=Math.min(1,p*2);i.clipPath=`circle(${p*60}% at 50% 55%)`;i.transform=`scale(${.8+.2*p})`;i.filter=`drop-shadow(0 0 ${4+26*(1-p)}px #ffb400)`});
-  await tween(900,p=>{C.pc.style.opacity=1;C.pc.style.clipPath=`inset(0 ${100-p*100}% 0 0)`});
-  if(id!==run)return;await wait(1300);
-  // icon glides to the lotus position on the sketch sheet
-  const r=C.pi.getBoundingClientRect(),sr=stage.getBoundingClientRect();
-  const dx=sr.left+sr.width*.5-(r.left+r.width/2),dy=sr.top+sr.height*.39-(r.top+r.height/2);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){stage.style.background=PAPER;paper.style.opacity=1;setMask(110);guides.style.opacity=0;fin.style.clipPath='circle(100% at 50% 45%)';stage.classList.add('done');return}
+  // Begin with construction grid on paper.
   stage.style.background=PAPER;paper.style.opacity=1;
-  await tween(1400,p=>{['pa','pp','pb','pe','pc'].forEach(k=>C[k].style.opacity=Math.max(0,1-p*1.6));C.pi.style.transform=`translate(${dx*p}px,${dy*p}px) scale(${1+.04*p})`});
-  if(id!==run)return;
-  // 1 construction
-  setStep(1);
+  guides.style.opacity=1;
   await tween(2200,p=>shapes.forEach((s,i)=>{const d=i/shapes.length*.5,q=Math.min(Math.max((p-d)/(1-d*1.2),0),1);s.style.strokeDashoffset=s.dataset.l*(1-q)}));
   if(id!==run)return;await wait(300);
   // 2 sketch drawn
-  setStep(2);scan.style.opacity=1;
-  tween(1400,p=>{C.pi.style.opacity=1-p});
+  scan.style.opacity=1;
   await tween(3600,p=>{const v=-8+p*116;setMask(v);scan.style.top=Math.min(v+4,100)+'%'});
   scan.style.opacity=0;if(id!==run)return;await wait(500);
   await tween(900,p=>{guides.style.opacity=1-p});
   await wait(300);if(id!==run)return;
   // 3 colour bloom
-  setStep(3);ring.style.opacity=1;
+  ring.style.opacity=1;
   await tween(2600,p=>{const r=p*Math.hypot(W,H)*.62;fin.style.clipPath=`circle(${r}px at 50% 45%)`;ring.style.width=ring.style.height=r*2+'px';ring.style.opacity=p<.9?1:(1-p)*10;if(Math.random()<.5&&p<.8)burst(2)});
   if(id!==run)return;
   ring.style.opacity=0;fin.style.clipPath='circle(100% at 50% 45%)';
-  burst(70);stage.classList.add('done');setStep(4);
+  burst(70);stage.classList.add('done');
   await tween(1400,p=>{shine.style.transform=`translateX(${-120+p*240}%)`;stage.style.transform=`scale(${1+Math.sin(p*Math.PI)*.02})`});
   $('hint').style.opacity=.8;if(!reduced)startDrag();
 }

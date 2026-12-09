@@ -532,3 +532,19 @@ header.fwm-site-header .navlinks .button:is(:hover, :focus-visible)::before,
   color: #bcbcbc;
   margin: 14px 0 0;
 }
+/* Navbar — Let's Talk normal state */
+
+header.fwm-site-header
+.navlinks .button,
+header.fwm-site-header.is-dark-hero
+.navlinks .button {
+  background: #5cb120;
+  border-color: #5cb120;
+}
+
+header.fwm-site-header
+.navlinks .button:not(:hover):not(:focus-visible),
+header.fwm-site-header.is-dark-hero
+.navlinks .button:not(:hover):not(:focus-visible) {
+  color: #171717;
+}
