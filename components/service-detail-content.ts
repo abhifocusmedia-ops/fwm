@@ -40,8 +40,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
       },
       {
         title: "Positioning",
-        description:
-          "Define what makes your business distinct and relevant.",
+        description: "Define what makes your business distinct and relevant.",
       },
       {
         title: "Communication planning",
@@ -115,8 +114,7 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "Visual identity",
-        description:
-          "Develop a visual identity aligned with your positioning.",
+        description: "Develop a visual identity aligned with your positioning.",
       },
       {
         title: "Brand guidelines",
@@ -195,18 +193,15 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "UI/UX design",
-        description:
-          "Plan intuitive user journeys and interface designs.",
+        description: "Plan intuitive user journeys and interface designs.",
       },
       {
         title: "Responsive development",
-        description:
-          "Build layouts that adapt across screen sizes.",
+        description: "Build layouts that adapt across screen sizes.",
       },
       {
         title: "Website maintenance",
-        description:
-          "Support ongoing updates and website upkeep.",
+        description: "Support ongoing updates and website upkeep.",
       },
       {
         title: "Information architecture",
@@ -275,18 +270,15 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "Store design",
-        description:
-          "Design a storefront around the shopping journey.",
+        description: "Design a storefront around the shopping journey.",
       },
       {
         title: "Product catalogues",
-        description:
-          "Organize product information for easy browsing.",
+        description: "Organize product information for easy browsing.",
       },
       {
         title: "Conversion optimization",
-        description:
-          "Identify opportunities to reduce friction in conversion.",
+        description: "Identify opportunities to reduce friction in conversion.",
       },
       {
         title: "Mobile-first shopping UX",
@@ -355,18 +347,15 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "Web platforms",
-        description:
-          "Plan web platforms around business requirements.",
+        description: "Plan web platforms around business requirements.",
       },
       {
         title: "Integrations",
-        description:
-          "Connect relevant systems and workflows.",
+        description: "Connect relevant systems and workflows.",
       },
       {
         title: "Application design",
-        description:
-          "Design clear interfaces for everyday tasks.",
+        description: "Design clear interfaces for everyday tasks.",
       },
       {
         title: "Role-based portals",
@@ -435,18 +424,15 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "Campaign planning",
-        description:
-          "Plan campaigns around clear objectives.",
+        description: "Plan campaigns around clear objectives.",
       },
       {
         title: "Channel strategy",
-        description:
-          "Choose channels suited to your audience.",
+        description: "Choose channels suited to your audience.",
       },
       {
         title: "Reporting",
-        description:
-          "Review performance to inform the next steps.",
+        description: "Review performance to inform the next steps.",
       },
       {
         title: "Funnel messaging",
@@ -515,18 +501,15 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "Technical SEO",
-        description:
-          "Identify technical barriers to search visibility.",
+        description: "Identify technical barriers to search visibility.",
       },
       {
         title: "Content planning",
-        description:
-          "Plan useful content around relevant audience needs.",
+        description: "Plan useful content around relevant audience needs.",
       },
       {
         title: "On-page optimization",
-        description:
-          "Refine page structure, metadata and on-page content.",
+        description: "Refine page structure, metadata and on-page content.",
       },
       {
         title: "Keyword & intent mapping",
@@ -595,13 +578,11 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "Content calendars",
-        description:
-          "Organize themes and publishing schedules.",
+        description: "Organize themes and publishing schedules.",
       },
       {
         title: "Creative production",
-        description:
-          "Develop creative assets suited to each platform.",
+        description: "Develop creative assets suited to each platform.",
       },
       {
         title: "Community management",
@@ -675,18 +656,15 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "Paid search",
-        description:
-          "Structure search campaigns around relevant intent.",
+        description: "Structure search campaigns around relevant intent.",
       },
       {
         title: "Paid social",
-        description:
-          "Develop paid social campaigns for defined audiences.",
+        description: "Develop paid social campaigns for defined audiences.",
       },
       {
         title: "Campaign optimization",
-        description:
-          "Use campaign performance to guide adjustments.",
+        description: "Use campaign performance to guide adjustments.",
       },
       {
         title: "Ad creative testing",
@@ -755,13 +733,11 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "Film & video",
-        description:
-          "Develop and produce video stories around the brief.",
+        description: "Develop and produce video stories around the brief.",
       },
       {
         title: "Reels",
-        description:
-          "Create short-form content suited to digital channels.",
+        description: "Create short-form content suited to digital channels.",
       },
       {
         title: "Creator content",
@@ -835,13 +811,11 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
     deliverables: [
       {
         title: "Outdoor advertising",
-        description:
-          "Design outdoor communication for real-world viewing.",
+        description: "Design outdoor communication for real-world viewing.",
       },
       {
         title: "Brochures & flyers",
-        description:
-          "Create brochures and flyers with clear messaging.",
+        description: "Create brochures and flyers with clear messaging.",
       },
       {
         title: "Print & packaging",
@@ -907,480 +881,559 @@ export const serviceDetailContent: Record<string, ServiceDetailData> = {
   },
 };
 
-export type ServicePageExtra = { hero: string; fit: string[]; alternatives: string[]; links: string[]; impact: string[]; faq: { question: string; answer: string }[]; tools: string[]; secondaryImage?: string };
+export type ServicePageExtra = {
+  hero: string;
+  fit: string[];
+  alternatives: string[];
+  links: string[];
+  impact: string[];
+  faq: { question: string; answer: string }[];
+  tools: string[];
+  secondaryImage?: string;
+};
 export const servicePageExtra: Record<string, ServicePageExtra> = {
-  "strategy": {
-    "hero": "Clarity before creativity.",
+  strategy: {
+    hero: "Clarity before creativity.",
     fit: [
-  "You’re launching a business or repositioning an existing one.",
-  "Your message changes from one channel to the next.",
-  "Competitors look and sound just like you.",
-  "Growth has stalled and you’re unsure where to invest first.",
-],
-
-alternatives: [
-  "You only need a logo or a refreshed look.",
-  "You already have a tested positioning and need campaigns.",
-  "You need a website built today.",
-],
-
-links: [
-  "branding",
-  "digital-marketing",
-  "web-development",
-],
-    "impact": [
-      "Clear positioning",
-      "Consistent messaging",
-      "Focused priorities"
+      "You’re launching a business or repositioning an existing one.",
+      "Your message changes from one channel to the next.",
+      "Competitors look and sound just like you.",
+      "Growth has stalled and you’re unsure where to invest first.",
     ],
-    "faq": [
-      {
-        "question": "What is brand strategy?",
-        "answer": "It defines your audience, positioning and communication direction before execution."
-      },
-      {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
-      },
-      {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
-      },
-      {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
+
+    alternatives: [
+      "You only need a logo or a refreshed look.",
+      "You already have a tested positioning and need campaigns.",
+      "You need a website built today.",
     ],
-    "tools": [],
-    "secondaryImage": "/images/works/antera/Visiting card 2.jpg"
+
+    links: ["branding", "digital-marketing", "web-development"],
+    impact: ["Clear positioning", "Consistent messaging", "Focused priorities"],
+    faq: [
+      {
+        question: "What is brand strategy?",
+        answer:
+          "It defines your audience, positioning and communication direction before execution.",
+      },
+      {
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
+      },
+      {
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
+      },
+      {
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
+    ],
+    tools: ["Figma", "Miro", "Google Trends", "Google Analytics"],
+    secondaryImage: "/images/works/antera/Visiting card 2.jpg",
   },
-  "branding": {
-    "hero": "Build a brand people recognise.",
-    "fit": [
+  branding: {
+    hero: "Build a brand people recognise.",
+    fit: [
       "Launching a new identity",
       "Refreshing an outdated look",
-      "Inconsistent visual assets"
+      "Inconsistent visual assets",
     ],
-    "alternatives": [
+    alternatives: [
       "Your positioning is not yet defined",
-      "You only need campaign distribution"
+      "You only need campaign distribution",
     ],
-    "links": [
-      "strategy",
-      "digital-marketing"
-    ],
-    "impact": [
+    links: ["strategy", "digital-marketing"],
+    impact: [
       "Recognisable identity",
       "Consistent assets",
-      "Practical brand guidelines"
+      "Practical brand guidelines",
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Will we receive brand guidelines?",
-        "answer": "Guidelines and production-ready assets are part of the agreed identity scope."
+        question: "Will we receive brand guidelines?",
+        answer:
+          "Guidelines and production-ready assets are part of the agreed identity scope.",
       },
       {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
       },
       {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
       },
       {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
     ],
-    "tools": [
+    tools: [
       "Adobe Illustrator",
       "Adobe Photoshop",
-      "Figma"
+      "Adobe InDesign",
+      "Adobe After Effects",
+      "Figma",
+      "CorelDRAW",
     ],
-    "secondaryImage": "/images/works/vikaas/Vikaas Hospital_Sationery_02 Final-06.jpg"
+    secondaryImage:
+      "/images/works/vikaas/Vikaas Hospital_Sationery_02 Final-06.jpg",
   },
   "web-development": {
-    "hero": "Make your website work harder.",
-    "fit": [
+    hero: "Make your website work harder.",
+    fit: [
       "An outdated website",
       "Poor mobile experience",
-      "A need for clearer enquiries"
+      "A need for clearer enquiries",
     ],
-    "alternatives": [
+    alternatives: [
       "You need an online store",
-      "You need a custom workflow application"
+      "You need a custom workflow application",
     ],
-    "links": [
-      "ecommerce",
-      "technology"
-    ],
-    "impact": [
+    links: ["ecommerce", "technology"],
+    impact: [
       "Clearer navigation",
       "Responsive experience",
-      "Simpler enquiry journeys"
+      "Simpler enquiry journeys",
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Can you redesign an existing website?",
-        "answer": "Yes, we can review the current site and agree a redesign scope."
+        question: "Can you redesign an existing website?",
+        answer:
+          "Yes, we can review the current site and agree a redesign scope.",
       },
       {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
       },
       {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
       },
       {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
     ],
-    "tools": [
+    tools: [
       "Next.js",
       "React",
-      "WordPress"
+      "TypeScript",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "WordPress",
+      "Node.js",
+      "Figma",
+      "Wix Studio",
+      "GitHub",
     ],
-    "secondaryImage": "/images/works/luxurio/laptop.jpg"
+    secondaryImage: "/images/works/luxurio/laptop.jpg",
   },
-  "ecommerce": {
-    "hero": "Make shopping feel effortless.",
-    "fit": [
+  ecommerce: {
+    hero: "Make shopping feel effortless.",
+    fit: [
       "Launching an online store",
       "Complex product navigation",
-      "Checkout friction"
+      "Checkout friction",
     ],
-    "alternatives": [
+    alternatives: [
       "You need an informational website",
-      "You need a custom internal application"
+      "You need a custom internal application",
     ],
-    "links": [
-      "web-development",
-      "technology"
-    ],
-    "impact": [
+    links: ["web-development", "technology"],
+    impact: [
       "Clearer product discovery",
       "Simpler checkout",
-      "Better visibility into shopping behaviour"
+      "Better visibility into shopping behaviour",
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Can you integrate payments?",
-        "answer": "Payment and shipping integrations are planned around the chosen platform and scope."
+        question: "Can you integrate payments?",
+        answer:
+          "Payment and shipping integrations are planned around the chosen platform and scope.",
       },
       {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
       },
       {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
       },
       {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
-    ],
-    "tools": []
-  },
-  "technology": {
-    "hero": "Build tools around real workflows.",
-    "fit": [
-      "Manual repetitive workflows",
-      "Disconnected systems",
-      "A need for custom interfaces"
-    ],
-    "alternatives": [
-      "You only need a marketing website",
-      "You need a storefront"
-    ],
-    "links": [
-      "web-development",
-      "ecommerce"
-    ],
-    "impact": [
-      "Streamlined workflows",
-      "Connected information",
-      "More usable interfaces"
-    ],
-    "faq": [
-      {
-        "question": "Can you integrate existing systems?",
-        "answer": "We assess available APIs and integration requirements before defining scope."
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
       },
-      {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
-      },
-      {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
-      },
-      {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
     ],
-    "tools": [
+    tools: [
+      "Shopify",
+      "WooCommerce",
+      "WordPress",
       "React",
       "Next.js",
-      "Supabase"
-    ]
+      "Razorpay",
+      "Stripe",
+    ],
+  },
+  technology: {
+    hero: "Build tools around real workflows.",
+    fit: [
+      "Manual repetitive workflows",
+      "Disconnected systems",
+      "A need for custom interfaces",
+    ],
+    alternatives: [
+      "You only need a marketing website",
+      "You need a storefront",
+    ],
+    links: ["web-development", "ecommerce"],
+    impact: [
+      "Streamlined workflows",
+      "Connected information",
+      "More usable interfaces",
+    ],
+    faq: [
+      {
+        question: "Can you integrate existing systems?",
+        answer:
+          "We assess available APIs and integration requirements before defining scope.",
+      },
+      {
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
+      },
+      {
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
+      },
+      {
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
+    ],
+    tools: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "MySQL",
+      "Docker",
+      "GitHub",
+      "Coolify",
+      "Vercel",
+    ],
   },
   "digital-marketing": {
-    "hero": "Connect your message to the right audience.",
-    "fit": [
+    hero: "Connect your message to the right audience.",
+    fit: [
       "Unclear channel priorities",
       "Inconsistent campaigns",
-      "A need for coordinated marketing"
+      "A need for coordinated marketing",
     ],
-    "alternatives": [
+    alternatives: [
       "You only need a visual identity",
-      "You need organic search improvements first"
+      "You need organic search improvements first",
     ],
-    "links": [
-      "branding",
-      "seo"
-    ],
-    "impact": [
+    links: ["branding", "seo"],
+    impact: [
       "Focused campaigns",
       "Consistent communication",
-      "Clearer reporting"
+      "Clearer reporting",
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Which channels should we use?",
-        "answer": "Channel selection depends on your audience, objectives and budget."
+        question: "Which channels should we use?",
+        answer:
+          "Channel selection depends on your audience, objectives and budget.",
       },
       {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
       },
       {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
       },
       {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
     ],
-    "tools": [],
-    "secondaryImage": "/images/works/sribhramara/social media post2.jpg"
+    tools: [
+      "Google Ads",
+      "Meta Ads",
+      "Google Analytics",
+      "Google Tag Manager",
+      "Google Search Console",
+      "Google Trends",
+    ],
+    secondaryImage: "/images/works/sribhramara/social media post2.jpg",
   },
-  "seo": {
-    "hero": "Make your business easier to find.",
-    "fit": [
+  seo: {
+    hero: "Make your business easier to find.",
+    fit: [
       "Low organic visibility",
       "Unclear content structure",
-      "Technical search issues"
+      "Technical search issues",
     ],
-    "alternatives": [
+    alternatives: [
       "You need immediate paid traffic",
-      "Your website needs a full rebuild"
+      "Your website needs a full rebuild",
     ],
-    "links": [
-      "performance-marketing",
-      "web-development"
-    ],
-    "impact": [
+    links: ["performance-marketing", "web-development"],
+    impact: [
       "Improved search foundations",
       "Clearer content",
-      "Better measurement of organic visibility"
+      "Better measurement of organic visibility",
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Can you guarantee rankings?",
-        "answer": "No. Rankings depend on competition, search systems and ongoing improvements."
+        question: "Can you guarantee rankings?",
+        answer:
+          "No. Rankings depend on competition, search systems and ongoing improvements.",
       },
       {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
       },
       {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
       },
       {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
     ],
-    "tools": []
+    tools: [
+      "Google Search Console",
+      "Google Analytics",
+      "Semrush",
+      "Ahrefs",
+      "Screaming Frog",
+      "Google Trends",
+      "PageSpeed Insights",
+    ],
   },
   "social-media": {
-    "hero": "Create a presence worth following.",
-    "fit": [
+    hero: "Create a presence worth following.",
+    fit: [
       "Inconsistent posting",
       "A need for branded content",
-      "Unclear social direction"
+      "Unclear social direction",
     ],
-    "alternatives": [
+    alternatives: [
       "You primarily need paid acquisition",
-      "You need a new identity first"
+      "You need a new identity first",
     ],
-    "links": [
-      "performance-marketing",
-      "branding"
-    ],
-    "impact": [
+    links: ["performance-marketing", "branding"],
+    impact: [
       "Consistent publishing",
       "Recognisable creative",
-      "Clearer content direction"
+      "Clearer content direction",
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Can you plan content calendars?",
-        "answer": "Yes, calendars and creative production can be included in the agreed scope."
+        question: "Can you plan content calendars?",
+        answer:
+          "Yes, calendars and creative production can be included in the agreed scope.",
       },
       {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
       },
       {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
       },
       {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
     ],
-    "tools": [
+    tools: [
       "Adobe Photoshop",
-      "Adobe Premiere Pro"
+      "Adobe Illustrator",
+      "Adobe Premiere Pro",
+      "Adobe After Effects",
+      "Canva",
+      "Meta Business Suite",
+      "Adobe Express",
     ],
-    "secondaryImage": "/images/works/gosalites/Social media post.jpg"
+    secondaryImage: "/images/works/gosalites/Social media post.jpg",
   },
   "performance-marketing": {
-    "hero": "Make every campaign accountable.",
-    "fit": [
+    hero: "Make every campaign accountable.",
+    fit: [
       "Defined acquisition goals",
       "A need for paid campaigns",
-      "Unclear campaign measurement"
+      "Unclear campaign measurement",
     ],
-    "alternatives": [
+    alternatives: [
       "Your positioning is not clear",
-      "You mainly need organic content"
+      "You mainly need organic content",
     ],
-    "links": [
-      "strategy",
-      "social-media"
-    ],
-    "impact": [
+    links: ["strategy", "social-media"],
+    impact: [
       "Clearer campaign objectives",
       "Measurable actions",
-      "Better-informed optimisation"
+      "Better-informed optimisation",
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Do you guarantee leads?",
-        "answer": "No. Results depend on budget, offer, audience and campaign conditions."
+        question: "Do you guarantee leads?",
+        answer:
+          "No. Results depend on budget, offer, audience and campaign conditions.",
       },
       {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
       },
       {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
       },
       {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
     ],
-    "tools": []
+    tools: [
+      "Google Ads",
+      "Meta Ads",
+      "LinkedIn Ads",
+      "Google Analytics",
+      "Google Tag Manager",
+      "Looker Studio",
+    ],
   },
   "media-production": {
-    "hero": "Tell stories people stop for.",
-    "fit": [
+    hero: "Tell stories people stop for.",
+    fit: [
       "A need for brand films",
       "Reels or campaign videos",
-      "A clearer visual story"
+      "A clearer visual story",
     ],
-    "alternatives": [
+    alternatives: [
       "You only need static print assets",
-      "You need a brand strategy first"
+      "You need a brand strategy first",
     ],
-    "links": [
-      "offline-media",
-      "strategy"
-    ],
-    "impact": [
+    links: ["offline-media", "strategy"],
+    impact: [
       "Purposeful storytelling",
       "Consistent visual quality",
-      "Channel-ready content"
+      "Channel-ready content",
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Can you produce short-form videos?",
-        "answer": "Yes, formats and production requirements are agreed during planning."
+        question: "Can you produce short-form videos?",
+        answer:
+          "Yes, formats and production requirements are agreed during planning.",
       },
       {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
       },
       {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
       },
       {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
     ],
-    "tools": [
+    tools: [
       "Adobe Premiere Pro",
-      "Adobe After Effects"
-    ]
+      "Adobe After Effects",
+      "Adobe Audition",
+      "Adobe Photoshop",
+      "Adobe Lightroom",
+      "DaVinci Resolve",
+      "Blender",
+    ],
   },
   "offline-media": {
-    "hero": "Take your brand beyond the screen.",
-    "fit": [
+    hero: "Take your brand beyond the screen.",
+    fit: [
       "Outdoor campaigns",
       "Print collateral",
-      "Event or physical branding"
+      "Event or physical branding",
     ],
-    "alternatives": [
+    alternatives: [
       "You need a digital-only campaign",
-      "You need a new brand identity first"
+      "You need a new brand identity first",
     ],
-    "links": [
-      "digital-marketing",
-      "branding"
-    ],
-    "impact": [
+    links: ["digital-marketing", "branding"],
+    impact: [
       "Consistent physical branding",
       "Clearer printed communication",
-      "Production-ready artwork"
+      "Production-ready artwork",
     ],
-    "faq": [
+    faq: [
       {
-        "question": "Can you prepare print-ready files?",
-        "answer": "Yes, artwork can be prepared to agreed production specifications."
+        question: "Can you prepare print-ready files?",
+        answer:
+          "Yes, artwork can be prepared to agreed production specifications.",
       },
       {
-        "question": "How do we get started?",
-        "answer": "Share your business goals, current requirements and relevant existing materials so we can define the scope."
+        question: "How do we get started?",
+        answer:
+          "Share your business goals, current requirements and relevant existing materials so we can define the scope.",
       },
       {
-        "question": "How long will the project take?",
-        "answer": "The timeline is agreed after reviewing the scope, dependencies and feedback requirements."
+        question: "How long will the project take?",
+        answer:
+          "The timeline is agreed after reviewing the scope, dependencies and feedback requirements.",
       },
       {
-        "question": "How is pricing decided?",
-        "answer": "Pricing depends on the agreed deliverables and project requirements."
-      }
+        question: "How is pricing decided?",
+        answer:
+          "Pricing depends on the agreed deliverables and project requirements.",
+      },
     ],
-    "tools": [
+    tools: [
       "Adobe Illustrator",
-      "Adobe Photoshop"
+      "Adobe Photoshop",
+      "Adobe InDesign",
+      "CorelDRAW",
+      "Adobe Acrobat",
     ],
-    "secondaryImage": "/images/works/kits/KITS 2019_Campaign_Hoarding_01.jpg"
-  }
+    secondaryImage: "/images/works/kits/KITS 2019_Campaign_Hoarding_01.jpg",
+  },
 };
 
 export const serviceImpactMetrics: Record<
