@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Icon } from "@iconify/react";
 import { useRef, useEffect, useState } from "react";
 import {
   motion,
@@ -58,12 +59,70 @@ function reveal(reduced: boolean | null, delay = 0, y = 28, x = 0) {
     whileInView: { opacity: 1, y: 0, x: 0 },
     viewport: { once: true, amount: 0.1 },
     transition: {
-      duration: reduced ? 0 : 0.85,
+      duration: reduced ? 0 : 1.4,
       delay: reduced ? 0 : delay,
       ease,
     },
   };
 }
+const technologyIcons: Record<string, string> = {
+  "Adobe Illustrator": "logos:adobe-illustrator",
+  "Adobe Photoshop": "logos:adobe-photoshop",
+  "Adobe InDesign": "logos:adobe-indesign",
+  "Adobe After Effects": "logos:adobe-after-effects",
+  "Adobe Premiere Pro": "logos:adobe-premiere",
+  "Adobe Audition": "simple-icons:adobeaudition",
+  "Adobe Lightroom": "logos:adobe-lightroom",
+  "Adobe Acrobat": "simple-icons:adobeacrobatreader",
+  "Adobe Express": "simple-icons:adobeexpress",
+
+  Figma: "logos:figma",
+  Miro: "logos:miro-icon",
+  CorelDRAW: "simple-icons:coreldraw",
+  Canva: "simple-icons:canva",
+
+  "Next.js": "logos:nextjs-icon",
+  React: "logos:react",
+  TypeScript: "logos:typescript-icon",
+  JavaScript: "logos:javascript",
+  HTML5: "logos:html-5",
+  CSS3: "logos:css-3",
+  "Tailwind CSS": "logos:tailwindcss-icon",
+  WordPress: "logos:wordpress-icon",
+  "Node.js": "logos:nodejs-icon",
+  "Wix Studio": "simple-icons:wix",
+  GitHub: "logos:github-icon",
+
+  Shopify: "logos:shopify",
+  WooCommerce: "logos:woocommerce-icon",
+  Razorpay: "simple-icons:razorpay",
+  Stripe: "logos:stripe",
+
+  Supabase: "logos:supabase-icon",
+  PostgreSQL: "logos:postgresql",
+  MySQL: "logos:mysql-icon",
+  Docker: "logos:docker-icon",
+  Coolify: "simple-icons:coolify",
+  Vercel: "logos:vercel-icon",
+
+  "Google Ads": "logos:google-ads",
+  "Meta Ads": "logos:meta-icon",
+  "Google Analytics": "logos:google-analytics",
+  "Google Tag Manager": "logos:google-tag-manager",
+  "Google Search Console": "simple-icons:googlesearchconsole",
+  "Google Trends": "simple-icons:google",
+  "Meta Business Suite": "logos:meta-icon",
+  "LinkedIn Ads": "logos:linkedin-icon",
+  "Looker Studio": "simple-icons:looker",
+
+  Semrush: "simple-icons:semrush",
+  Ahrefs: "simple-icons:ahrefs",
+  "Screaming Frog": "simple-icons:screamingfrog",
+  "PageSpeed Insights": "simple-icons:pagespeedinsights",
+
+  "DaVinci Resolve": "simple-icons:davinciresolve",
+  Blender: "logos:blender",
+};
 
 function StatementWord({
   word,
@@ -450,6 +509,8 @@ export function ServiceDetail({
         </div>
       </div>
 
+      {/* Technology Section */}
+
       {extra.tools.length > 0 && (
         <section
           className="fwm-detail-section is-paper fwm-inner-new"
@@ -458,23 +519,31 @@ export function ServiceDetail({
           <div className="wrap fwm-detail-stack">
             <motion.div {...reveal(reduced)}>
               <span className="fwm-detail-kicker">Technology</span>
+
               <h2 id="tools-title">Technology we use.</h2>
             </motion.div>
-            <div className="fwm-inner-tools">
-              {extra.tools.map((tool, i) => (
-                <motion.div
-                  className="fwm-inner-card"
-                  key={tool}
-                  {...reveal(reduced, i * 0.12)}
-                  whileHover={
-                    reduced
-                      ? undefined
-                      : { y: -4, transition: { duration: 0.25 } }
-                  }
-                >
-                  {tool}
-                </motion.div>
-              ))}
+
+            <div className="fwm-technology-grid">
+              {extra.tools.map((tool, i) => {
+                return (
+                  <motion.div
+                    className="fwm-technology-item"
+                    key={tool}
+                 {...reveal(reduced, (i % 6) * 0.15)}
+                  >
+                    <div className="fwm-technology-icon">
+                      <Icon
+                        icon={technologyIcons[tool] || "lucide:layers"}
+                        width="100%"
+                        height="100%"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <span>{tool}</span>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>

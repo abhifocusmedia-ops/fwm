@@ -1259,3 +1259,128 @@
     font-size: 1.1rem;
   }
 }
+/* ========================================
+   TECHNOLOGY — LOGO SHOWCASE
+======================================== */
+
+.fwm-detail .fwm-technology-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 48px 24px;
+  align-items: start;
+  padding: 24px 0;
+}
+
+.fwm-detail .fwm-technology-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  min-width: 0;
+}
+
+.fwm-detail .fwm-technology-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fwm-detail .fwm-technology-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  transition: transform 0.45s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fwm-detail .fwm-technology-item span {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sd-ink);
+
+  transition: color 0.3s ease;
+}
+
+/* Hover animation */
+
+.fwm-detail .fwm-technology-item:hover img {
+  transform: translateY(-6px) scale(1.1);
+}
+
+.fwm-detail .fwm-technology-item:hover span {
+  color: var(--sd-green);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .fwm-detail .fwm-technology-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 20px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .fwm-detail .fwm-technology-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 12px;
+  }
+
+  .fwm-detail .fwm-technology-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .fwm-detail .fwm-technology-item {
+    gap: 12px;
+  }
+
+  .fwm-detail .fwm-technology-item span {
+    font-size: 12px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .fwm-detail .fwm-technology-icon img {
+    transition: none;
+  }
+
+  .fwm-detail .fwm-technology-item:hover img {
+    transform: none;
+  }
+}
+.fwm-detail .fwm-technology-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+ transition: transform 0.65s
+  cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fwm-detail .fwm-technology-item:hover svg {
+  transform: translateY(-6px) scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fwm-detail .fwm-technology-icon svg {
+    transition: none;
+  }
+
+  .fwm-detail .fwm-technology-item:hover svg {
+    transform: none;
+  }
+}
