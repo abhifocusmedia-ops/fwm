@@ -1934,8 +1934,7 @@ export function StrategyBrandMotion() {
             <div className="ttl hd">
               <h2>Strategy &amp; Brand</h2>
               <p>
-                Build a clear direction and a distinctive identity before
-                bringing your brand to market.
+                Build a strong foundation for your brand through clear strategy, purposeful positioning and a distinctive identity.
               </p>
             </div>
             <ul className="chips">
@@ -1944,6 +1943,9 @@ export function StrategyBrandMotion() {
               </li>
               <li>
                 <Link href="/services/branding">Branding &amp; Identity</Link>
+              </li>
+              <li>
+                <Link href="/services/Logodesign">Logo &amp; Design</Link>
               </li>
             </ul>
           </div>
