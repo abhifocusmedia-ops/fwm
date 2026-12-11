@@ -4,25 +4,25 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 
 const capabilities = [
-  ["Strategy & Brand", "/services/strategy"],
-  ["Web & Technology", "/services/web-development"],
-  ["Digital Marketing", "/services/digital-marketing"],
-  ["Media & Production", "/services/media-production"],
-  ["Offline Media", "/services/offline-media"],
+  ["STRATEGY & BRAND", "/services/strategy"],
+  ["WEB & TECHNOLOGY", "/services/web-development"],
+  ["DIGITAL MARKETING", "/services/digital-marketing"],
+  ["MEDIA & PRODUCTION", "/services/media-production"],
+  ["OFFLINE MEDIA", "/services/offline-media"],
 ];
 
 const philosophy = [
   [
-    "Direction before execution.",
-    "We agree on the goal and the strategy before anything is designed, built or printed.",
+    "Clarity Before Creativity.",
+    "We begin by understanding your business, defining its priorities and establishing a clear direction for everything that follows.",
   ],
   [
-    "One brief, one voice.",
-    "Every discipline works from the same brief, so your brand speaks as one.",
+    "One Vision Across Every Discipline.",
+    "We bring different areas of expertise under one creative direction, ensuring every brand interaction feels connected and consistent.",
   ],
   [
-    "Craft at every touchpoint.",
-    "A hoarding, a reel and a checkout page deserve the same care.",
+    " Consistency in Every Detail.",
+    "Every brand interaction contributes to its perception. We maintain the same level of quality and attention across every medium and experience.",
   ],
 ];
 
@@ -65,7 +65,7 @@ function Enter({
   );
 }
 // Keep the complete paragraph in the layout so typing never shifts the page.
-const statementLead = "Great brands need more than disconnected services.";
+const statementLead = "Great brands need more than disconnected services. ";
 const statement =
   statementLead +
   " We bring strategy, design, technology, marketing and media together, with every decision tied to a clear goal.";
@@ -156,7 +156,7 @@ export function AboutCreative() {
                   ease,
                 }}
               >
-                The whole <em>picture.</em>
+                A Wider <em> Perspective.</em>
               </motion.span>
             </h1>
 
@@ -169,8 +169,8 @@ export function AboutCreative() {
                 ease,
               }}
             >
-              A creative, digital and advertising agency in Hyderabad, and a
-              unit of Green FMC Advertising Firm.
+              A creative, digital and advertising agency in Hyderabad,
+              and a unit of Green FMC Advertising Firm.
             </motion.p>
           </div>
           <Enter className="fwm-about-studio" delay={0.12}>
@@ -254,18 +254,16 @@ export function AboutCreative() {
           <div className="fwm-about-values-grid">
             <Enter className="fwm-about-value" delay={0.12}>
               <span className="fwm-about-kicker">OUR VISION</span>
-              <h3>Creativity with direction.</h3>
+              <h3>Creativity with Direction.</h3>
               <p>
-                To bring strategy, design and technology together so brands can
-                communicate with clarity and purpose.
+                To bring strategy, design and technology together to shape distinctive brands that communicate with clarity and purpose.
               </p>
             </Enter>
             <Enter className="fwm-about-value" delay={0.24}>
               <span className="fwm-about-kicker">OUR MISSION</span>
-              <h3>Connected thinking. Purposeful execution.</h3>
+              <h3>Connected thinking. Purposeful Execution.</h3>
               <p>
-                To understand each business, define the right direction and
-                deliver coordinated creative and digital work.
+                To understand each business, identify its potential and deliver integrated creative, digital and advertising solutions that build stronger brands.
               </p>
             </Enter>
           </div>

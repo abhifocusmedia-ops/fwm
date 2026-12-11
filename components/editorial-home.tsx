@@ -23,42 +23,42 @@ declare global {
 
 const capabilities = [
   {
-    title: "Strategy & Brand",
-    headline: "Be recognised at a glance.",
+    title: "STRATEGY & BRAND",
+    headline: "Give Your Brand Its Identity.",
     description:
-      "Positioning, identity and guidelines that make your brand unmistakable.",
+      "From positioning and naming to visual identity, we build the foundations that define how a brand is seen and remembered.",
     slug: "strategy",
     project: "vikaas",
   },
   {
-    title: "Web & Technology",
-    headline: "Turn visitors into enquiries.",
+    title: "WEB & TECHNOLOGY",
+    headline: "Build Beyond the Ordinary.",
     description:
-      "Websites and platforms that are fast, clear and built to convert.",
+      "We create digital platforms that bring together design, usability and technology to give brands a stronger online presence.",
     slug: "web-development",
     project: "gosalites",
   },
   {
-    title: "Digital Marketing",
-    headline: "Reach the right people.",
+    title: "DIGITAL MARKETING",
+    headline: "Turn Attention Into Action.",
     description:
-      "Strategy, creativity and performance across search, social and paid.",
+      "We connect strategy, search, content and advertising to put brands in front of the right people and move audiences to act.",
     slug: "digital-marketing",
     project: "sri-bhramara",
   },
   {
-    title: "Media & Production",
-    headline: "Stories people stop for.",
+    title: "MEDIA & PRODUCTION",
+    headline: "Make Your Brand Seen and Heard.",
     description:
-      "Photography and film planned around the strategy, so every frame works where it will be seen.",
+      "From photography and films to video production, we create visual communication that captures attention and carries meaning.",
     slug: "media-production",
     project: "antera",
   },
   {
-    title: "Offline Media",
-    headline: "Own the street.",
+    title: "OFFLINE MEDIA",
+    headline: "Take Your Message Into the World.",
     description:
-      "Outdoor, print and event branding that carries your brand into the physical world.",
+      "We bring brand communication to life through print, outdoor advertising, event branding and physical media.",
     slug: "offline-media",
     project: "kits",
   },
@@ -98,43 +98,43 @@ const workInfo: Record<string, [string, string, string]> = {
 
 const heroSlides = [
   {
-    label: "Brand",
-    prompt: "I need a stronger",
+    label: "BRAND",
+    prompt: "We shape powerful",
     emphasis: "BRAND",
-    chips: ["Identity", "Logo", "Design"],
+    chips: ["Identity", "Logo Design", "Brand Kit"],
     image: "hero-branding.webp",
   },
   {
-    label: "Web",
-    prompt: "I need a better",
+    label: "WEBSITES",
+    prompt: "We craft digital",
     emphasis: "WEBSITE",
-    chips: ["UI / UX", "Web", "Landing pages"],
+    chips: ["UI / UX", "Web Development", "Landing Pages"],
     image: "hero-web.webp",
   },
   {
-    label: "Digital",
-    prompt: "I need measurable",
+    label: "GROWTH",
+    prompt: "We accelerate",
     emphasis: "GROWTH",
-    chips: ["SEO", "Ads", "Strategy"],
+    chips: ["SEO", "Advertising", "Strategy"],
     image: "hero-digital.webp",
   },
   {
-    label: "Social",
-    prompt: "I need engaging",
+    label: "SOCIAL MEDIA",
+    prompt: "We influence through",
     emphasis: "SOCIAL MEDIA",
-    chips: ["Content", "Reels", "Social"],
+    chips: ["Content", "Reels", "Social Strategy"],
     image: "hero-social.webp",
   },
   {
-    label: "Film",
-    prompt: "I need compelling",
+    label: "FILMS",
+    prompt: "We bring ideas to life through",
     emphasis: "FILMS",
     chips: ["Photography", "Video", "Production"],
     image: "hero-film.webp",
   },
   {
-    label: "Print",
-    prompt: "I need striking",
+    label: "PRINT",
+    prompt: "We make brands tangible through",
     emphasis: "PRINT",
     chips: ["Brochures", "Flyers", "Packaging"],
     image: "hero-print.webp",
@@ -270,11 +270,11 @@ function ProjectCard({ slug, index }: { slug: string; index: number }) {
   );
 }
 const process = [
-  ["Discover", "Understand the business, the audience and the goal."],
-  ["Define", "Set the strategy, the direction and the creative idea."],
-  ["Create", "Design, build and produce every asset and experience."],
-  ["Execute", "Launch the platforms, campaigns and media."],
-  ["Optimise", "Measure what works, refine it and keep improving."],
+  ["DISCOVER", "Get to the heart of the business, its audience and its needs."],
+  ["STRATEGISE", "Find the right direction, define the approach and establish the creative vision."],
+  ["CREATE", "Translate the vision into design, technology, content and communication."],
+  ["DELIVER", "Bring every element together through coordinated execution and launch."],
+  ["EVOLVE", "Review the results, identify opportunities and make every next step count."],
 ];
 function ProcessStep({
   title,
@@ -427,7 +427,7 @@ export function EditorialHome() {
           <div className="eh-hero-intro">
             <div className="eh-hero-copyblock">
               <h1 id="eh-title">
-                {["Brands that look,", "sound and work", "as one."].map(
+                {["We Don't Just Build Businesses.", "We Build Brands."].map(
                   (line, i) => (
                     <span className="eh-mask" key={line}>
                       <span
@@ -443,16 +443,15 @@ export function EditorialHome() {
               </h1>
               <div className="eh-hero-copy eh-hero-reveal">
                 <p>
-                  Focus Web Media brings strategy, branding, technology, digital
-                  marketing and media together under one roof — giving your
-                  brand one connected team instead of a collection of
-                  disconnected specialists.
+                  Focus Web Media brings strategy, branding, technology, digital 
+                  marketing and media together to create distinctive brands through
+                   integrated thinking, creative direction and purposeful execution.
                 </p>
                 <div className="eh-actions">
                   <Action primary href="/contact">
                     Start a project
                   </Action>
-                  <Action href="/work">See our work</Action>
+                  <Action href="/work">See Our Work</Action>
                 </div>
               </div>
             </div>
@@ -534,14 +533,14 @@ export function EditorialHome() {
           </div>
           <div>
             <Heading id="eh-why">
-              Five specialists.
+             A Brand Needs More Than
               <br />
-              One team.
+              One Discipline.
             </Heading>
             <p className="eh-lead">
-              Most businesses hire a designer, a developer, an ad agency, a
-              production house and a printer — then spend their time keeping
-              them aligned. We are all five, in one team.
+              A brand is shaped by everything people 
+              see, experience and remember. We bring the essential disciplines together 
+              to create a consistent brand presence across every touchpoint.
             </p>
 
             <motion.div
@@ -565,24 +564,24 @@ export function EditorialHome() {
             >
               {[
                 [
-                  "We build brands.",
-                  "Clear strategy and identities people recognise at a glance.",
+                  "Strategy That Sets Direction.",
+                  "We uncover what makes a business matter and turn it into a clear brand direction.",
                 ],
                 [
-                  "We create digital experiences.",
-                  "Websites, platforms and content that work as hard as they look.",
+                  "Branding That Builds Recognition.",
+                  "We create distinctive identities and visual systems that give brands a consistent presence.",
                 ],
                 [
-                  "We drive growth.",
-                  "Campaigns online and offline, aimed at enquiries, not applause.",
+                  "Marketing That Drives Growth.",
+                  "We connect brands with the right audiences through strategic campaigns, digital marketing and advertising.",
                 ],
                 [
-                  "We bring stories to life.",
-                  "Photography, film and creative content produced with purpose.",
+                  "Media That Tells Your Story.",
+                  "We produce photography, films and creative content that communicate your brand with impact.",
                 ],
                 [
-                  "We extend brands beyond the screen.",
-                  "Print, outdoor advertising and physical brand experiences.",
+                  "Advertising That Extends Your Reach.",
+                  "We bring brands into the physical world through print, outdoor and on-ground advertising.",
                 ],
               ].map(([t, d], i) => (
                 <motion.div
@@ -624,9 +623,9 @@ export function EditorialHome() {
             <div className="eh-services-heading">
               <p className="eh-kicker">What we do</p>
               <Heading id="eh-services">
-                Five capabilities.
+               Every Medium.
                 <br />
-                Every outcome connected.
+                One Brand Vision.
               </Heading>
             </div>
           </div>
@@ -712,15 +711,15 @@ export function HomeApproachSection() {
             <p className="eh-kicker">Our Approach</p>
 
             <Heading id="eh-process">
-              From first thought
+              Good Work Begins
               <br />
-              to final impact.
+             With Good Thinking.
             </Heading>
           </div>
 
           <p>
-            A clear five-stage process, so you always know what is happening and
-            what comes next.
+            We follow a considered process that takes 
+            every project from understanding the challenge to delivering the right solution.
           </p>
         </div>
 
@@ -741,10 +740,11 @@ export function HomeWorkSection({
           <div>
             <p className="eh-kicker">Selected work</p>
 
-            <Heading id="eh-work">Ideas made visible.</Heading>
+            <Heading id="eh-work">Different Industries. Distinctive Expressions.</Heading>
 
             <p className="eh-work-intro">
-              A selection of work across brand, digital, technology and media.
+              Every business has a different story to tell. Explore how we translate ideas, 
+              ambitions and identities into creative brand experiences.
             </p>
           </div>
 
