@@ -13,7 +13,7 @@
   --fwm-section-space: clamp(64px, 8vw, 128px);
   --fwm-display: clamp(2.75rem, 6.2vw, 6rem);
   --fwm-section-title: clamp(2rem, 4.2vw, 4rem);
-  --fwm-font: Arial, Helvetica, sans-serif;
+--fwm-font: var(--font-body);
   --ink: var(--fwm-charcoal);
   --muted: var(--fwm-muted);
   --paper: var(--fwm-warm);
