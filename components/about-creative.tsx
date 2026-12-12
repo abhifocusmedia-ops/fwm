@@ -198,7 +198,8 @@ function AboutPentagon() {
 
   const [opened, setOpened] = useState(false);
   const [active, setActive] = useState(0);
-  const [hovered, setHovered] = useState<number | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   const SelectedIcon = pentagonIcons[active];
 
@@ -209,6 +210,17 @@ function AboutPentagon() {
     return () => window.clearTimeout(timer);
   }, [inView, reduced]);
 
+  // Automatically rotate through the five capabilities.
+  useEffect(() => {
+    if (!opened || hovered || focused || reduced) return;
+
+    const timer = window.setTimeout(() => {
+      setActive((current) => (current + 1) % capabilities.length);
+    }, 3000);
+
+    return () => window.clearTimeout(timer);
+  }, [opened, active, hovered, focused, reduced]);
+
   const select = (index: number) => {
     setActive(index);
   };
@@ -217,8 +229,22 @@ function AboutPentagon() {
     <div
       ref={stageRef}
       className={`about-pentagon-stage ${opened || reduced ? "is-open" : ""}`}
+      onFocusCapture={(event) => {
+        if (event.target.matches(":focus-visible")) {
+          setFocused(true);
+        }
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+        }
+      }}
     >
-      <div className="about-pentagon-visual">
+      <div
+        className="about-pentagon-visual"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
         <motion.svg
           className="about-pentagon-svg"
           viewBox="0 0 520 520"
@@ -272,20 +298,11 @@ function AboutPentagon() {
                 aria-pressed={active === i}
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") {
-                    setHovered(i);
                     select(i);
                   }
                 }}
-                onPointerLeave={() => setHovered(null)}
-                onFocus={() => {
-                  setHovered(i);
-                  select(i);
-                }}
-                onBlur={() => setHovered(null)}
-                onClick={() => {
-                  select(i);
-                  setHovered(i);
-                }}
+                onFocus={() => select(i)}
+                onClick={() => select(i)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
@@ -327,9 +344,9 @@ function AboutPentagon() {
                     height="520"
                     fill="#dcefd5"
                     initial={false}
-                    animate={{
-                      y: hovered === i ? 0 : 520,
-                    }}
+                   animate={{
+  y: active === i ? 0 : 520,
+}}
                     transition={{
                       duration: reduced ? 0 : 0.5,
                       ease,
@@ -341,7 +358,7 @@ function AboutPentagon() {
                 <polygon
                   points={points}
                   fill="none"
-                  stroke={hovered === i ? "#50b032" : "#bdbdb9"}
+                  stroke={active === i ? "#50b032" : "#bdbdb9"}
                   strokeWidth="1.4"
                   strokeLinejoin="round"
                   pointerEvents="none"

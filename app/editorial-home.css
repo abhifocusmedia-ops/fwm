@@ -10,7 +10,7 @@
   --eh-accent: var(--brand-green);
   background: white;
   color: var(--eh-ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
   overflow: clip;
 }
 .fwm-editorial-home * {
@@ -1659,7 +1659,7 @@
   aspect-ratio: 2.35 / 1;
   min-height: 440px;
   max-height: none;
-  padding: 30px 0;
+  padding: 10px 0;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -1713,13 +1713,16 @@
    SELECTED WORK — CLEAN MINIMAL CONTROLS
 ========================================= */
 
-.eh-work-slider-section {
-  padding-top: clamp(80px, 7vw, 120px);
-  padding-bottom: clamp(80px, 7vw, 120px);
+.fwm-editorial-home .eh-section.eh-work-slider-section {
+  padding-block: clamp(40px, 4vw, 65px);
 }
 
 .eh-work-slider-section .eh-work-carousel {
-  margin-top: clamp(35px, 4vw, 65px);
+  margin-top: 0;
+}
+
+.fwm-editorial-home .eh-work-slider-section .eh-section-head {
+  margin-bottom: 20px;
 }
 
 .eh-work-slider-section .eh-work-controls {
@@ -1766,7 +1769,7 @@
   }
 
   .eh-work-slider-section .eh-work-controls {
-    margin-top: 15px;
+    margin-top: 10px;
   }
 
   .eh-work-slider-section .eh-work-navigation button {
@@ -1774,3 +1777,5 @@
     height: 44px;
   }
 }
+
+ 

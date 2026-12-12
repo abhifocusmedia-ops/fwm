@@ -1,4 +1,7 @@
 :root {
+  --font-heading: var(--font-manrope), Arial, sans-serif;
+  --font-body: var(--font-dm-sans), Arial, sans-serif;
+
   --brand-green: #50b032;
   --black-ash: #21211e;
   --header-footer-black: #111111;
@@ -22,7 +25,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: white;
-  font-family: Arial, Helvetica, sans-serif;
+font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 a {
@@ -51,6 +54,14 @@ h2,
 h3,
 p {
   margin: 0;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
 }
 h1,
 h2 {
@@ -763,7 +774,7 @@ footer {
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 body {
-  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
 }
 ::selection {
   background: var(--lime);

@@ -599,7 +599,7 @@ export function EditorialHome() {
                   "Advertising That Extends Your Reach.",
                   "We bring brands into the physical world through print, outdoor and on-ground advertising.",
                 ],
-              ].map(([t, d], i) => (
+              ].map(([t, d]) => (
                 <motion.div
                   key={t}
                   className="eh-why-roll"
@@ -620,7 +620,7 @@ export function EditorialHome() {
                     },
                   }}
                 >
-                  <small>0{i + 1}</small>
+                  {/* <small>0{i + 1}</small> */}
                   <h3>{t}</h3>
                   <p>{d}</p>
                 </motion.div>
@@ -765,7 +765,7 @@ function HomeWorkCarousel({
   const total = workItems.length;
 
   const [active, setActive] = useState(0);
-  const [hovered, setHovered] = useState(false);
+  // const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -783,14 +783,14 @@ function HomeWorkCarousel({
   };
 
   useEffect(() => {
-    if (hovered || focused || reduce || !inView) return;
+  if (focused || reduce || !inView) return;
 
-    const timer = window.setTimeout(() => {
-      setActive((current) => (current + 1) % total);
-    }, 3000);
+  const timer = window.setTimeout(() => {
+    setActive((current) => (current + 1) % total);
+  }, 3000);
 
-    return () => window.clearTimeout(timer);
-  }, [active, hovered, focused, reduce, inView, total]);
+  return () => window.clearTimeout(timer);
+}, [active, focused, reduce, inView, total]);
   return (
     <section
       ref={sectionRef}
@@ -820,8 +820,8 @@ function HomeWorkCarousel({
           className="eh-work-carousel"
           role="region"
           aria-label="Selected projects carousel"
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
+          // onMouseEnter={() => setHovered(true)}
+          // onMouseLeave={() => setHovered(false)}
           onFocusCapture={() => setFocused(true)}
           onBlurCapture={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -875,8 +875,8 @@ function HomeWorkCarousel({
                     zIndex: isActive ? 5 : 4 - distance,
                     pointerEvents: isVisible ? "auto" : "none",
                   }}
-                  aria-hidden={!isActive}
-                  inert={!isActive}
+                  aria-hidden={!isVisible}
+                  inert={!isVisible}
                 >
                   <ProjectCard slug={slug} index={index} />
                 </motion.div>
@@ -905,17 +905,13 @@ function HomeWorkCarousel({
   );
 }
 
-
 export function HomeWorkSection({
   showExploreLink = true,
 }: {
   showExploreLink?: boolean;
 }) {
   return (
-    <section
-      className="eh-section eh-work-v2"
-      aria-labelledby="eh-work"
-    >
+    <section className="eh-section eh-work-v2" aria-labelledby="eh-work">
       <div className="wrap">
         <div className="eh-section-head">
           <div>
@@ -926,15 +922,13 @@ export function HomeWorkSection({
             </Heading>
 
             <p className="eh-work-intro">
-              Every business has a different story to tell.
-              Explore how we translate ideas, ambitions and
-              identities into creative brand experiences.
+              Every business has a different story to tell. Explore how we
+              translate ideas, ambitions and identities into creative brand
+              experiences.
             </p>
           </div>
 
-          {showExploreLink && (
-            <Action href="/work">Explore all work</Action>
-          )}
+          {showExploreLink && <Action href="/work">Explore all work</Action>}
         </div>
 
         <div className="eh-work-grid">
@@ -950,11 +944,7 @@ export function HomeWorkSection({
             "kits",
             "sujana",
           ].map((s, i) => (
-            <Reveal
-              key={s}
-              className="eh-work-reveal"
-              delay={(i % 3) * 0.09}
-            >
+            <Reveal key={s} className="eh-work-reveal" delay={(i % 3) * 0.09}>
               <ProjectCard slug={s} index={i} />
             </Reveal>
           ))}

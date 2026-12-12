@@ -1,21 +1,27 @@
-/* Shared header — light navbar, original logo colours */
+/* Shared header — black initially, white on scroll */
+
 header.fwm-site-header:not(.is-solid) {
-  background: #f2f2f0;
-  color: #21211e;
+  color: #ffffff;
 }
 
 header.fwm-site-header.is-solid {
-  background: #ffffff;
   color: #21211e;
 }
 
-header.fwm-site-header:not(.is-solid) .navlinks > a:not(.button),
+header.fwm-site-header:not(.is-solid) .navlinks > a:not(.button) {
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
 header.fwm-site-header.is-solid .navlinks > a:not(.button) {
   color: #21211e;
   transition: color 0.3s ease;
 }
 
-header.fwm-site-header .navlinks > a:not(.button):is(:hover, :focus-visible, .active) {
+header.fwm-site-header:not(.is-solid)
+  .navlinks > a:not(.button):is(:hover, :focus-visible, .active),
+header.fwm-site-header.is-solid
+  .navlinks > a:not(.button):is(:hover, :focus-visible, .active) {
   color: var(--brand-green);
 }
 
@@ -23,12 +29,14 @@ header.fwm-site-header.is-dark-hero .navlinks > a:not(.button)::after {
   background: var(--brand-green);
 }
 
-header.fwm-site-header:not(.is-solid) .menu,
+header.fwm-site-header:not(.is-solid) .menu {
+  color: #ffffff;
+}
+
 header.fwm-site-header.is-solid .menu {
   color: #21211e;
 }
 
-/* Remove the former dark-header logo filter, including on its wrapper. */
 header.fwm-site-header .brand,
 header.fwm-site-header .brand img,
 header.fwm-site-header .brand svg,
@@ -60,20 +68,6 @@ header.fwm-site-header.is-dark-hero
   .button:is(:hover, :focus-visible),
 .fwm-premium-footer .button:is(:hover, :focus-visible) {
   color: white;
-}
-header.fwm-site-header
-.navlinks .button,
-header.fwm-site-header.is-dark-hero
-.navlinks .button {
-  background: var(--brand-green);
-  border-color: var(--brand-green);
-}
-
-header.fwm-site-header
-.navlinks .button:not(:hover):not(:focus-visible),
-header.fwm-site-header.is-dark-hero
-.navlinks .button:not(:hover):not(:focus-visible) {
-  color: #171717;
 }
 
 /* Mobile navigation */
@@ -308,7 +302,6 @@ footer.fwm-premium-footer {
   gap: clamp(30px, 5vw, 70px);
   padding: clamp(30px, 5vw, 70px);
   background: #171717;
-  color: #ffffff;
   border-radius: 32px;
   overflow: hidden;
 }
@@ -344,8 +337,6 @@ footer.fwm-premium-footer {
 }
 .fwm-cta-contact {
   padding: clamp(20px, 3vw, 32px);
-  background: #222222;
-  border: 1px solid #444444;
   border-radius: 22px;
 }
 .fwm-cta-contact-head {
@@ -480,19 +471,6 @@ footer.fwm-premium-footer {
   background: currentColor;
 }
 
-/* Existing homepage approach overrides — retained */
-.fwm-editorial-home .refined-approach {
-  background: #ffffff;
-}
-
-.fwm-editorial-home .refined-approach-head {
-  text-align: center;
-}
-
-.fwm-editorial-home .refined-approach-head .eyebrow {
-  color: var(--brand-green);
-}
-
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   header.fwm-site-header .navlinks.opened {
@@ -529,16 +507,12 @@ footer.fwm-premium-footer {
   }
 }
 
-/* =========================================
-   Final navbar refinements
-========================================= */
-
-/* Translucent grey — initial state */
+/* Black — initial state */
 
 header.fwm-site-header:not(.is-solid) {
-  background: rgba(242, 242, 240, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--black-ash);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Solid white — on scroll */
@@ -567,13 +541,17 @@ header.fwm-site-header.is-solid {
 
 header.fwm-site-header .navlinks .button,
 header.fwm-site-header.is-dark-hero .navlinks .button {
-  background: #111111;
+  background: var(--black-ash);
   border-color: #111111;
   color: #ffffff;
   border-radius: 8px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+}
+header.fwm-site-header:not(.is-solid)
+  .navlinks .button:not(:hover):not(:focus-visible) {
+  border: 1px solid #ffffff;
 }
 
 /* Bottom-to-top logo green animation */
@@ -611,10 +589,14 @@ header.fwm-site-header .navlinks .button:is(:hover, :focus-visible)::before {
    Shared CTA — consistent across all pages
 ========================================= */
 
-.fwm-footer-lead-new,
-.fwm-footer-lead-new::before {
-  background: var(--black-ash);
+.fwm-footer-lead-new {
+  background: transparent;
 }
+
+.fwm-footer-lead-new::before {
+  background: #f5f4f0;
+}
+
 
 /* Main CTA panel */
 
