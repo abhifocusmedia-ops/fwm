@@ -14,7 +14,7 @@
   margin: 20px 0;
 }
 .fwm-services-intro em {
-  color: var(--green, #329b20);
+  color: var(--green, var(--brand-green));
   font-style: normal;
 }
 .fwm-services-intro p {
@@ -167,14 +167,14 @@
 }
 .fwm-service-links svg {
   flex: none;
-  color: #329b20;
+  color: var(--brand-green);
   transition:
     color 0.35s,
     transform 0.35s;
 }
 .fwm-service-links a:hover svg,
 .fwm-service-links a:focus-visible svg {
-  color: #a3e635;
+  color: var(--brand-green);
   transform: translate(3px, -3px);
 }
 @media (max-width: 800px) {
@@ -286,13 +286,13 @@
 
 .fwm-services-page {
   background: #ffffff;
-  color: #171717;
+  color: var(--black-ash);
 }
 
 /* Hero section */
 
 .fwm-services-page .home-art-services {
-  background: #171717;
+  background: var(--black-ash);
 }
 
 .fwm-services-page .home-vector {
@@ -310,7 +310,7 @@
 }
 
 .fwm-services-intro h1 em {
-  color: #91d477;
+  color: var(--brand-green);
 }
 
 .fwm-services-intro p {
@@ -320,12 +320,12 @@
 /* Eyebrows */
 
 .fwm-services-page .eyebrow {
-  color: #26751a;
+  color: var(--brand-green);
   font-weight: 700;
 }
 
 .fwm-services-intro .eyebrow {
-  color: #91d477;
+  color: var(--brand-green);
 }
 
 .fwm-services-page .eyebrow i {
@@ -340,19 +340,19 @@
 
 .fwm-services-hero-copy .button {
   background: #ffffff;
-  color: #171717;
+  color: var(--black-ash);
   border: 1px solid #ffffff;
   border-radius: 8px;
 }
 
 .fwm-services-hero-copy .button::before {
-  background: #26751a;
+  background: var(--brand-green);
 }
 
 .fwm-services-hero-copy .button:hover,
 .fwm-services-hero-copy .button:focus-visible {
-  background: #26751a;
-  border-color: #26751a;
+  background: var(--brand-green);
+  border-color: var(--brand-green);
   color: #ffffff;
 }
 
@@ -367,7 +367,7 @@
 }
 
 .fwm-services-hero-caption span {
-  color: #91d477;
+  color: var(--brand-green);
   font-weight: 700;
 }
 
@@ -380,19 +380,19 @@
 }
 
 .fwm-service-jumps a svg {
-  color: #91d477;
+  color: var(--brand-green);
 }
 
 .fwm-service-jumps a:hover,
 .fwm-service-jumps a:focus-visible {
   background: #ffffff;
-  color: #171717;
+  color: var(--black-ash);
   border-color: #ffffff;
 }
 
 .fwm-service-jumps a:hover svg,
 .fwm-service-jumps a:focus-visible svg {
-  color: #26751a;
+  color: var(--brand-green);
 }
 
 /* Alternating service sections */
@@ -406,7 +406,7 @@
 }
 
 .fwm-service-feature-copy h2 {
-  color: #171717;
+  color: var(--black-ash);
 }
 
 .fwm-service-feature-copy > p {
@@ -420,7 +420,7 @@
 }
 
 .fwm-service-photo-index {
-  background: #171717;
+  background: var(--black-ash);
   color: #ffffff;
 }
 
@@ -435,26 +435,26 @@
 .fwm-service-links a {
   background: #ffffff;
   border-color: #dedede;
-  color: #171717;
+  color: var(--black-ash);
 }
 
 .fwm-service-links a::before {
-  background: #171717;
+  background: var(--black-ash);
 }
 
 .fwm-service-links a:hover,
 .fwm-service-links a:focus-visible {
   color: #ffffff;
-  border-color: #171717;
+  border-color: var(--black-ash);
 }
 
 .fwm-service-links svg {
-  color: #26751a;
+  color: var(--brand-green);
 }
 
 .fwm-service-links a:hover svg,
 .fwm-service-links a:focus-visible svg {
-  color: #91d477;
+  color: var(--brand-green);
 }
 /* Remove Services decorative background artwork */
 .fwm-services-page .home-art-services .home-vector {

@@ -1,7 +1,12 @@
 :root {
-  --green: #329b20;
-  --lime: #a3e635;
-  --dark: #0a110d;
+  --brand-green: #50b032;
+  --black-ash: #21211e;
+  --header-footer-black: #111111;
+  --light-grey: #f2f2f0;
+
+  --green: var(--brand-green);
+  --lime: var(--brand-green);
+  --dark: var(--black-ash);
   --paper: #f5f7f2;
   --ink: #142019;
   --muted: #59655b;
@@ -38,7 +43,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid #329b20;
+  outline: 3px solid var(--brand-green);
   outline-offset: 4px;
 }
 h1,
@@ -160,7 +165,7 @@ header {
 }
 .button:hover {
   transform: translateY(-3px);
-  background: #c7f66f;
+  background: var(--brand-green);
 }
 .button svg {
   transition: transform 0.25s;
@@ -247,7 +252,7 @@ header {
 .orb span {
   position: absolute;
   inset: 0;
-  border: 1px solid #a3e635b0;
+  border: 1px solid var(--brand-green)b0;
   border-radius: 50%;
   box-shadow:
     0 0 18px #a3e63322,
@@ -264,7 +269,7 @@ header {
   background: radial-gradient(
     circle at 30% 20%,
     #caed91,
-    #329b20 45%,
+    var(--brand-green) 45%,
     #102814 80%
   );
   display: grid;
@@ -272,7 +277,7 @@ header {
   font-weight: 900;
   font-size: clamp(3rem, 9vw, 9rem);
   letter-spacing: -0.12em;
-  box-shadow: 0 0 80px #329b2077;
+  box-shadow: 0 0 80px var(--brand-green)77;
   color: #e9ffd6;
   transform: translateZ(35px);
 }
@@ -749,11 +754,11 @@ footer {
 
 /* V2: editorial creative studio design system */
 :root {
-  --dark: #101810;
+  --dark: var(--black-ash);
   --ink: #142019;
   --paper: #f2f5ef;
-  --lime: #b5ed65;
-  --green: #329b20;
+  --lime: var(--brand-green);
+  --green: var(--brand-green);
   --radius: 24px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -883,7 +888,7 @@ p {
   position: absolute;
   width: 96%;
   aspect-ratio: 1;
-  border: 1px solid #b5ed6520;
+  border: 1px solid var(--brand-green)20;
   border-radius: 50%;
   pointer-events: none;
 }
@@ -1084,11 +1089,11 @@ p {
   line-height: 1;
   letter-spacing: -0.12em;
   color: transparent;
-  -webkit-text-stroke: 1px #b5ed6533;
+  -webkit-text-stroke: 1px var(--brand-green)33;
   pointer-events: none;
 }
 .intro-index span {
-  -webkit-text-stroke: 1px #b5ed6560;
+  -webkit-text-stroke: 1px var(--brand-green)60;
 }
 .values-grid {
   display: grid;
@@ -1661,7 +1666,7 @@ a.home-logo {
 }
 
 a.home-logo:focus-visible {
-  outline: 2px solid #329b20;
+  outline: 2px solid var(--brand-green);
   outline-offset: 4px;
 }
 /* Homepage — Larger client carousel logos */
@@ -1752,4 +1757,17 @@ a.home-logo:focus-visible {
     height: 55px;
     max-height: 55px;
   }
+}
+
+/* Global button design consistency */
+
+:root {
+  --button-radius: 8px;
+}
+
+.button,
+button[type="submit"],
+.fwm-cta-primary,
+.fwm-cta-phone {
+  border-radius: var(--button-radius);
 }

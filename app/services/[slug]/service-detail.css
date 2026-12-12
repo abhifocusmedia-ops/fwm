@@ -14,8 +14,8 @@
   --sd-muted: #606060;
   --sd-muted-dark: #b8b8bc;
   --sd-border: #e0dfd9;
-  --sd-green: #26751a;
-  --sd-green-light: #91d477;
+  --sd-green: var(--brand-green);
+  --sd-green-light: var(--brand-green);
   background: var(--sd-white);
   color: var(--sd-ink);
   font-family: inherit;
@@ -323,13 +323,13 @@
 }
 
 .fwm-detail .fwm-detail-approach-dark .eh-scroll-node {
-  background: #329b20;
+  background: var(--brand-green);
   color: #ffffff;
 }
 
 .fwm-detail .fwm-detail-approach-dark .eh-scroll-line,
 .fwm-detail .fwm-detail-approach-dark .eh-scroll-line::after {
-  background: #329b20;
+  background: var(--brand-green);
 }
 
 .fwm-detail .fwm-detail-approach-dark .eh-scroll-copy h3 {
@@ -1175,7 +1175,7 @@
 
   width: 76%;
   box-sizing: border-box;
-  background: #26751a;
+  background: var(--brand-green);
   color: #ffffff;
 
   padding: clamp(24px, 3vw, 36px);
@@ -1197,7 +1197,7 @@
   left: 0;
   width: 56px;
   height: 4px;
-  background: #91d477;
+  background: var(--brand-green);
 }
 
 /* Decorative corner arrow */

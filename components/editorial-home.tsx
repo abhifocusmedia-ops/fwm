@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import {
   motion,
   animate,
@@ -70,10 +70,10 @@ const workInfo: Record<string, [string, string, string]> = {
     "Branding & identity · Website",
   ],
   kanaka: [
-  "Kanaka Mahalakshmi Silks",
-  "Retail & Fashion",
-  "Logo design · Brand identity · Print collateral",
-],
+    "Kanaka Mahalakshmi Silks",
+    "Retail & Fashion",
+    "Logo design · Brand identity · Print collateral",
+  ],
   vikaas: [
     "Vikaas Hospitals",
     "Healthcare",
@@ -271,10 +271,22 @@ function ProjectCard({ slug, index }: { slug: string; index: number }) {
 }
 const process = [
   ["DISCOVER", "Get to the heart of the business, its audience and its needs."],
-  ["STRATEGISE", "Find the right direction, define the approach and establish the creative vision."],
-  ["CREATE", "Translate the vision into design, technology, content and communication."],
-  ["DELIVER", "Bring every element together through coordinated execution and launch."],
-  ["EVOLVE", "Review the results, identify opportunities and make every next step count."],
+  [
+    "STRATEGISE",
+    "Find the right direction, define the approach and establish the creative vision.",
+  ],
+  [
+    "CREATE",
+    "Translate the vision into design, technology, content and communication.",
+  ],
+  [
+    "DELIVER",
+    "Bring every element together through coordinated execution and launch.",
+  ],
+  [
+    "EVOLVE",
+    "Review the results, identify opportunities and make every next step count.",
+  ],
 ];
 function ProcessStep({
   title,
@@ -403,13 +415,16 @@ export function EditorialHome() {
   }, []);
   const [heroSlide, setHeroSlide] = useState(0);
   const [paused, setPaused] = useState(false);
+
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
+
     const id = window.setTimeout(
       () => setHeroSlide((n) => (n + 1) % heroSlides.length),
       3000,
     );
+
     return () => window.clearTimeout(id);
   }, [heroSlide, paused]);
   return (
@@ -443,9 +458,10 @@ export function EditorialHome() {
               </h1>
               <div className="eh-hero-copy eh-hero-reveal">
                 <p>
-                  Focus Web Media brings strategy, branding, technology, digital 
-                  marketing and media together to create distinctive brands through
-                   integrated thinking, creative direction and purposeful execution.
+                  Focus Web Media brings strategy, branding, technology, digital
+                  marketing and media together to create distinctive brands
+                  through integrated thinking, creative direction and purposeful
+                  execution.
                 </p>
                 <div className="eh-actions">
                   <Action primary href="/contact">
@@ -533,14 +549,14 @@ export function EditorialHome() {
           </div>
           <div>
             <Heading id="eh-why">
-             A Brand Needs More Than
+              A Brand Needs More Than
               <br />
               One Discipline.
             </Heading>
             <p className="eh-lead">
-              A brand is shaped by everything people 
-              see, experience and remember. We bring the essential disciplines together 
-              to create a consistent brand presence across every touchpoint.
+              A brand is shaped by everything people see, experience and
+              remember. We bring the essential disciplines together to create a
+              consistent brand presence across every touchpoint.
             </p>
 
             <motion.div
@@ -623,7 +639,7 @@ export function EditorialHome() {
             <div className="eh-services-heading">
               <p className="eh-kicker">What we do</p>
               <Heading id="eh-services">
-               Every Medium.
+                Every Medium.
                 <br />
                 One Brand Vision.
               </Heading>
@@ -696,7 +712,7 @@ export function EditorialHome() {
         </div>
       </section> */}
 
-      <HomeWorkSection />
+      <HomeWorkCarousel />
 
       <HomeApproachSection />
     </div>
@@ -713,13 +729,13 @@ export function HomeApproachSection() {
             <Heading id="eh-process">
               Good Work Begins
               <br />
-             With Good Thinking.
+              With Good Thinking.
             </Heading>
           </div>
 
           <p>
-            We follow a considered process that takes 
-            every project from understanding the challenge to delivering the right solution.
+            We follow a considered process that takes every project from
+            understanding the challenge to delivering the right solution.
           </p>
         </div>
 
@@ -728,33 +744,203 @@ export function HomeApproachSection() {
     </section>
   );
 }
-export function HomeWorkSection({
+function HomeWorkCarousel({
   showExploreLink = true,
 }: {
   showExploreLink?: boolean;
 }) {
+  const workItems = [
+    "gosalites",
+    "kanaka",
+    "vikaas",
+    "luxurio",
+    "antera",
+    "naredco",
+    "sri-bhramara",
+    "khit",
+    "kits",
+    "sujana",
+  ];
+
+  const total = workItems.length;
+
+  const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const reduce = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const inView = useInView(sectionRef, {
+    amount: 0.2,
+  });
+
+  const next = () => {
+    setActive((current) => (current + 1) % total);
+  };
+
+  const previous = () => {
+    setActive((current) => (current - 1 + total) % total);
+  };
+
+  useEffect(() => {
+    if (hovered || focused || reduce || !inView) return;
+
+    const timer = window.setTimeout(() => {
+      setActive((current) => (current + 1) % total);
+    }, 3000);
+
+    return () => window.clearTimeout(timer);
+  }, [active, hovered, focused, reduce, inView, total]);
   return (
-    <section className="eh-section eh-work-v2" aria-labelledby="eh-work">
+    <section
+      ref={sectionRef}
+      className="eh-section eh-work-v2 eh-work-slider-section"
+      aria-labelledby="eh-work"
+    >
       <div className="wrap">
         <div className="eh-section-head">
           <div>
             <p className="eh-kicker">Selected work</p>
 
-            <Heading id="eh-work">Different Industries. Distinctive Expressions.</Heading>
+            <Heading id="eh-work">
+              Different Industries. Distinctive Expressions.
+            </Heading>
 
             <p className="eh-work-intro">
-              Every business has a different story to tell. Explore how we translate ideas, 
-              ambitions and identities into creative brand experiences.
+              Every business has a different story to tell. Explore how we
+              translate ideas, ambitions and identities into creative brand
+              experiences.
             </p>
           </div>
 
           {showExploreLink && <Action href="/work">Explore all work</Action>}
         </div>
 
+        <div
+          className="eh-work-carousel"
+          role="region"
+          aria-label="Selected projects carousel"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocusCapture={() => setFocused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setFocused(false);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              previous();
+            }
+
+            if (event.key === "ArrowRight") {
+              event.preventDefault();
+              next();
+            }
+          }}
+        >
+          <motion.div
+            className="eh-work-stage"
+            onPanEnd={(_, info) => {
+              if (info.offset.x < -60) next();
+              if (info.offset.x > 60) previous();
+            }}
+          >
+            {workItems.map((slug, index) => {
+              let offset = index - active;
+
+              if (offset > total / 2) offset -= total;
+              if (offset < -total / 2) offset += total;
+
+              const distance = Math.abs(offset);
+              const isActive = offset === 0;
+              const isVisible = distance <= 1;
+
+              return (
+                <motion.div
+                  key={slug}
+                  className={`eh-work-slide ${isActive ? "is-active" : ""}`}
+                  initial={false}
+                  animate={{
+                    x: `${offset * 96}%`,
+                    scale: isActive ? 1 : 0.8,
+                    opacity: isVisible ? 1 : 0,
+                  }}
+                  transition={{
+                    duration: reduce || distance > 2 ? 0 : 0.85,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{
+                    zIndex: isActive ? 5 : 4 - distance,
+                    pointerEvents: isVisible ? "auto" : "none",
+                  }}
+                  aria-hidden={!isActive}
+                  inert={!isActive}
+                >
+                  <ProjectCard slug={slug} index={index} />
+                </motion.div>
+              );
+            })}
+          </motion.div>
+
+          <div className="eh-work-controls">
+            <div className="eh-work-navigation">
+              <button
+                type="button"
+                aria-label="Previous project"
+                onClick={previous}
+              >
+                <ArrowLeft size={23} />
+              </button>
+
+              <button type="button" aria-label="Next project" onClick={next}>
+                <ArrowRight size={23} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+export function HomeWorkSection({
+  showExploreLink = true,
+}: {
+  showExploreLink?: boolean;
+}) {
+  return (
+    <section
+      className="eh-section eh-work-v2"
+      aria-labelledby="eh-work"
+    >
+      <div className="wrap">
+        <div className="eh-section-head">
+          <div>
+            <p className="eh-kicker">Selected work</p>
+
+            <Heading id="eh-work">
+              Different Industries. Distinctive Expressions.
+            </Heading>
+
+            <p className="eh-work-intro">
+              Every business has a different story to tell.
+              Explore how we translate ideas, ambitions and
+              identities into creative brand experiences.
+            </p>
+          </div>
+
+          {showExploreLink && (
+            <Action href="/work">Explore all work</Action>
+          )}
+        </div>
+
         <div className="eh-work-grid">
           {[
             "gosalites",
-             "kanaka",
+            "kanaka",
             "vikaas",
             "luxurio",
             "antera",
@@ -764,7 +950,11 @@ export function HomeWorkSection({
             "kits",
             "sujana",
           ].map((s, i) => (
-            <Reveal key={s} className="eh-work-reveal" delay={(i % 3) * 0.09}>
+            <Reveal
+              key={s}
+              className="eh-work-reveal"
+              delay={(i % 3) * 0.09}
+            >
               <ProjectCard slug={s} index={i} />
             </Reveal>
           ))}

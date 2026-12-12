@@ -139,7 +139,7 @@
   align-items: center;
   gap: 10px;
   font-weight: 700;
-  color: #287d1d;
+  color: var(--brand-green);
   border-bottom: 1px solid currentColor;
   padding-bottom: 6px;
 }
@@ -336,7 +336,7 @@
 .fwm-about-cap:hover,
 .fwm-about-cap:focus-visible {
   color: #fff;
-  border-color: #329b20;
+  border-color: var(--brand-green);
   box-shadow: 0 12px 28px #00000018;
   background: #fff;
 }
@@ -366,7 +366,7 @@
   height: 64px;
   border-radius: 16px;
   background: #eeeeee;
-  color: #287d1d;
+  color: var(--brand-green);
   perspective: 600px;
   margin-bottom: 20px;
 }
@@ -409,7 +409,7 @@
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.06em;
-  color: #329b20;
+  color: var(--brand-green);
   opacity: 0.7;
 }
 .fwm-about-cap-wrap:nth-child(4) .fwm-about-cap,
@@ -542,12 +542,12 @@
 }
 .fwm-about .fwm-about-kicker,
 .fwm-about-approach .eyebrow {
-  color: #26751a;
+  color: var(--brand-green);
 }
 .fwm-about .fwm-about-intro .fwm-about-kicker,
 .fwm-about .fwm-about-capabilities .fwm-about-kicker,
 .fwm-about-closing .fwm-about-kicker {
-  color: #91d477;
+  color: var(--brand-green);
 }
 .fwm-about-kicker::before {
   width: 32px;
@@ -557,7 +557,7 @@
 }
 .fwm-about .fwm-about-value {
   border-color: #dedede;
-  border-top: 3px solid #26751a;
+  border-top: 3px solid var(--brand-green);
 }
 .fwm-about .fwm-about-cap {
   background: #242424;
@@ -569,7 +569,7 @@
 }
 .fwm-about .fwm-about-cap:is(:hover, :focus-visible) {
   background: #242424;
-  border-color: #329b20;
+  border-color: var(--brand-green);
   color: white;
 }
 .fwm-about .fwm-about-cap p {
@@ -581,7 +581,7 @@
 }
 .fwm-about .fwm-about-cap-index,
 .fwm-about .fwm-about-cap > svg {
-  color: #91d477;
+  color: var(--brand-green);
   opacity: 1;
 }
 .fwm-about .fwm-about-value:hover .fwm-about-kicker {
@@ -612,14 +612,14 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #26751a;
+  background: var(--brand-green);
   transform: translateY(105%);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .fwm-about .button:is(:hover, :focus-visible),
 .fwm-about-closing .button:is(:hover, :focus-visible) {
   color: #fff;
-  border-color: #26751a;
+  border-color: var(--brand-green);
 }
 .fwm-about .button:is(:hover, :focus-visible)::before,
 .fwm-about-closing .button:is(:hover, :focus-visible)::before {
@@ -651,7 +651,7 @@
 
 /* Reference PDF: About sections 1–5 only. Existing shared styles untouched. */
 .fwm-about-reference {
-  --ref-accent: #329b20;
+  --ref-accent: var(--brand-green);
 }
 .fwm-about-reference .fwm-about-reference-label {
   display: block;
@@ -903,15 +903,15 @@
   object-fit: cover;
 }
 .fwm-about-reference .fwm-about-statement {
-  color: #26751a;
+  color: var(--brand-green);
   max-width: 860px;
   font-size: clamp(25px, 3vw, 40px);
 }
 .fwm-about-reference .fwm-about-reference-label {
-  color: #26751a;
+  color: var(--brand-green);
 }
 .fwm-about-reference .fwm-about-philosophy .fwm-about-reference-label {
-  color: #91d477;
+  color: var(--brand-green);
 }
 .fwm-about-reference .fwm-about-connected-pill {
   display: block;
@@ -920,7 +920,7 @@
   width: 2px;
   transform-origin: top center;
   margin: 0;
-  background: #329b20;
+  background: var(--brand-green);
 }
 @media (min-width: 1000px) {
   .fwm-about-connected-drop:last-child {
@@ -971,7 +971,7 @@
 }
 
 .fwm-about-reference .fwm-about-typing-letter.is-highlight {
-  color: #26751a;
+  color: var(--brand-green);
 }
 /* About eyebrow typography */
 .fwm-about-reference .fwm-about-reference-label,
@@ -981,7 +981,7 @@
 
 .fwm-about-reference .fwm-about-intro .fwm-about-reference-label,
 .fwm-about-reference .fwm-about-philosophy .fwm-about-reference-label {
-  color: #91d477;
+  color: var(--brand-green);
 }
 .fwm-about-reference .fwm-about-typing-letter {
   white-space: pre;
@@ -1005,4 +1005,419 @@
 
 .fwm-about-reference .fwm-about-typing-word:last-child {
   margin-right: 0;
+}
+
+/* =========================================
+   ABOUT PAGE - FINAL REFINEMENTS
+========================================= */
+
+/* Standard black ash backgrounds */
+.fwm-about-reference .fwm-about-intro,
+.fwm-about-reference .fwm-about-philosophy,
+.fwm-about .fwm-about-capabilities,
+.fwm-about-closing {
+  background: var(--black-ash);
+}
+
+/* Philosophy cards */
+.fwm-about-reference .fwm-about-philosophy-card {
+  background: #30302d;
+  border: 1px solid #41413d;
+}
+
+/* Consistent brand green */
+.fwm-about-reference .fwm-about-intro .fwm-about-reference-label,
+.fwm-about-reference .fwm-about-philosophy .fwm-about-reference-label,
+.fwm-about-philosophy-card small,
+.fwm-about-reference .fwm-about-value:hover .fwm-about-kicker {
+  color: var(--brand-green);
+}
+
+/* Reduce hero image size */
+.fwm-about-reference .fwm-about-studio {
+  width: 82%;
+  max-width: 1000px;
+  margin: clamp(30px, 4vw, 50px) auto 0;
+}
+
+/* Retain existing image proportions */
+.fwm-about-reference .fwm-about-studio-placeholder {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  min-height: 0;
+}
+
+/* Match the hero transition with Vision & Mission */
+.fwm-about-reference .fwm-about-studio::before {
+  background: #f5f4f0;
+}
+
+/* Vision and Mission section */
+.fwm-about-reference .fwm-about-values {
+  background: #f5f4f0;
+}
+
+/* Vision and Mission card hover */
+.fwm-about-reference .fwm-about-value::before {
+  background: var(--black-ash);
+}
+
+/* Tablet responsiveness */
+@media (max-width: 850px) {
+  .fwm-about-reference .fwm-about-studio {
+    width: 92%;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 540px) {
+  .fwm-about-reference .fwm-about-studio {
+    width: 100%;
+    margin-top: 28px;
+  }
+
+  .fwm-about-reference .fwm-about-studio-placeholder {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+
+
+/* =========================================
+   ABOUT PAGE — CONNECTED PENTAGON
+   ========================================= */
+
+.fwm-about-reference .fwm-about-connected {
+  background: #f2f2f0;
+  color: var(--black-ash, #21211e);
+}
+
+.fwm-about-connected .fwm-about-reference-heading {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.fwm-about-connected .about-pentagon-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: clamp(35px, 5vw, 65px) auto 0;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0fr);
+  align-items: center;
+
+  transition:
+    grid-template-columns 1s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fwm-about-connected .about-pentagon-stage.is-open {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+}
+
+/* Pentagon visual */
+
+.fwm-about-connected .about-pentagon-visual {
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.fwm-about-connected .about-pentagon-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fwm-about-connected .about-pentagon-segment {
+  cursor: pointer;
+  outline: none;
+}
+
+.fwm-about-connected
+.about-pentagon-segment:focus-visible > polygon:last-of-type {
+  stroke: var(--brand-green, #50b032);
+  stroke-width: 3;
+}
+
+/* Right-side content */
+
+.fwm-about-connected .about-pentagon-detail-slot {
+  min-width: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.fwm-about-connected
+.about-pentagon-stage.is-open
+.about-pentagon-detail-slot {
+  visibility: visible;
+}
+
+.fwm-about-connected .about-pentagon-detail {
+  padding: 25px clamp(25px, 4vw, 65px);
+  border-left: 1px solid #cececa;
+  min-height: 340px;
+  color: var(--black-ash, #21211e);
+}
+
+.fwm-about-connected .about-pentagon-detail-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.fwm-about-connected .about-pentagon-index {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--brand-green, #50b032);
+}
+
+.fwm-about-connected .about-pentagon-detail-icon {
+  color: var(--brand-green, #50b032);
+  margin-top: 8px;
+}
+
+.fwm-about-connected .about-pentagon-detail h3 {
+  font-size: clamp(32px, 4vw, 58px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: var(--black-ash, #21211e);
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.fwm-about-connected .about-pentagon-detail h3 em {
+  color: var(--brand-green, #50b032);
+  font-style: normal;
+}
+
+.fwm-about-connected .about-pentagon-detail h4 {
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  color: #595956;
+}
+
+.fwm-about-connected .about-pentagon-detail p {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 420px;
+  margin: 0;
+  color: #666663;
+}
+
+/* Capability link */
+
+.fwm-about-connected .about-pentagon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black-ash, #21211e);
+  padding-bottom: 5px;
+  border-bottom: 1px solid #bdbdb9;
+  margin-top: 5px;
+  transition: color 0.3s ease;
+}
+
+.fwm-about-connected .about-pentagon-link:hover {
+  color: var(--brand-green, #50b032);
+}
+
+.fwm-about-connected .about-pentagon-link svg {
+  transition: transform 0.3s ease;
+}
+
+.fwm-about-connected .about-pentagon-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Progress indicators */
+
+.fwm-about-connected .about-pentagon-progress {
+  display: flex;
+  gap: 7px;
+  max-width: 180px;
+  margin-top: 25px;
+}
+
+.fwm-about-connected .about-pentagon-progress span {
+  height: 3px;
+  flex: 1;
+  border-radius: 3px;
+  background: #cececa;
+  transition: background 0.35s ease;
+}
+
+.fwm-about-connected
+.about-pentagon-progress span.is-current {
+  background: var(--brand-green, #50b032);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .fwm-about-connected .about-pentagon-visual {
+    max-width: 440px;
+  }
+
+  .fwm-about-connected .about-pentagon-detail {
+    padding: 20px 30px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .fwm-about-connected .about-pentagon-stage,
+  .fwm-about-connected .about-pentagon-stage.is-open {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+  }
+
+  .fwm-about-connected .about-pentagon-visual {
+    max-width: 460px;
+  }
+
+  .fwm-about-connected .about-pentagon-detail-slot {
+    display: none;
+  }
+
+  .fwm-about-connected
+  .about-pentagon-stage.is-open
+  .about-pentagon-detail-slot {
+    display: block;
+  }
+
+  .fwm-about-connected .about-pentagon-detail {
+    border-left: none;
+    border-top: 1px solid #cececa;
+    padding: 30px 10px 10px;
+    min-height: 300px;
+  }
+
+  .fwm-about-connected .about-pentagon-detail h3 {
+    font-size: clamp(30px, 7vw, 42px);
+  }
+
+  .fwm-about-connected .about-pentagon-detail p {
+    font-size: 15px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .fwm-about-connected .about-pentagon-stage,
+  .fwm-about-connected .about-pentagon-stage * {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   PENTAGON — SMOOTH MOTION REFINEMENT
+   ========================================= */
+
+/* White logo on green centre */
+.fwm-about-connected .about-pentagon-brand-logo {
+  filter: brightness(0) invert(1);
+}
+
+/* Fixed two-column layout */
+.fwm-about-connected .about-pentagon-stage,
+.fwm-about-connected .about-pentagon-stage.is-open {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  transition: none;
+}
+
+/* Move the formation without resizing */
+.fwm-about-connected .about-pentagon-visual {
+  position: relative;
+  z-index: 2;
+
+  transform: translate3d(
+    calc((min(1200px, 100vw - 64px)) / 4),
+    0,
+    0
+  );
+
+  transition:
+    transform 0.95s
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: transform;
+}
+
+.fwm-about-connected
+.about-pentagon-stage.is-open
+.about-pentagon-visual {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Reserve content space to prevent layout jumps */
+.fwm-about-connected .about-pentagon-detail-slot {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+}
+
+.fwm-about-connected .about-pentagon-detail {
+  width: 100%;
+}
+
+/* Mobile — no horizontal movement */
+@media (max-width: 767px) {
+  .fwm-about-connected .about-pentagon-stage,
+  .fwm-about-connected .about-pentagon-stage.is-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fwm-about-connected .about-pentagon-visual {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .fwm-about-connected .about-pentagon-detail-slot {
+    min-height: 0;
+    display: none;
+  }
+
+  .fwm-about-connected
+  .about-pentagon-stage.is-open
+  .about-pentagon-detail-slot {
+    display: block;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .fwm-about-connected .about-pentagon-visual {
+    transform: none;
+    transition: none;
+  }
+}
+.fwm-about-connected .about-pentagon-label {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  fill: #21211e;
 }
