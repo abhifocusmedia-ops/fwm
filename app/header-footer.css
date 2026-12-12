@@ -1,18 +1,43 @@
-/* Shared header and active footer. */
-header.fwm-site-header .navlinks > a:not(.button) {
+/* Shared header — light navbar, original logo colours */
+header.fwm-site-header:not(.is-solid) {
+  background: #f2f2f0;
+  color: #21211e;
+}
+
+header.fwm-site-header.is-solid {
+  background: #ffffff;
+  color: #21211e;
+}
+
+header.fwm-site-header:not(.is-solid) .navlinks > a:not(.button),
+header.fwm-site-header.is-solid .navlinks > a:not(.button) {
+  color: #21211e;
   transition: color 0.3s ease;
 }
-header.fwm-site-header .navlinks > a:not(.button):is(:hover, :focus-visible) {
-  color: #287d1d;
+
+header.fwm-site-header .navlinks > a:not(.button):is(:hover, :focus-visible, .active) {
+  color: var(--brand-green);
 }
-header.fwm-site-header.is-dark-hero
-  .navlinks
-  > a:not(.button):is(:hover, :focus-visible) {
-  color: var(--lime);
-}
+
 header.fwm-site-header.is-dark-hero .navlinks > a:not(.button)::after {
-  background: var(--lime);
+  background: var(--brand-green);
 }
+
+header.fwm-site-header:not(.is-solid) .menu,
+header.fwm-site-header.is-solid .menu {
+  color: #21211e;
+}
+
+/* Remove the former dark-header logo filter, including on its wrapper. */
+header.fwm-site-header .brand,
+header.fwm-site-header .brand img,
+header.fwm-site-header .brand svg,
+header.fwm-site-header img[src*="logo"] {
+  filter: none !important;
+  opacity: 1;
+}
+
+/* Shared CTA buttons */
 header.fwm-site-header .navlinks .button,
 .fwm-premium-footer .button {
   padding: 14px 22px;
@@ -20,14 +45,14 @@ header.fwm-site-header .navlinks .button,
 }
 header.fwm-site-header .navlinks .button::before,
 .fwm-premium-footer .button::before {
-  transform: scaleX(0);
+  background: var(--brand-green);
+  transform: translateY(102%);
   transform-origin: left;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  background: #245c2a;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 header.fwm-site-header .navlinks .button:is(:hover, :focus-visible)::before,
 .fwm-premium-footer .button:is(:hover, :focus-visible)::before {
-  transform: scaleX(1);
+  transform: translateY(0);
 }
 header.fwm-site-header .navlinks .button:is(:hover, :focus-visible),
 header.fwm-site-header.is-dark-hero
@@ -36,6 +61,22 @@ header.fwm-site-header.is-dark-hero
 .fwm-premium-footer .button:is(:hover, :focus-visible) {
   color: white;
 }
+header.fwm-site-header
+.navlinks .button,
+header.fwm-site-header.is-dark-hero
+.navlinks .button {
+  background: var(--brand-green);
+  border-color: var(--brand-green);
+}
+
+header.fwm-site-header
+.navlinks .button:not(:hover):not(:focus-visible),
+header.fwm-site-header.is-dark-hero
+.navlinks .button:not(:hover):not(:focus-visible) {
+  color: #171717;
+}
+
+/* Mobile navigation */
 @media (max-width: 900px) {
   header.fwm-site-header .menu {
     display: grid;
@@ -85,10 +126,13 @@ header.fwm-site-header.is-dark-hero
     transform: none;
   }
 }
+
+/* Footer */
 footer.fwm-premium-footer {
-  background: #102518;
-  color: #fff;
-  padding: 0 0 26px;
+  background: #111111;
+  color: #ffffff;
+  padding: 0;
+  overflow: hidden;
 }
 .fwm-footer-links {
   display: flex;
@@ -116,7 +160,7 @@ footer.fwm-premium-footer {
   transition: transform 0.3s;
 }
 .fwm-footer-links a:is(:hover, :focus-visible) {
-  color: #a3e635;
+  color: var(--brand-green);
 }
 .fwm-footer-links a:is(:hover, :focus-visible) svg {
   transform: translate(3px, -3px);
@@ -126,44 +170,28 @@ footer.fwm-premium-footer {
     font-size: 13px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  header.fwm-site-header .navlinks.opened {
-    animation: none;
-  }
-  header.fwm-site-header .navlinks a,
-  header.fwm-site-header .navlinks a::before,
-  .fwm-premium-footer .button,
-  .fwm-premium-footer .button::before,
-  .fwm-footer-links a,
-  .fwm-footer-links a svg {
-    transition: none;
-  }
-}
-footer.fwm-premium-footer {
-  padding-bottom: 0;
-}
 .fwm-footer-minimal {
   position: relative;
   isolation: isolate;
-  background: #f5f5f5;
-  color: #171717;
+  background: #111111;
+  color: #ffffff;
   padding: 48px 0 32px;
 }
 .fwm-footer-minimal::before {
   content: "";
   position: absolute;
   inset: 0 -100vmax;
-  background: #f5f5f5;
+  background: #111111;
   z-index: -1;
   pointer-events: none;
 }
 .fwm-footer-minimal .fwm-footer-company {
   font-size: 14px;
   line-height: 1.7;
-  color: #666666;
+  color: #bcbcbc;
   margin: 0;
   padding-bottom: 22px;
-  border-bottom: 1px solid #d1d1d1;
+  border-bottom: 1px solid #383838;
 }
 .fwm-footer-grid {
   display: grid;
@@ -183,7 +211,7 @@ footer.fwm-premium-footer {
 .fwm-footer-minimal .fwm-footer-links h3 {
   font-size: 14px;
   font-weight: 700;
-  color: #171717;
+  color: #ffffff;
   margin: 0 0 6px;
 }
 .fwm-footer-minimal .fwm-footer-links a,
@@ -191,7 +219,7 @@ footer.fwm-premium-footer {
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: #606060;
+  color: #bcbcbc;
   overflow-wrap: anywhere;
 }
 .fwm-footer-minimal .fwm-footer-links a {
@@ -200,7 +228,7 @@ footer.fwm-premium-footer {
     transform 0.3s ease;
 }
 .fwm-footer-minimal .fwm-footer-links a:hover {
-  color: #26751a;
+  color: #ffffff;
   transform: translateX(3px);
 }
 .fwm-footer-identity .brand {
@@ -213,10 +241,11 @@ footer.fwm-premium-footer {
   object-fit: contain;
 }
 .fwm-footer-minimal .fwm-footer-identity p {
-  font-size: 14px;
+  max-width: 260px;
+  font-size: 13px;
   line-height: 1.7;
-  color: #666666;
-  margin: 12px 0 0;
+  color: #bcbcbc;
+  margin: 14px 0 0;
 }
 .fwm-footer-legal {
   display: flex;
@@ -224,8 +253,8 @@ footer.fwm-premium-footer {
   justify-content: space-between;
   gap: 20px;
   padding-top: 22px;
-  border-top: 1px solid #d1d1d1;
-  color: #666666;
+  border-top: 1px solid #383838;
+  color: #aaaaaa;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -256,14 +285,8 @@ footer.fwm-premium-footer {
     font-size: 13px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fwm-footer-minimal .fwm-footer-links a {
-    transition: none;
-  }
-  .fwm-footer-minimal .fwm-footer-links a:hover {
-    transform: none;
-  }
-}
+
+/* Footer CTA */
 .fwm-footer-lead-new {
   position: relative;
   isolation: isolate;
@@ -420,56 +443,6 @@ footer.fwm-premium-footer {
     font-size: 15px;
   }
 }
-footer.fwm-premium-footer {
-  background: #111111;
-  color: #ffffff;
-  overflow: hidden;
-}
-.fwm-footer-minimal,
-.fwm-footer-minimal::before {
-  background: #111111;
-  color: #ffffff;
-}
-.fwm-footer-minimal .fwm-footer-company {
-  color: #bcbcbc;
-  border-bottom-color: #383838;
-}
-.fwm-footer-minimal .fwm-footer-links h3 {
-  color: #ffffff;
-}
-.fwm-footer-minimal .fwm-footer-links a,
-.fwm-footer-minimal .fwm-footer-links span {
-  color: #bcbcbc;
-}
-.fwm-footer-minimal .fwm-footer-links a:hover {
-  color: #ffffff;
-}
-.fwm-footer-minimal .fwm-footer-identity p {
-  color: #bcbcbc;
-}
-.fwm-footer-minimal .fwm-footer-legal {
-  color: #aaaaaa;
-  border-top-color: #383838;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fwm-cta-panel *,
-  .fwm-footer-minimal * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* Unified bottom-up CTA fill; no header layout changes. */
-header.fwm-site-header .navlinks .button::before,
-.fwm-premium-footer .button::before {
-  background: #26751a;
-  transform: translateY(102%);
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-}
-header.fwm-site-header .navlinks .button:is(:hover, :focus-visible)::before,
-.fwm-premium-footer .button:is(:hover, :focus-visible)::before {
-  transform: translateY(0);
-}
 .fwm-premium-footer :is(.fwm-cta-primary, .fwm-cta-phone) {
   position: relative;
   isolation: isolate;
@@ -480,7 +453,7 @@ header.fwm-site-header .navlinks .button:is(:hover, :focus-visible)::before,
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #26751a;
+  background: var(--brand-green);
   transform: translateY(102%);
   transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -491,7 +464,7 @@ header.fwm-site-header .navlinks .button:is(:hover, :focus-visible)::before,
 .fwm-premium-footer
   :is(.fwm-cta-primary, .fwm-cta-phone):is(:hover, :focus-visible) {
   color: white;
-  border-color: #26751a;
+  border-color: var(--brand-green);
 }
 .fwm-premium-footer .fwm-cta-primary:is(:hover, :focus-visible) {
   background: white;
@@ -501,19 +474,13 @@ header.fwm-site-header .navlinks .button:is(:hover, :focus-visible)::before,
 }
 .fwm-premium-footer .fwm-cta-kicker,
 .fwm-premium-footer .fwm-cta-contact-head small {
-  color: #91ce6e;
+  color: var(--brand-green);
 }
 .fwm-premium-footer .fwm-cta-kicker::before {
   background: currentColor;
 }
-@media (prefers-reduced-motion: reduce) {
-  header.fwm-site-header .navlinks .button::before,
-  .fwm-premium-footer :is(.button, .fwm-cta-primary, .fwm-cta-phone)::before {
-    transition: none;
-  }
-}
-/* Original green approach section */
 
+/* Existing homepage approach overrides — retained */
 .fwm-editorial-home .refined-approach {
   background: #ffffff;
 }
@@ -523,28 +490,156 @@ header.fwm-site-header .navlinks .button:is(:hover, :focus-visible)::before,
 }
 
 .fwm-editorial-home .refined-approach-head .eyebrow {
-  color: #26751a;
-}
-.fwm-footer-minimal .fwm-footer-identity p {
-  max-width: 260px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: #bcbcbc;
-  margin: 14px 0 0;
-}
-/* Navbar — Let's Talk normal state */
-
-header.fwm-site-header
-.navlinks .button,
-header.fwm-site-header.is-dark-hero
-.navlinks .button {
-  background: #5cb120;
-  border-color: #5cb120;
+  color: var(--brand-green);
 }
 
-header.fwm-site-header
-.navlinks .button:not(:hover):not(:focus-visible),
-header.fwm-site-header.is-dark-hero
-.navlinks .button:not(:hover):not(:focus-visible) {
-  color: #171717;
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  header.fwm-site-header .navlinks.opened {
+    animation: none;
+  }
+  header.fwm-site-header .navlinks a,
+  header.fwm-site-header .navlinks a::before,
+  .fwm-premium-footer .button,
+  .fwm-premium-footer .button::before,
+  .fwm-footer-links a,
+  .fwm-footer-links a svg {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fwm-footer-minimal .fwm-footer-links a {
+    transition: none;
+  }
+  .fwm-footer-minimal .fwm-footer-links a:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fwm-cta-panel *,
+  .fwm-footer-minimal * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.fwm-site-header .navlinks .button::before,
+  .fwm-premium-footer :is(.button, .fwm-cta-primary, .fwm-cta-phone)::before {
+    transition: none;
+  }
+}
+
+/* =========================================
+   Final navbar refinements
+========================================= */
+
+/* Translucent grey — initial state */
+
+header.fwm-site-header:not(.is-solid) {
+  background: rgba(242, 242, 240, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Solid white — on scroll */
+
+header.fwm-site-header.is-solid {
+  background: #ffffff;
+}
+
+/* Desktop navigation spacing */
+
+@media (min-width: 901px) {
+  header.fwm-site-header .navlinks {
+    gap: clamp(18px, 2vw, 30px);
+  }
+
+  header.fwm-site-header .navlinks > a:not(.button) {
+    font-size: 16px;
+  }
+
+  header.fwm-site-header .navlinks .button {
+    margin-left: 16px;
+  }
+}
+
+/* Let's Talk — black default background */
+
+header.fwm-site-header .navlinks .button,
+header.fwm-site-header.is-dark-hero .navlinks .button {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+  border-radius: 8px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Bottom-to-top logo green animation */
+
+header.fwm-site-header .navlinks .button::before {
+  background: var(--brand-green);
+  transform: translateY(105%);
+  transition: transform 0.48s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header.fwm-site-header .navlinks .button:not(:hover):not(:focus-visible),
+header.fwm-site-header.is-dark-hero .navlinks .button:not(:hover):not(:focus-visible) {
+  color: #ffffff;
+}
+
+header.fwm-site-header .navlinks .button:is(:hover, :focus-visible),
+header.fwm-site-header.is-dark-hero .navlinks .button:is(:hover, :focus-visible) {
+  background: #111111;
+  border-color: var(--brand-green);
+  color: #ffffff;
+}
+
+header.fwm-site-header .navlinks .button:is(:hover, :focus-visible)::before {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header.fwm-site-header .navlinks .button::before {
+    transition: none;
+  }
+}
+
+/* =========================================
+   Shared CTA — consistent across all pages
+========================================= */
+
+.fwm-footer-lead-new,
+.fwm-footer-lead-new::before {
+  background: var(--black-ash);
+}
+
+/* Main CTA panel */
+
+.fwm-cta-panel {
+  background: var(--black-ash);
+  color: #ffffff;
+}
+
+/* Start a Conversation — translucent grey */
+
+.fwm-cta-contact {
+  background: rgba(242, 242, 240, 0.10);
+  border: 1px solid rgba(242, 242, 240, 0.18);
+}
+
+/* Consistent brand accents */
+
+.fwm-cta-kicker,
+.fwm-cta-contact-head small {
+  color: var(--brand-green);
+}
+
+/* CTA button corners */
+
+.fwm-premium-footer .fwm-cta-primary,
+.fwm-premium-footer .fwm-cta-phone {
+  border-radius: 8px;
 }

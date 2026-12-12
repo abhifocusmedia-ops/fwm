@@ -842,19 +842,37 @@ export function MediaProductionMotion() {
     >
       <div className="wrap">
         <div className="film-head">
-          <span className="film-index">04</span>
-          <div>
-            <h2>Media & Production</h2>
-            <p>Creative stories, brought to life.</p>
-          </div>
-          <button
-            type="button"
-            className="film-motion-toggle"
-            aria-pressed="false"
-          >
-            Pause film motion
-          </button>
-        </div>{" "}
+  <span className="film-index">04</span>
+
+  <div>
+    <h2>Media &amp; Production</h2>
+    <p>Creative stories, brought to life.</p>
+  </div>
+
+  <div className="film-head-actions">
+    <ul className="film-service-chips">
+      <li>
+        <Link href="/services/media-production">
+          Film &amp; Video
+        </Link>
+      </li>
+
+      <li>
+        <Link href="/services/media-production">
+          UGC &amp; Creators
+        </Link>
+      </li>
+    </ul>
+
+    {/* <button
+      type="button"
+      className="film-motion-toggle"
+      aria-pressed="false"
+    >
+      Pause film motion
+    </button> */}
+  </div>
+</div>
         <div id="fwm-film">
           <div className="stage" aria-hidden="true">
             <div className="canvas">
@@ -1449,22 +1467,30 @@ export function OfflineMediaMotion() {
               <p>Extend your brand presence beyond the screen.</p>
             </div>
             <ul className="chips">
-              <li>
-                <Link href="/services/offline-media">
-                  Outdoor &amp; Hoardings
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/offline-media">
-                  Brochures &amp; Flyers
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/offline-media">
-                  Print &amp; Packaging
-                </Link>
-              </li>
-            </ul>
+  <li>
+    <Link href="/services/offline-media">
+      Outdoor &amp; Hoardings
+    </Link>
+  </li>
+
+  <li>
+    <Link href="/services/offline-media">
+      Brochures
+    </Link>
+  </li>
+
+  <li>
+    <Link href="/services/offline-media">
+      Brochures &amp; Flyers
+    </Link>
+  </li>
+
+  <li>
+    <Link href="/services/offline-media">
+      Print &amp; Packaging
+    </Link>
+  </li>
+</ul>
           </div>
           <div className="grid">
             <div className="stage" aria-hidden="true">
@@ -1934,18 +1960,16 @@ export function StrategyBrandMotion() {
             <div className="ttl hd">
               <h2>Strategy &amp; Brand</h2>
               <p>
-                Build a strong foundation for your brand through clear strategy, purposeful positioning and a distinctive identity.
+                Build a strong foundation for your brand through clear strategy,
+                purposeful positioning and a distinctive identity.
               </p>
             </div>
             <ul className="chips">
               <li>
-                <Link href="/services/strategy">Brand Strategy</Link>
+                <Link href="/services/strategy">Strategy</Link>
               </li>
               <li>
                 <Link href="/services/branding">Branding &amp; Identity</Link>
-              </li>
-              <li>
-                <Link href="/services/Logodesign">Logo &amp; Design</Link>
               </li>
             </ul>
           </div>

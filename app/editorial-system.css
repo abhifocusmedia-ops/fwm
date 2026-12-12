@@ -7,8 +7,8 @@
   --fwm-charcoal: #171717;
   --fwm-muted: #666;
   --fwm-border: #e5e5e5;
-  --fwm-brand: #329b20;
-  --fwm-brand-ink: #26751a;
+  --fwm-brand: var(--brand-green);
+  --fwm-brand-ink: var(--brand-green);
   --fwm-container: min(1440px, 90%);
   --fwm-section-space: clamp(64px, 8vw, 128px);
   --fwm-display: clamp(2.75rem, 6.2vw, 6rem);

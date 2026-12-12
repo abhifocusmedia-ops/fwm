@@ -9,14 +9,13 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, ArrowUp, Menu, X, MessageCircle } from "lucide-react";
 import Link from "next/link";
-import "../app/header-footer.css";
 import { usePathname } from "next/navigation";
 
 export function Brand({ light = false }: { light?: boolean } = {}) {
   return (
     <Link href="/" className="brand" aria-label="Focus Web Media home">
       <img
-        src={light ? "/images/fwm-logo-light.png" : "/images/fwm-logo.png"}
+        src={light ? "/images/fwm-logo.png" : "/images/fwm-logo.png"}
         alt="Focus Web Media"
         width="150"
         height="47"
@@ -29,7 +28,7 @@ const nav = [
   ["About", "/about"],
   ["Services", "/services"],
   ["Our Work", "/work"],
-  ["Clients", "/clients"],
+  // ["Clients", "/clients"],
 ];
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -244,7 +243,7 @@ export function Footer() {
               <Link href="/">Home</Link>
               <Link href="/about">About</Link>
               <Link href="/work">Work</Link>
-              <Link href="/clients">Clients</Link>
+              {/* <Link href="/clients">Clients</Link> */}
             </nav>
 
             <nav className="fwm-footer-links" aria-label="Footer services">

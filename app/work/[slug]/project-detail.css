@@ -11,7 +11,7 @@
   padding: calc(var(--fwm-nav-height, 80px) + 32px) 0 clamp(48px, 6vw, 88px);
 }
 .fwm-project-detail .fwm-project-hero .editorial-kicker {
-  color: #91d477;
+  color: var(--brand-green);
 }
 .fwm-project-detail .fwm-project-intro {
   text-align: center;
@@ -43,8 +43,8 @@
     color 0.25s;
 }
 .fwm-project-detail .fwm-project-visit:hover {
-  background: #26751a;
-  border-color: #26751a;
+  background: var(--brand-green);
+  border-color: var(--brand-green);
   color: #fff;
 }
 .fwm-project-detail .fwm-project-back:hover {
@@ -104,10 +104,10 @@
   text-decoration: none;
 }
 .fwm-project-detail .fwm-project-next .wrap > a:first-of-type:hover {
-  color: #26751a;
+  color: var(--brand-green);
 }
 .fwm-project-detail a:focus-visible {
-  outline: 2px solid #329b20;
+  outline: 2px solid var(--brand-green);
   outline-offset: 5px;
 }
 @media (max-width: 700px) {

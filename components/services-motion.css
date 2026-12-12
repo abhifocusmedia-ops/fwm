@@ -1320,8 +1320,8 @@
   --ink: #171717;
   --mute: #606060;
   --line: #dedede;
-  --green: #329b20;
-  --gdark: #26751a;
+  --green: var(--brand-green);
+  --gdark: var(--brand-green);
   --soft: #eee;
   --blue: #1877f2;
   background: #fff;
@@ -1360,7 +1360,7 @@
   flex: none;
   margin-top: 8px;
   font-weight: 700;
-  color: #26751a;
+  color: var(--brand-green);
 }
 .fwm-motion-digital .ttl {
   margin: 0 auto 0 0;
@@ -1442,7 +1442,7 @@
   color: #fff;
 }
 .fwm-motion-digital .cta:hover {
-  background: #26751a;
+  background: var(--brand-green);
 }
 .fwm-motion-film .cta {
   background: #fff;
@@ -1466,7 +1466,7 @@
   font-size: 12px;
   letter-spacing: 0.2em;
   font-weight: 700;
-  color: #91d477;
+  color: var(--brand-green);
   margin-top: 8px;
 }
 .fwm-motion-film .tags li {
@@ -1616,7 +1616,7 @@
   border-radius: 3px;
 }
 .fwm-motion-film .film-motion-toggle:is(:hover, :focus-visible) {
-  border-color: #91d477;
+  border-color: var(--brand-green);
   color: #fff;
 }
 .fwm-motion-film.motion-paused .reel svg,
@@ -2518,8 +2518,8 @@
   --ink: #171717;
   --mute: #606060;
   --line: #dedede;
-  --green: #329b20;
-  --gdark: #26751a;
+  --green: var(--brand-green);
+  --gdark: var(--brand-green);
   --soft: #eee;
   --blue: #2f6fed;
   --navy: #171717;
@@ -2548,7 +2548,7 @@
   flex: none;
   margin-top: 8px;
   font-weight: 700;
-  color: #26751a;
+  color: var(--brand-green);
 }
 .fwm-motion-web .ttl {
   margin: 0 auto 0 0;
@@ -2615,7 +2615,7 @@
   padding: 15px 19px;
 }
 .fwm-motion-web .cta:hover {
-  background: #26751a;
+  background: var(--brand-green);
 }
 .fwm-motion-web .copy .demo-note {
   font-size: 11px;
@@ -3702,8 +3702,8 @@
   --ink: #171717;
   --mute: #606060;
   --line: #dedede;
-  --green: #329b20;
-  --gdark: #26751a;
+  --green: var(--brand-green);
+  --gdark: var(--brand-green);
   --soft: #eee;
   --blue: #2f6fed;
   --navy: #171717;
@@ -3732,7 +3732,7 @@
   flex: none;
   margin-top: 8px;
   font-weight: 700;
-  color: #26751a;
+  color: var(--brand-green);
 }
 .fwm-motion-offline .ttl {
   margin: 0 auto 0 0;
@@ -3799,7 +3799,7 @@
   padding: 15px 19px;
 }
 .fwm-motion-offline .cta:hover {
-  background: #26751a;
+  background: var(--brand-green);
 }
 .fwm-motion-offline .copy .demo-note {
   font-size: 11px;
@@ -4848,8 +4848,8 @@
   --ink: #171717;
   --mute: #606060;
   --line: #dedede;
-  --green: #329b20;
-  --gdark: #26751a;
+  --green: var(--brand-green);
+  --gdark: var(--brand-green);
   --soft: #eee;
   --blue: #2f6fed;
   --navy: #171717;
@@ -4878,7 +4878,7 @@
   flex: none;
   margin-top: 8px;
   font-weight: 700;
-  color: #26751a;
+  color: var(--brand-green);
 }
 .fwm-motion-strategy .ttl {
   margin: 0 auto 0 0;
@@ -4945,7 +4945,7 @@
   padding: 15px 19px;
 }
 .fwm-motion-strategy .cta:hover {
-  background: #26751a;
+  background: var(--brand-green);
 }
 .fwm-motion-strategy .copy .demo-note {
   font-size: 11px;
@@ -5020,7 +5020,7 @@
 
 /* Final overview: text-only hero, symmetric staging, alternating artwork. */
 .fwm-services-page .fwm-services-text-hero {
-  background: #171717;
+  background: var(--black-ash);
   color: #fff;
   min-height: clamp(440px, 65vh, 650px);
   display: grid;
@@ -5039,7 +5039,7 @@
   color: white;
 }
 .fwm-services-page .fwm-services-text-hero h1 em {
-  color: #91d477;
+  color: var(--brand-green);
   font-style: normal;
 }
 .fwm-services-page .fwm-services-text-hero p {
@@ -5050,12 +5050,12 @@
   color: #bcbcbc;
 }
 .fwm-services-page .fwm-services-text-hero .eyebrow {
-  color: #91d477;
+  color: var(--brand-green);
   justify-content: center;
   font-weight: 700;
 }
 .fwm-services-page .fwm-services-text-hero .eyebrow i {
-  background: #91d477;
+  display: none;
 }
 .fwm-motion-section {
   --motion-gap: clamp(20px, 3vw, 48px);
@@ -5247,5 +5247,177 @@
 @media (min-width: 901px) {
   .fwm-services-page .fwm-motion-section .stage {
     height: clamp(300px, 30vw, 440px);
+  }
+}
+
+/* Media & Production — service tags */
+
+.fwm-motion-film .film-head-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.fwm-motion-film .film-service-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fwm-motion-film .film-service-chips li {
+  border: 1px solid #666;
+  background: transparent;
+}
+
+.fwm-motion-film .film-service-chips a {
+  display: block;
+  padding: 10px 13px;
+  font-size: 13px;
+  color: #ffffff;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.fwm-motion-film .film-service-chips a:is(
+  :hover,
+  :focus-visible
+) {
+  background: var(--brand-green);
+  color: var(--black-ash);
+}
+
+@media (max-width: 900px) {
+  .fwm-motion-film .film-head {
+    flex-wrap: wrap;
+  }
+
+  .fwm-motion-film .film-head-actions {
+    width: 100%;
+    margin-left: 0;
+    align-items: flex-start;
+  }
+
+  .fwm-motion-film .film-service-chips {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================================
+   SERVICES — Bottom-to-top button hover
+========================================= */
+
+.fwm-services-page :is(
+  .fwm-motion-section .cta,
+  .fwm-motion-section .chips a,
+  .film-service-chips a,
+  .fwm-services-hero-copy .button
+) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 0.45s ease,
+    border-color 0.45s ease;
+}
+
+/* Animated colour overlay */
+
+.fwm-services-page :is(
+  .fwm-motion-section .cta,
+  .fwm-motion-section .chips a,
+  .film-service-chips a,
+  .fwm-services-hero-copy .button
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand-green);
+  border-radius: inherit;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bottom-to-top reveal */
+
+.fwm-services-page :is(
+  .fwm-motion-section .cta,
+  .fwm-motion-section .chips a,
+  .film-service-chips a,
+  .fwm-services-hero-copy .button
+):is(:hover, :focus-visible)::before {
+  transform: scaleY(1);
+}
+
+/* Service tags */
+
+.fwm-services-page .fwm-motion-section
+.chips a:is(:hover, :focus-visible) {
+  background: transparent;
+  color: #ffffff;
+}
+
+.fwm-services-page .fwm-motion-section
+.chips a::before {
+  background: var(--black-ash);
+}
+
+/* Dark CTA buttons */
+
+.fwm-services-page .fwm-motion-section:not(.fwm-motion-film)
+.cta:is(:hover, :focus-visible) {
+  background: var(--black-ash);
+  color: #ffffff;
+}
+
+/* Media & Production CTA */
+
+.fwm-services-page .fwm-motion-film
+.cta:is(:hover, :focus-visible) {
+  background: #ffffff;
+  color: var(--black-ash);
+}
+
+.fwm-services-page .fwm-motion-film .cta::before {
+  background: var(--brand-green);
+}
+
+/* Media & Production tags */
+
+.fwm-services-page .film-service-chips
+a:is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--black-ash);
+}
+
+/* Hero CTA */
+
+.fwm-services-page .fwm-services-hero-copy
+.button:is(:hover, :focus-visible) {
+  background: #ffffff;
+  color: #ffffff;
+  border-color: var(--brand-green);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .fwm-services-page :is(
+    .fwm-motion-section .cta,
+    .fwm-motion-section .chips a,
+    .film-service-chips a,
+    .fwm-services-hero-copy .button
+  )::before {
+    transition: none;
   }
 }

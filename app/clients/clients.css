@@ -23,11 +23,11 @@
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.14em;
-  color: #329b20;
+  color: var(--brand-green);
 }
 .fwm-clients-hero .fwm-clients-kicker,
 .fwm-clients-closing .fwm-clients-kicker {
-  color: #a3e635;
+  color: var(--brand-green);
 }
 .fwm-clients-hero h1 {
   font-size: clamp(44px, 7vw, 94px);
@@ -38,7 +38,7 @@
 .fwm-clients-hero h1 em,
 .fwm-clients-heading h2 em {
   font-style: normal;
-  color: #a3e635;
+  color: var(--brand-green);
 }
 .fwm-clients-hero p {
   max-width: 560px;
@@ -67,7 +67,7 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  color: #a3e635;
+  color: var(--brand-green);
   pointer-events: none;
 }
 .fwm-clients-wall {
@@ -85,7 +85,7 @@
   width: 65%;
   height: auto;
   z-index: -1;
-  color: #329b20;
+  color: var(--brand-green);
   opacity: 0.28;
   pointer-events: none;
 }
@@ -104,7 +104,7 @@
   color: #142019;
 }
 .fwm-clients-heading h2 em {
-  color: #329b20;
+  color: var(--brand-green);
 }
 .fwm-clients-heading p {
   max-width: 340px;
@@ -198,7 +198,7 @@
 .fwm-client-textmark {
   font-size: clamp(18px, 2.4vw, 30px);
   letter-spacing: -0.04em;
-  color: #245c2a;
+  color: var(--brand-green);
   text-align: center;
   overflow-wrap: anywhere;
   max-width: 100%;
@@ -224,7 +224,7 @@
 }
 .fwm-client-hover-name {
   top: 14px;
-  color: #245c2a;
+  color: var(--brand-green);
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.25em;
@@ -277,7 +277,7 @@
   opacity: 1;
 }
 .fwm-client-card:focus-visible {
-  outline: 2px solid #329b20;
+  outline: 2px solid var(--brand-green);
   outline-offset: 3px;
 }
 @media (hover: hover) {
@@ -413,7 +413,7 @@
 }
 
 .fwm-clients-hero h1 em {
-  color: #91d477;
+  color: var(--brand-green);
 }
 
 .fwm-clients-hero p {
@@ -425,20 +425,20 @@
 }
 
 .fwm-clients-hero-art {
-  color: #91d477;
+  color: var(--brand-green);
   opacity: 0.45;
 }
 
 /* Eyebrows */
 
 .fwm-clients-kicker {
-  color: #26751a;
+  color: var(--brand-green);
   font-weight: 700;
 }
 
 .fwm-clients-hero .fwm-clients-kicker,
 .fwm-clients-closing .fwm-clients-kicker {
-  color: #91d477;
+  color: var(--brand-green);
 }
 
 /* Client logo section */
@@ -457,7 +457,7 @@
 }
 
 .fwm-clients-heading h2 em {
-  color: #26751a;
+  color: var(--brand-green);
 }
 
 .fwm-clients-heading p {
@@ -488,7 +488,7 @@
 }
 
 .fwm-client-hover-name {
-  color: #26751a;
+  color: var(--brand-green);
 }
 
 /* Card hover and active states */
@@ -497,12 +497,12 @@
   :focus-visible,
   [aria-pressed="true"]
 ) .fwm-client-surface {
-  border-color: #26751a;
+  border-color: var(--brand-green);
 }
 
 @media (hover: hover) {
   .fwm-client-card:hover .fwm-client-surface {
-    border-color: #26751a;
+    border-color: var(--brand-green);
   }
 }
 
@@ -533,15 +533,15 @@
 
 .fwm-clients-page .button::before,
 .fwm-clients-page .button::after {
-  background: #26751a;
+  background: var(--brand-green);
 }
 
 .fwm-clients-page .button:is(
   :hover,
   :focus-visible
 ) {
-  background: #26751a;
-  border-color: #26751a;
+  background: var(--brand-green);
+  border-color: var(--brand-green);
   color: #ffffff;
 }
 /* Remove decorative background artwork */
