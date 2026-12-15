@@ -260,10 +260,10 @@ export function DigitalMarketingMotion() {
           <div className="head">
             <span className="num hd">03</span>
             <div className="ttl hd">
-              <h2>Digital Marketing</h2>
+              <h2>DIGITAL MARKETING</h2>
               <p>
-                Connect your message with the right audience across search,
-                social and paid channels.
+                Put your brand in front of the right people through strategic 
+                campaigns across search, social media and digital advertising.
               </p>
             </div>
             <ul className="chips">
@@ -806,16 +806,15 @@ export function DigitalMarketingMotion() {
             <div className="copy">
               <h3>
                 <span className="ln">
-                  <span>Search, content, social</span>
+                  <span>Make Every Digital</span>
                 </span>
                 <span className="ln">
-                  <span>and paid, working as one.</span>
+                  <span>Interaction Count.</span>
                 </span>
               </h3>
               <p className="fade f1">
-                We bring campaign planning, SEO, content, social media and paid
-                campaigns together, with reporting aligned to your business
-                objectives.
+                We bring search, content, social media and performance marketing together to strengthen your digital presence, engage 
+                the right audiences and turn attention into meaningful business outcomes.
               </p>
               <Link className="cta fade f2" href="/services/digital-marketing">
                 Explore Digital Marketing ↗
@@ -845,8 +844,8 @@ export function MediaProductionMotion() {
   <span className="film-index">04</span>
 
   <div>
-    <h2>Media &amp; Production</h2>
-    <p>Creative stories, brought to life.</p>
+    <h2>MEDIA &amp; PRODUCTION</h2>
+    <p>Creative Stories, Brought to Life.</p>
   </div>
 
   <div className="film-head-actions">
@@ -924,16 +923,16 @@ export function MediaProductionMotion() {
           <div className="copy">
             <h3>
               <span className="ln">
-                <span>Your next campaign,</span>
+                <span>Stories That Capture Attention.Visuals</span>
               </span>
               <span className="ln">
-                <span>shot like a film.</span>
+                <span>That Stay With You.</span>
               </span>
             </h3>
             <p className="fade f1">
-              Bring ideas to life through films, video, reels and creator
-              content, with every production built around your brand and
-              campaign objectives.
+              We transform ideas into compelling visual content through films,
+              videos, reels and creator collaborations—bringing 
+              your brand story to life with creativity and purpose.
             </p>
             <ul className="tags fade f2">
               <li>Film & video</li>
@@ -968,10 +967,10 @@ export function WebTechnologyMotion() {
           <div className="head">
             <span className="num hd">02</span>
             <div className="ttl hd">
-              <h2>Web &amp; Technology</h2>
+              <h2>WEB &amp; TECHNOLOGY</h2>
               <p>
-                Create intuitive digital experiences and practical platforms
-                built around your business.
+                Create seamless digital experiences and 
+                intelligent platforms designed around your business needs and ambitions.
               </p>
             </div>
             <ul className="chips">
@@ -1423,16 +1422,15 @@ export function WebTechnologyMotion() {
             <div className="copy">
               <h3>
                 <span className="ln">
-                  <span>Websites and apps that</span>
+                  <span>Digital Platforms That Work </span>
                 </span>
                 <span className="ln">
-                  <span>keep your business running.</span>
+                  <span>as Hard as Your Business.</span>
                 </span>
               </h3>
               <p className="fade f1">
-                We design and develop websites, online stores and web
-                applications around your business needs, with performance,
-                usability and scalability in mind.
+                From business websites and online stores to custom applications, we build digital solutions that simplify 
+                interactions, streamline processes and adapt as your business grows.
               </p>
               <Link className="cta fade f2" href="/services/web-development">
                 Explore Web &amp; Technology ↗
@@ -1463,8 +1461,8 @@ export function OfflineMediaMotion() {
           <div className="head">
             <span className="num hd">05</span>
             <div className="ttl hd">
-              <h2>Offline Media</h2>
-              <p>Extend your brand presence beyond the screen.</p>
+              <h2>OFFLINE MEDIA</h2>
+              <p>Bring your brand into the physical spaces people see, visit and experience every day.</p>
             </div>
             <ul className="chips">
   <li>
@@ -1916,16 +1914,15 @@ export function OfflineMediaMotion() {
             <div className="copy">
               <h3>
                 <span className="ln">
-                  <span>Print and outdoor</span>
+                  <span>Make Your Brand Visible</span>
                 </span>
                 <span className="ln">
-                  <span>that people notice.</span>
+                  <span>Beyond the Screen.</span>
                 </span>
               </h3>
               <p className="fade f1">
-                We bring your brand into physical spaces through outdoor
-                advertising, brochures, flyers, print and packaging, with a
-                consistent identity across every touchpoint.
+                From impactful outdoor displays to thoughtfully crafted print and packaging, we create physical brand 
+                experiences that command attention and carry your identity into the world.
               </p>
               <Link className="cta fade f2" href="/services/offline-media">
                 Explore Offline Media ↗
@@ -1958,10 +1955,10 @@ export function StrategyBrandMotion() {
           <div className="head">
             <span className="num hd">01</span>
             <div className="ttl hd">
-              <h2>Strategy &amp; Brand</h2>
+              <h2>STRATEGY &amp; BRAND</h2>
               <p>
-                Build a strong foundation for your brand through clear strategy,
-                purposeful positioning and a distinctive identity.
+                Build a strong foundation for your brand through 
+                clear strategy, purposeful positioning and a distinctive identity.
               </p>
             </div>
             <ul className="chips">
@@ -2339,16 +2336,16 @@ export function StrategyBrandMotion() {
             <div className="copy">
               <h3>
                 <span className="ln">
-                  <span>A brand and a plan</span>
+                  <span>A Brand and a Roadmap</span>
                 </span>
                 <span className="ln">
-                  <span>built to grow.</span>
+                  <span>for Growth.</span>
                 </span>
               </h3>
               <p className="fade f1">
-                We define your positioning, messaging and visual identity, then
-                plan how your brand can reach the right audience and grow with
-                purpose.
+                We define what your brand stands for, how it is positioned and what makes 
+                it distinctive. From shaping its voice and visual identity to charting
+                 its growth, we create a clear foundation for the journey ahead.
               </p>
               <Link className="cta fade f2" href="/services/strategy">
                 Explore Strategy &amp; Brand ↗
