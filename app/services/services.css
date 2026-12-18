@@ -17,12 +17,17 @@
   color: var(--green, var(--brand-green));
   font-style: normal;
 }
+
 .fwm-services-intro p {
   max-width: 670px;
   color: var(--muted, #536057);
-  font-size: clamp(17px, 1.6vw, 22px);
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-lead);
+  letter-spacing: normal;
 }
+
 .fwm-service-jumps {
   display: flex;
   gap: 10px;
@@ -108,12 +113,17 @@
   letter-spacing: -0.045em;
   margin: 14px 0;
 }
+
 .fwm-service-feature-copy > p {
   color: var(--muted, #536057);
-  line-height: 1.65;
-  font-size: 17px;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  letter-spacing: normal;
   margin: 0 0 20px;
 }
+
 .fwm-service-links {
   display: grid;
   gap: 8px;
@@ -158,13 +168,18 @@
   display: block;
   font-size: 17px;
 }
+
 .fwm-service-links small {
   display: block;
-  font-size: 13px;
-  line-height: 1.45;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-caption);
+  letter-spacing: normal;
   margin-top: 4px;
   opacity: 0.85;
 }
+
 .fwm-service-links svg {
   flex: none;
   color: var(--brand-green);
