@@ -40,12 +40,18 @@
   font-style: normal;
   color: var(--brand-green);
 }
+
 .fwm-clients-hero p {
   max-width: 560px;
   color: #d8e4d6;
-  line-height: 1.7;
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-lead);
+  letter-spacing: normal;
   margin: 0 0 26px;
 }
+
 .fwm-clients-visual {
   position: relative;
   isolation: isolate;
@@ -106,12 +112,18 @@
 .fwm-clients-heading h2 em {
   color: var(--brand-green);
 }
+
 .fwm-clients-heading p {
   max-width: 340px;
   color: #59655b;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  letter-spacing: normal;
   margin: 0;
 }
+
 .fwm-clients-grid {
   list-style: none;
   padding: 0;

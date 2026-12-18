@@ -40,11 +40,16 @@
   letter-spacing: -0.025em;
   color: inherit;
 }
+
 .fwm-editorial-home p {
-  font-size: 1rem;
-  line-height: 1.65;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  letter-spacing: normal;
   color: var(--eh-muted);
 }
+
 .fwm-editorial-home .eh-kicker {
   font-size: 0.72rem;
   line-height: 1.5;
@@ -165,12 +170,16 @@
   margin-top: 24px;
   animation-delay: calc(var(--eh-delay) + 0.3s);
 }
+
 .fwm-editorial-home .eh-hero-copy p {
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-lead);
   color: #d0d0d0;
   margin-bottom: 26px;
   max-width: 510px;
 }
+
 .fwm-editorial-home .eh-hero .eh-button {
   background: white;
   color: #171717;
@@ -372,12 +381,15 @@
   grid-template-columns: 0.32fr 1fr;
   gap: 32px;
 }
+
 .fwm-editorial-home .eh-lead {
-  font-size: clamp(1.1rem, 2vw, 1.6rem);
-  line-height: 1.5;
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
   max-width: 850px;
   margin-top: 22px;
 }
+
 .fwm-editorial-home .eh-three {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -397,11 +409,7 @@
   letter-spacing: 0.06em;
   margin-bottom: 12px;
 }
-.fwm-editorial-home .eh-three p,
-.fwm-editorial-home .eh-process p {
-  margin-top: 10px;
-  font-size: 0.94rem;
-}
+.fwm-editorial-home .eh-three p
 .fwm-editorial-home .eh-work-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -448,10 +456,14 @@
   margin-bottom: 7px;
   text-transform: uppercase;
 }
+
 .fwm-editorial-home .eh-project-caption p {
-  font-size: 0.85rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-caption);
   margin-top: 5px;
 }
+
 .fwm-editorial-home .eh-project-caption svg {
   flex-shrink: 0;
   transition: transform 0.25s;
@@ -791,10 +803,14 @@
 .fwm-editorial-home .eh-service-reveal:nth-child(-n + 2) h3 {
   font-size: clamp(1.8rem, 3.2vw, 3rem);
 }
+
 .fwm-editorial-home .eh-service-card .eh-service-description {
-  font-size: 0.96rem;
+  font-size: var(--text-card);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
   max-width: 34ch;
 }
+
 .fwm-editorial-home .eh-service-card .eh-link {
   margin-top: auto;
   color: var(--brand-green);
@@ -923,11 +939,14 @@
   color: #bcbcbc;
   font-size: 0.68rem;
 }
+
 .fwm-editorial-home .eh-work-v2 .eh-project-caption p {
   color: #bcbcbc;
-  font-size: 0.78rem;
-  line-height: 1.5;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-caption);
 }
+
 .fwm-editorial-home .eh-work-v2 .eh-project-caption svg {
   box-sizing: content-box;
   width: 17px;
@@ -1100,15 +1119,18 @@
   text-align: center;
 }
 
+
 .fwm-editorial-home .refined-approach-head > p {
   width: 100%;
   max-width: 720px;
   margin: 16px auto 25px;
   text-align: center;
-  font-size: clamp(1rem, 1.2vw, 1.15rem);
-  line-height: 1.65;
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
   color: #606060;
 }
+
 
 .fwm-editorial-home .refined-approach-head .eyebrow {
   color: var(--brand-green);
@@ -1281,11 +1303,14 @@
   color: #171717;
 }
 
+
 .fwm-editorial-home .eh-scroll-copy p {
-  font-size: 0.95rem;
-  line-height: 1.7;
+  font-size: var(--text-card);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
   color: #606060;
 }
+
 
 /* Tablet and mobile — vertical rolling */
 
@@ -1467,11 +1492,14 @@
   color: var(--brand-green);
 }
 
+
 .eh-work-slider-section .eh-project-caption p {
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-caption);
   color: #bcbcbc;
 }
+
 
 .eh-work-slider-section .eh-project-caption > svg {
   flex-shrink: 0;

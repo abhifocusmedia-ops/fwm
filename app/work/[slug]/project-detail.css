@@ -212,12 +212,18 @@ body:has(#main > .fwm-project-detail) > header.fwm-site-header.is-solid {
 .fwm-project-detail .fwm-project-gallery-head h2 {
   margin-top: 0;
 }
+
 .fwm-project-detail .fwm-project-gallery-head p {
   max-width: 65ch;
   color: #666;
-  line-height: 1.65;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  letter-spacing: normal;
   margin: 14px 0 0;
 }
+
 .fwm-project-detail .fwm-project-cover img {
   max-height: 76vh;
 }

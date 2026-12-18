@@ -34,12 +34,18 @@
   color: var(--brand-green);
   font-style: normal;
 }
+
 .fwm-work-hero p {
   color: #d8e4d6;
   max-width: 540px;
-  line-height: 1.7;
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-lead);
+  letter-spacing: normal;
   margin: 0 0 24px;
 }
+
 .fwm-work-gallery {
   scroll-margin-top: var(--fwm-nav-height, 80px);
 }
@@ -59,11 +65,17 @@
 .fwm-work-toolbar .eyebrow {
   color: white;
 }
+
 .fwm-work-count {
   color: white;
   margin: 12px 0 22px;
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-caption);
+  letter-spacing: normal;
 }
+
 .fwm-work-filters {
   display: flex;
   flex-wrap: wrap;
@@ -366,8 +378,7 @@
   place-items: center;
   text-align: center;
 
-  padding: clamp(100px, 12vw, 160px) 0
-           clamp(72px, 9vw, 120px);
+  padding: clamp(100px, 12vw, 160px) 0 clamp(72px, 9vw, 120px);
 }
 
 .fwm-work-text-hero .wrap {
@@ -463,8 +474,14 @@
   color: var(--brand-green);
 }
 
+
 .fwm-work-page .eh-work-v2 .eh-work-intro {
   color: #666666;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  letter-spacing: normal;
 }
 
 /* Project cards */
@@ -487,6 +504,11 @@
 .fwm-work-page .eh-work-v2 .eh-project-caption small,
 .fwm-work-page .eh-work-v2 .eh-project-caption p {
   color: #666666;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-caption);
+  letter-spacing: normal;
 }
 
 /* Project arrow */
@@ -507,7 +529,6 @@
   border-color: var(--brand-green);
   color: #ffffff;
 }
-
 
 /* Our Work — remove decorative eyebrow lines */
 
